@@ -2644,3 +2644,13 @@
 "Mistral billing budget request failed." = "Mistral 청구 예산 요청에 실패했습니다.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %1$@ 청구 · %2$d회 요청 (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %1$@ 청구 · %2$d회 요청 (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "만료 전 초기화 크레딧 자동 적용";
+"auto_apply_reset_credits_subtitle" = "초기화 크레딧 만료 10분 전에 Codex는 자동으로 사용하고 Claude는 마지막 알림을 보냅니다.";
+"auto_apply_reset_credit_applied_title" = "Codex 초기화 크레딧 적용됨";
+"auto_apply_reset_credit_applied_body" = "곧 만료될 초기화 크레딧이 자동으로 적용되었습니다.";
+"auto_apply_reset_credit_failed_title" = "Codex 초기화 크레딧 적용 안 됨";
+"auto_apply_reset_credit_failed_body" = "자동 사용에 실패했습니다. 만료 전에 Codex에서 사용하세요.";
+"claude_reset_credit_last_call_title" = "Claude 초기화가 곧 만료됨";
+"claude_reset_credit_last_call_body" = "저장된 Claude 초기화가 10분 후 만료됩니다. claude.ai 또는 Claude Desktop에서 사용하세요.";

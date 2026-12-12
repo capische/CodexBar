@@ -2675,3 +2675,13 @@
 "Mistral billing budget request failed." = "La demande de budget de facturation Mistral a échoué.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot : %1$@ facturés · %2$d requête (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot : %1$@ facturés · %2$d requêtes (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "Appliquer les crédits de réinitialisation avant expiration";
+"auto_apply_reset_credits_subtitle" = "10 minutes avant l’expiration d’un crédit de réinitialisation, Codex l’utilise automatiquement et Claude envoie un dernier rappel.";
+"auto_apply_reset_credit_applied_title" = "Crédit de réinitialisation Codex appliqué";
+"auto_apply_reset_credit_applied_body" = "Un crédit de réinitialisation sur le point d’expirer a été appliqué automatiquement.";
+"auto_apply_reset_credit_failed_title" = "Crédit de réinitialisation Codex non appliqué";
+"auto_apply_reset_credit_failed_body" = "L’utilisation automatique a échoué. Utilisez-le dans Codex avant son expiration.";
+"claude_reset_credit_last_call_title" = "La réinitialisation Claude expire bientôt";
+"claude_reset_credit_last_call_body" = "Une réinitialisation Claude enregistrée expire dans 10 minutes. Utilisez-la sur claude.ai ou dans Claude Desktop.";

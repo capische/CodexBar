@@ -2523,7 +2523,7 @@
 
 "Show this Mac's recorded OpenCode usage in Codex history. Off by default; scoped or alternate CODEX_HOME locations always stay excluded." = "Show this Mac's recorded OpenCode usage in Codex history. Off by default; scoped or alternate CODEX_HOME locations always stay excluded.";
 
-"codex_reset_credit_expiry_notifications_title" = "Codex reset credit expiry";
+"codex_reset_credit_expiry_notifications_title" = "Codex & Claude reset credit expiry";
 
 "codex_reset_credit_expiry_notifications_subtitle" = "Adds reminders on usage refresh 1 day and 1 hour before expiry.";
 /* OpenDesign */
@@ -2681,3 +2681,13 @@
 "Mistral billing budget request failed." = "Mistral billing budget request failed.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %@ charged · %d request (%@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %@ charged · %d requests (%@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "Auto-apply reset credits before expiry";
+"auto_apply_reset_credits_subtitle" = "10 minutes before a reset credit expires, Codex redeems it automatically and Claude sends a last-call reminder.";
+"auto_apply_reset_credit_applied_title" = "Codex reset credit applied";
+"auto_apply_reset_credit_applied_body" = "A reset credit about to expire was applied automatically.";
+"auto_apply_reset_credit_failed_title" = "Codex reset credit not applied";
+"auto_apply_reset_credit_failed_body" = "Automatic redemption failed. Redeem it in Codex before it expires.";
+"claude_reset_credit_last_call_title" = "Claude reset expires soon";
+"claude_reset_credit_last_call_body" = "A saved Claude reset expires in 10 minutes. Use it on claude.ai or in Claude Desktop.";

@@ -62,6 +62,7 @@ final class AppNotifications: NSObject, UNUserNotificationCenterDelegate {
         soundEnabled: Bool = true,
         identifier: String? = nil,
         categoryIdentifier: String = "",
+        provider: UsageProvider? = nil,
         isCurrent: @escaping @MainActor () -> Bool = { true },
         onCompletion: (@MainActor (Bool) -> Void)? = nil)
     {
@@ -76,6 +77,10 @@ final class AppNotifications: NSObject, UNUserNotificationCenterDelegate {
             content.sound = soundEnabled ? .default : nil
             content.badge = badge
             content.categoryIdentifier = categoryIdentifier
+            // Show the provider logo as the banner thumbnail so the provider is recognizable at a glance.
+            if let provider, let attachment = ProviderNotificationIcon.attachment(for: provider) {
+                content.attachments = [attachment]
+            }
 
             let request = UNNotificationRequest(
                 identifier: identifier ?? "codexbar-\(idPrefix)-\(UUID().uuidString)",

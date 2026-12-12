@@ -463,6 +463,74 @@ public enum CodexOAuthUsageFetcher {
         }
     }
 
+    /// Redeems the soonest-expiring available reset credit whose expiry falls within `leadTime` of `now`.
+    ///
+    /// Opt-in only (Settings → Codex → auto-apply). The credit list is fetched fresh here so raw provider
+    /// credit IDs (redemption handles) stay inside this call and never enter a `UsageSnapshot`.
+    /// Returns the redeemed credit's expiry, or nil when no credit is inside the window.
+    public static func redeemExpiringRateLimitResetCredit(
+        accessToken: String,
+        accountId: String?,
+        leadTime: TimeInterval,
+        now: Date = Date(),
+        env: [String: String] = ProcessInfo.processInfo.environment,
+        timeout: TimeInterval = 15,
+        session transport: (any ProviderHTTPTransport)? = nil) async throws -> Date?
+    {
+        let transport = transport ?? CodexAuthenticatedHTTPTransport.current
+        let listURL = Self.resolveRateLimitResetCreditsURL(env: env)
+        var listRequest = self.request(url: listURL, accessToken: accessToken, accountId: accountId, timeout: timeout)
+        listRequest.setValue("codex-1", forHTTPHeaderField: "OpenAI-Beta")
+        listRequest.setValue("Codex Desktop", forHTTPHeaderField: "originator")
+        let data = try await CodexAuthenticatedHTTPTransport.perform(request: listRequest, transport: transport)
+        let payload: RateLimitResetCreditsResponse
+        do {
+            let decoder = JSONDecoder()
+            decoder.dateDecodingStrategy = .custom(Self.decodeISO8601Date)
+            payload = try decoder.decode(RateLimitResetCreditsResponse.self, from: data)
+        } catch {
+            throw CodexOAuthFetchError.invalidResponse
+        }
+        guard let target = Self.autoRedeemCandidate(in: payload.credits, leadTime: leadTime, now: now),
+              let expiresAt = target.expiresAt
+        else { return nil }
+
+        try Task.checkCancellation()
+        var redeemRequest = self.request(
+            url: Self.rateLimitResetCreditRedeemURL(listURL: listURL, providerCreditID: target.id),
+            accessToken: accessToken,
+            accountId: accountId,
+            timeout: timeout)
+        redeemRequest.httpMethod = "POST"
+        redeemRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        redeemRequest.setValue("codex-1", forHTTPHeaderField: "OpenAI-Beta")
+        redeemRequest.setValue("Codex Desktop", forHTTPHeaderField: "originator")
+        redeemRequest.httpBody = Data("{}".utf8)
+        _ = try await CodexAuthenticatedHTTPTransport.perform(request: redeemRequest, transport: transport)
+        return expiresAt
+    }
+
+    private static func autoRedeemCandidate(
+        in credits: [RateLimitResetCreditResponse],
+        leadTime: TimeInterval,
+        now: Date) -> RateLimitResetCreditResponse?
+    {
+        credits
+            .filter { credit in
+                guard credit.status == .available, let expiresAt = credit.expiresAt else { return false }
+                return expiresAt > now && expiresAt.timeIntervalSince(now) <= leadTime
+            }
+            .min { ($0.expiresAt ?? .distantFuture) < ($1.expiresAt ?? .distantFuture) }
+    }
+
+    /// `POST <base>/wham/rate-limit-reset-credits/<id>/redeem`. The redeem route mirrors the list route; it is
+    /// not covered by a published contract, so a failure is surfaced and never retried in a loop.
+    static func rateLimitResetCreditRedeemURL(listURL: URL, providerCreditID: String) -> URL {
+        listURL
+            .appendingPathComponent(providerCreditID, isDirectory: false)
+            .appendingPathComponent("redeem", isDirectory: false)
+    }
+
     private static func request(
         url: URL, accessToken: String, accountId: String?, timeout: TimeInterval) -> URLRequest
     {

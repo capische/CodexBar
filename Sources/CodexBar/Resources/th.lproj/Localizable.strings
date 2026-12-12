@@ -2678,3 +2678,13 @@
 "Mistral billing budget request failed." = "คำของบประมาณการเรียกเก็บเงินของ Mistral ล้มเหลว";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: เรียกเก็บ %1$@ · %2$d คำขอ (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: เรียกเก็บ %1$@ · %2$d คำขอ (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "ใช้เครดิตรีเซ็ตอัตโนมัติก่อนหมดอายุ";
+"auto_apply_reset_credits_subtitle" = "10 นาทีก่อนเครดิตรีเซ็ตหมดอายุ Codex จะใช้เครดิตโดยอัตโนมัติ และ Claude จะส่งการแจ้งเตือนครั้งสุดท้าย";
+"auto_apply_reset_credit_applied_title" = "ใช้เครดิตรีเซ็ต Codex แล้ว";
+"auto_apply_reset_credit_applied_body" = "เครดิตรีเซ็ตที่ใกล้หมดอายุถูกใช้โดยอัตโนมัติ";
+"auto_apply_reset_credit_failed_title" = "ไม่ได้ใช้เครดิตรีเซ็ต Codex";
+"auto_apply_reset_credit_failed_body" = "การใช้อัตโนมัติล้มเหลว โปรดใช้ใน Codex ก่อนหมดอายุ";
+"claude_reset_credit_last_call_title" = "การรีเซ็ต Claude ใกล้หมดอายุ";
+"claude_reset_credit_last_call_body" = "การรีเซ็ต Claude ที่บันทึกไว้จะหมดอายุใน 10 นาที ใช้บน claude.ai หรือใน Claude Desktop";

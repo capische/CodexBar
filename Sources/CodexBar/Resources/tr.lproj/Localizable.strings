@@ -2679,3 +2679,13 @@
 "Mistral billing budget request failed." = "Mistral faturalandırma bütçesi isteği başarısız oldu.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %1$@ ücretlendirildi · %2$d istek (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %1$@ ücretlendirildi · %2$d istek (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "Sıfırlama kredilerini süresi dolmadan uygula";
+"auto_apply_reset_credits_subtitle" = "Bir sıfırlama kredisinin süresi dolmadan 10 dakika önce Codex onu otomatik kullanır, Claude ise son bir hatırlatma gönderir.";
+"auto_apply_reset_credit_applied_title" = "Codex sıfırlama kredisi uygulandı";
+"auto_apply_reset_credit_applied_body" = "Süresi dolmak üzere olan bir sıfırlama kredisi otomatik olarak uygulandı.";
+"auto_apply_reset_credit_failed_title" = "Codex sıfırlama kredisi uygulanmadı";
+"auto_apply_reset_credit_failed_body" = "Otomatik kullanım başarısız oldu. Süresi dolmadan Codex'te kullanın.";
+"claude_reset_credit_last_call_title" = "Claude sıfırlamasının süresi yakında doluyor";
+"claude_reset_credit_last_call_body" = "Kayıtlı bir Claude sıfırlamasının süresi 10 dakika içinde doluyor. claude.ai'da veya Claude Desktop'ta kullanın.";

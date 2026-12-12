@@ -20,6 +20,7 @@ struct SettingsDefaultsState {
     var predictivePaceWarningNotificationsEnabled: Bool
     var limitResetNotificationsEnabled: Bool
     var codexResetCreditExpiryNotificationsEnabled: Bool
+    var autoApplyResetCreditsBeforeExpiryEnabled: Bool
     var upcomingResetNotificationsEnabled: Bool
     var quotaWarningThresholdsRaw: [Int]
     var quotaWarningSessionThresholdsRaw: [Int]

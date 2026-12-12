@@ -2677,3 +2677,13 @@
 "Mistral billing budget request failed." = "Не удалось получить бюджет биллинга Mistral.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %1$@ списано · %2$d запрос (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %1$@ списано · %2$d запросов (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "Автоматически применять кредиты сброса до истечения";
+"auto_apply_reset_credits_subtitle" = "За 10 минут до истечения кредита сброса Codex применяет его автоматически, а Claude отправляет последнее напоминание.";
+"auto_apply_reset_credit_applied_title" = "Кредит сброса Codex применён";
+"auto_apply_reset_credit_applied_body" = "Кредит сброса, срок которого истекал, был применён автоматически.";
+"auto_apply_reset_credit_failed_title" = "Кредит сброса Codex не применён";
+"auto_apply_reset_credit_failed_body" = "Автоматическое применение не удалось. Используйте его в Codex до истечения срока.";
+"claude_reset_credit_last_call_title" = "Сброс Claude скоро истечёт";
+"claude_reset_credit_last_call_body" = "Сохранённый сброс Claude истечёт через 10 минут. Используйте его на claude.ai или в Claude Desktop.";

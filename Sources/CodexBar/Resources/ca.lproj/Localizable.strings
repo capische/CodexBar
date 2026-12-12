@@ -2678,3 +2678,13 @@
 "Mistral billing budget request failed." = "La sol·licitud del pressupost de facturació de Mistral ha fallat.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %1$@ cobrats · %2$d sol·licitud (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %1$@ cobrats · %2$d sol·licituds (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "Aplica els crèdits de restabliment abans que caduquin";
+"auto_apply_reset_credits_subtitle" = "10 minuts abans que caduqui un crèdit de restabliment, Codex el bescanvia automàticament i Claude envia un darrer avís.";
+"auto_apply_reset_credit_applied_title" = "Crèdit de restabliment de Codex aplicat";
+"auto_apply_reset_credit_applied_body" = "S’ha aplicat automàticament un crèdit de restabliment a punt de caducar.";
+"auto_apply_reset_credit_failed_title" = "Crèdit de restabliment de Codex no aplicat";
+"auto_apply_reset_credit_failed_body" = "El bescanvi automàtic ha fallat. Bescanvia’l a Codex abans que caduqui.";
+"claude_reset_credit_last_call_title" = "El restabliment de Claude caduca aviat";
+"claude_reset_credit_last_call_body" = "Un restabliment desat de Claude caduca d’aquí a 10 minuts. Fes-lo servir a claude.ai o a Claude Desktop.";

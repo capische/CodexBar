@@ -440,6 +440,10 @@ is stored on the token account in the config file and does not change quota fetc
     does not report saved reset credits, and optional Web enrichment never adds Web credits to another source,
     even when the account matches. The menu replaces the generic details row with one shared reset-credit section.
     CodexBar never redeems a reset; use Claude on the web or Claude Desktop.
+  - Expiry notifications match Codex: the optional-credits summary within three days of expiry, plus the opt-in
+    1 day / 1 hour countdown (Settings → Notifications → **Codex & Claude reset credit expiry**).
+  - With **Auto-apply reset credits before expiry** enabled, Claude gets a last-call notification 10 minutes before
+    a saved reset expires (Claude exposes no redeem API, so CodexBar does not redeem it).
 
 Enterprise spend details depend on the selected source. Auto stops at the first successful OAuth/CLI/Web result;
 it does not import a missing monthly spend cap from a different session. Select **Web API (cookies)** for

@@ -2680,3 +2680,13 @@
 "Mistral billing budget request failed." = "فشل طلب ميزانية فوترة Mistral.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %1$@ مفوترة · %2$d طلب (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %1$@ مفوترة · %2$d طلبات (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "تطبيق أرصدة إعادة الضبط تلقائيًا قبل انتهائها";
+"auto_apply_reset_credits_subtitle" = "قبل 10 دقائق من انتهاء رصيد إعادة الضبط، يستبدله Codex تلقائيًا ويرسل Claude تذكيرًا أخيرًا.";
+"auto_apply_reset_credit_applied_title" = "تم تطبيق رصيد إعادة ضبط Codex";
+"auto_apply_reset_credit_applied_body" = "تم تطبيق رصيد إعادة ضبط على وشك الانتهاء تلقائيًا.";
+"auto_apply_reset_credit_failed_title" = "لم يتم تطبيق رصيد إعادة ضبط Codex";
+"auto_apply_reset_credit_failed_body" = "فشل الاستبدال التلقائي. استبدله في Codex قبل انتهائه.";
+"claude_reset_credit_last_call_title" = "إعادة ضبط Claude تنتهي قريبًا";
+"claude_reset_credit_last_call_body" = "تنتهي إعادة ضبط Claude محفوظة خلال 10 دقائق. استخدمها على claude.ai أو في Claude Desktop.";

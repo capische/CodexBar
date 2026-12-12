@@ -2679,3 +2679,13 @@
 "Mistral billing budget request failed." = "Żądanie budżetu rozliczeń Mistral nie powiodło się.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %1$@ naliczono · %2$d żądanie (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %1$@ naliczono · %2$d żądania (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "Automatycznie używaj kredytów resetu przed wygaśnięciem";
+"auto_apply_reset_credits_subtitle" = "10 minut przed wygaśnięciem kredytu resetu Codex wykorzystuje go automatycznie, a Claude wysyła ostatnie przypomnienie.";
+"auto_apply_reset_credit_applied_title" = "Użyto kredytu resetu Codex";
+"auto_apply_reset_credit_applied_body" = "Kredyt resetu, który miał wygasnąć, został użyty automatycznie.";
+"auto_apply_reset_credit_failed_title" = "Nie użyto kredytu resetu Codex";
+"auto_apply_reset_credit_failed_body" = "Automatyczne użycie nie powiodło się. Użyj go w Codex przed wygaśnięciem.";
+"claude_reset_credit_last_call_title" = "Reset Claude wkrótce wygaśnie";
+"claude_reset_credit_last_call_body" = "Zapisany reset Claude wygaśnie za 10 minut. Użyj go na claude.ai lub w Claude Desktop.";

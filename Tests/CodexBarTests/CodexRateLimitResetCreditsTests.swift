@@ -251,3 +251,66 @@ struct CodexRateLimitResetCreditsTests {
             description: nil)
     }
 }
+
+struct CodexRateLimitResetCreditAutoRedeemTests {
+    private static func response(_ request: URLRequest, _ body: String) throws -> (Data, URLResponse) {
+        let url = try #require(request.url)
+        let response = try #require(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
+        return (Data(body.utf8), response)
+    }
+
+    @Test
+    func `redeems only the soonest credit inside the lead window`() async throws {
+        let now = Date(timeIntervalSince1970: 1_781_726_400)
+        let soon = ISO8601DateFormatter().string(from: now.addingTimeInterval(9 * 60))
+        let later = ISO8601DateFormatter().string(from: now.addingTimeInterval(2 * 86400))
+        let list = """
+        {"credits":[
+          {"id":"later-credit","reset_type":"weekly","status":"available","granted_at":"2026-01-01T00:00:00Z","expires_at":"\(later)"},
+          {"id":"soon-credit","reset_type":"weekly","status":"available","granted_at":"2026-01-01T00:00:00Z","expires_at":"\(soon)"}
+        ],"available_count":2}
+        """
+        let transport = ProviderHTTPTransportStub { request in
+            if request.httpMethod == "POST" {
+                #expect(request.url?.absoluteString ==
+                    "https://chatgpt.com/backend-api/wham/rate-limit-reset-credits/soon-credit/redeem")
+                #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer test-token")
+                return try Self.response(request, "{}")
+            }
+            return try Self.response(request, list)
+        }
+
+        let redeemed = try await CodexOAuthUsageFetcher.redeemExpiringRateLimitResetCredit(
+            accessToken: "test-token",
+            accountId: "account-123",
+            leadTime: 12 * 60,
+            now: now,
+            env: ["CODEX_HOME": "/tmp/codexbar-reset-credit-redeem-test"],
+            session: transport)
+
+        #expect(redeemed != nil)
+        let requests = await transport.requests()
+        #expect(requests.map(\.httpMethod) == ["GET", "POST"])
+    }
+
+    @Test
+    func `does not redeem when no credit is inside the lead window`() async throws {
+        let now = Date(timeIntervalSince1970: 1_781_726_400)
+        let later = ISO8601DateFormatter().string(from: now.addingTimeInterval(3600))
+        let list = """
+        {"credits":[{"id":"later-credit","reset_type":"weekly","status":"available","granted_at":"2026-01-01T00:00:00Z","expires_at":"\(later)"}],"available_count":1}
+        """
+        let transport = ProviderHTTPTransportStub { request in try Self.response(request, list) }
+
+        let redeemed = try await CodexOAuthUsageFetcher.redeemExpiringRateLimitResetCredit(
+            accessToken: "test-token",
+            accountId: nil,
+            leadTime: 12 * 60,
+            now: now,
+            env: ["CODEX_HOME": "/tmp/codexbar-reset-credit-redeem-none-test"],
+            session: transport)
+
+        #expect(redeemed == nil)
+        #expect(await transport.requests().count == 1)
+    }
+}

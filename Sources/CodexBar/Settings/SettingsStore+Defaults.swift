@@ -198,6 +198,15 @@ extension SettingsStore {
             key: "codexResetCreditExpiryNotificationsEnabled") }
     }
 
+    /// Opt-in: redeem a Codex reset credit shortly before it expires instead of letting it lapse.
+    var autoApplyResetCreditsBeforeExpiryEnabled: Bool {
+        get { self.defaultsState.autoApplyResetCreditsBeforeExpiryEnabled }
+        set { self.setDefault(
+            \.autoApplyResetCreditsBeforeExpiryEnabled,
+            newValue,
+            key: "autoApplyResetCreditsBeforeExpiryEnabled") }
+    }
+
     var upcomingResetNotificationsEnabled: Bool {
         get { self.defaultsState.upcomingResetNotificationsEnabled }
         set { self.setDefault(\.upcomingResetNotificationsEnabled, newValue, key: "upcomingResetNotificationsEnabled") }

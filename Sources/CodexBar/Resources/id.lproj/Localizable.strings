@@ -2678,3 +2678,13 @@
 "Mistral billing budget request failed." = "Permintaan anggaran penagihan Mistral gagal.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %1$@ ditagih · %2$d permintaan (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %1$@ ditagih · %2$d permintaan (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "Terapkan kredit reset otomatis sebelum kedaluwarsa";
+"auto_apply_reset_credits_subtitle" = "10 menit sebelum kredit reset kedaluwarsa, Codex menukarnya otomatis dan Claude mengirim pengingat terakhir.";
+"auto_apply_reset_credit_applied_title" = "Kredit reset Codex diterapkan";
+"auto_apply_reset_credit_applied_body" = "Kredit reset yang hampir kedaluwarsa diterapkan secara otomatis.";
+"auto_apply_reset_credit_failed_title" = "Kredit reset Codex tidak diterapkan";
+"auto_apply_reset_credit_failed_body" = "Penukaran otomatis gagal. Tukarkan di Codex sebelum kedaluwarsa.";
+"claude_reset_credit_last_call_title" = "Reset Claude segera kedaluwarsa";
+"claude_reset_credit_last_call_body" = "Reset Claude yang tersimpan kedaluwarsa dalam 10 menit. Gunakan di claude.ai atau Claude Desktop.";

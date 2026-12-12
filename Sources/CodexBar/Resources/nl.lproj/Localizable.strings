@@ -2673,3 +2673,13 @@
 "Mistral billing budget request failed." = "Het verzoek om het factureringsbudget van Mistral is mislukt.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %1$@ in rekening gebracht · %2$d verzoek (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %1$@ in rekening gebracht · %2$d verzoeken (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "Resettegoed automatisch toepassen vóór verloop";
+"auto_apply_reset_credits_subtitle" = "10 minuten voordat resettegoed verloopt, wisselt Codex het automatisch in en stuurt Claude een laatste herinnering.";
+"auto_apply_reset_credit_applied_title" = "Codex-resettegoed toegepast";
+"auto_apply_reset_credit_applied_body" = "Resettegoed dat bijna verliep is automatisch toegepast.";
+"auto_apply_reset_credit_failed_title" = "Codex-resettegoed niet toegepast";
+"auto_apply_reset_credit_failed_body" = "Automatisch inwisselen is mislukt. Wissel het in Codex in voordat het verloopt.";
+"claude_reset_credit_last_call_title" = "Claude-reset verloopt binnenkort";
+"claude_reset_credit_last_call_body" = "Een opgeslagen Claude-reset verloopt over 10 minuten. Gebruik hem op claude.ai of in Claude Desktop.";

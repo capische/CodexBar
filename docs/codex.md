@@ -71,7 +71,12 @@ Usage source picker:
   A late first refresh sends one notice and consumes earlier reminder stages; it does not replay missed alerts.
   Repeated refreshes, restarts, and account changes do not repeat a recorded reminder. Credit display visibility
   does not gate the opt-in countdowns. Used, redeeming, expired, unknown-status, and no-expiry credits stay silent.
-  CodexBar does not redeem or modify reset credits.
+  The usage path never redeems or modifies reset credits. The same countdown toggle also covers Claude saved resets.
+- Settings → Notifications → **Auto-apply reset credits before expiry** (off by default) arms a timer for the
+  soonest-expiring available credit and, 10 minutes before it expires, re-reads the inventory and sends
+  `POST …/wham/rate-limit-reset-credits/<id>/redeem` for that credit only. The redeem route is not a published
+  contract; a failure posts one notification for that credit and is never retried in a loop. Raw credit IDs stay
+  inside the redeem call and never enter a snapshot. Only the ambient (non-token-account) Codex login is used.
 - `rate_limit.primary_window` / `secondary_window` map to the session/weekly lanes.
 - When a response explicitly reports a fixed 30-day window (`limit_window_seconds: 2592000`),
   pace uses those 43,200 minutes rather than inferring a calendar month from the reset date.

@@ -2675,3 +2675,13 @@
 "Mistral billing budget request failed." = "Begäran om Mistrals faktureringsbudget misslyckades.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %1$@ debiterat · %2$d begäran (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %1$@ debiterat · %2$d förfrågningar (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "Använd återställningskrediter före utgång";
+"auto_apply_reset_credits_subtitle" = "10 minuter innan en återställningskredit går ut löser Codex in den automatiskt och Claude skickar en sista påminnelse.";
+"auto_apply_reset_credit_applied_title" = "Codex-återställningskredit använd";
+"auto_apply_reset_credit_applied_body" = "En återställningskredit som snart gick ut användes automatiskt.";
+"auto_apply_reset_credit_failed_title" = "Codex-återställningskredit inte använd";
+"auto_apply_reset_credit_failed_body" = "Automatisk inlösen misslyckades. Lös in den i Codex innan den går ut.";
+"claude_reset_credit_last_call_title" = "Claude-återställning går snart ut";
+"claude_reset_credit_last_call_body" = "En sparad Claude-återställning går ut om 10 minuter. Använd den på claude.ai eller i Claude Desktop.";

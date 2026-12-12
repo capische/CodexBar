@@ -2680,3 +2680,13 @@
 "Mistral billing budget request failed." = "درخواست بودجهٔ صورتحساب Mistral ناموفق بود.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %1$@ صورت‌حساب · %2$d درخواست (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %1$@ صورت‌حساب · %2$d درخواست (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "اعمال خودکار اعتبارهای بازنشانی پیش از انقضا";
+"auto_apply_reset_credits_subtitle" = "۱۰ دقیقه پیش از انقضای اعتبار بازنشانی، Codex آن را خودکار استفاده می‌کند و Claude یادآوری پایانی می‌فرستد.";
+"auto_apply_reset_credit_applied_title" = "اعتبار بازنشانی Codex اعمال شد";
+"auto_apply_reset_credit_applied_body" = "یک اعتبار بازنشانی در آستانهٔ انقضا خودکار اعمال شد.";
+"auto_apply_reset_credit_failed_title" = "اعتبار بازنشانی Codex اعمال نشد";
+"auto_apply_reset_credit_failed_body" = "استفادهٔ خودکار ناموفق بود. پیش از انقضا آن را در Codex استفاده کنید.";
+"claude_reset_credit_last_call_title" = "بازنشانی Claude به‌زودی منقضی می‌شود";
+"claude_reset_credit_last_call_body" = "یک بازنشانی ذخیره‌شدهٔ Claude تا ۱۰ دقیقهٔ دیگر منقضی می‌شود. از آن در claude.ai یا Claude Desktop استفاده کنید.";

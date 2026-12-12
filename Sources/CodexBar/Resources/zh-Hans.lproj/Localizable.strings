@@ -2666,3 +2666,13 @@
 "Mistral billing budget request failed." = "Mistral 计费预算请求失败。";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot：%1$@ 已计费 · %2$d 次请求（%3$@）";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot：%1$@ 已计费 · %2$d 次请求（%3$@）";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "到期前自动使用重置卡";
+"auto_apply_reset_credits_subtitle" = "重置卡到期前 10 分钟，Codex 会自动兑换，Claude 会发送最后提醒。";
+"auto_apply_reset_credit_applied_title" = "已使用 Codex 重置卡";
+"auto_apply_reset_credit_applied_body" = "一张即将到期的重置卡已自动使用。";
+"auto_apply_reset_credit_failed_title" = "未能使用 Codex 重置卡";
+"auto_apply_reset_credit_failed_body" = "自动兑换失败。请在到期前在 Codex 中兑换。";
+"claude_reset_credit_last_call_title" = "Claude 重置即将到期";
+"claude_reset_credit_last_call_body" = "一次已保存的 Claude 重置将在 10 分钟后到期。请在 claude.ai 或 Claude Desktop 中使用。";

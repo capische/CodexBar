@@ -2675,3 +2675,13 @@
 "Mistral billing budget request failed." = "Fallou a solicitude do orzamento de facturación de Mistral.";
 "Grok Bot: %@ charged · %d request (%@)" = "Grok Bot: %1$@ cobrados · %2$d solicitude (%3$@)";
 "Grok Bot: %@ charged · %d requests (%@)" = "Grok Bot: %1$@ cobrados · %2$d solicitudes (%3$@)";
+
+/* Reset credit auto-apply */
+"auto_apply_reset_credits_title" = "Aplicar os créditos de restablecemento antes de caducar";
+"auto_apply_reset_credits_subtitle" = "10 minutos antes de que caduque un crédito de restablecemento, Codex canxéao automaticamente e Claude envía un último aviso.";
+"auto_apply_reset_credit_applied_title" = "Crédito de restablecemento de Codex aplicado";
+"auto_apply_reset_credit_applied_body" = "Aplicouse automaticamente un crédito de restablecemento a piques de caducar.";
+"auto_apply_reset_credit_failed_title" = "Crédito de restablecemento de Codex non aplicado";
+"auto_apply_reset_credit_failed_body" = "O canxe automático fallou. Canxéao en Codex antes de que caduque.";
+"claude_reset_credit_last_call_title" = "O restablecemento de Claude caduca pronto";
+"claude_reset_credit_last_call_body" = "Un restablecemento gardado de Claude caduca en 10 minutos. Úsao en claude.ai ou en Claude Desktop.";

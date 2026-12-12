@@ -21,22 +21,41 @@ extension UsageStore {
         else {
             return
         }
-        CodexResetCreditExpiryNotifier(userDefaults: self.settings.userDefaults) { [weak self] prefix, title, body in
-            AppNotifications.shared.post(
-                idPrefix: prefix,
-                title: title,
-                body: body,
-                isCurrent: { [weak self] in
-                    guard let self, self.isEnabled(.codex) else { return false }
-                    return prefix == CodexResetCreditExpiryNotifier.countdownNotificationPrefix
-                        ? self.settings.codexResetCreditExpiryNotificationsEnabled
-                        : self.settings.showOptionalCreditsAndExtraUsage
-                })
-        }.postExpiringCreditsIfNeeded(
+        self.resetCreditExpiryNotifier(provider: .codex).postExpiringCreditsIfNeeded(
             snapshot: resetCredits,
             summaryEnabled: self.settings.showOptionalCreditsAndExtraUsage,
             countdownEnabled: self.settings.codexResetCreditExpiryNotificationsEnabled,
             resetStyle: self.settings.resetTimeDisplayStyle)
+    }
+
+    /// Claude saved resets get the same expiry summary and 1 day / 1 hour countdown as Codex reset credits.
+    func handleClaudeResetCreditNotifications(snapshot: UsageSnapshot) {
+        guard let resetCredits = snapshot.claudeResetCredits else { return }
+        self.resetCreditExpiryNotifier(provider: .claude).postExpiringClaudeCreditsIfNeeded(
+            snapshot: resetCredits,
+            summaryEnabled: self.settings.showOptionalCreditsAndExtraUsage,
+            countdownEnabled: self.settings.codexResetCreditExpiryNotificationsEnabled,
+            resetStyle: self.settings.resetTimeDisplayStyle)
+    }
+
+    private func resetCreditExpiryNotifier(provider: UsageProvider) -> CodexResetCreditExpiryNotifier {
+        let countdownPrefixes: Set<String> = [
+            CodexResetCreditExpiryNotifier.countdownNotificationPrefix,
+            CodexResetCreditExpiryNotifier.claudeCountdownNotificationPrefix,
+        ]
+        return CodexResetCreditExpiryNotifier(userDefaults: self.settings.userDefaults) { [weak self] prefix, title, body in
+            AppNotifications.shared.post(
+                idPrefix: prefix,
+                title: title,
+                body: body,
+                provider: provider,
+                isCurrent: { [weak self] in
+                    guard let self, self.isEnabled(provider) else { return false }
+                    return countdownPrefixes.contains(prefix)
+                        ? self.settings.codexResetCreditExpiryNotificationsEnabled
+                        : self.settings.showOptionalCreditsAndExtraUsage
+                })
+        }
     }
 
     nonisolated static func attachingCodexResetCreditsIfNeeded(
