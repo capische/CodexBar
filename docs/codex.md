@@ -72,6 +72,9 @@ Usage source picker:
   Repeated refreshes, restarts, and account changes do not repeat a recorded reminder. Credit display visibility
   does not gate the opt-in countdowns. Used, redeeming, expired, unknown-status, and no-expiry credits stay silent.
   The usage path never redeems or modifies reset credits. The same countdown toggle also covers Claude saved resets.
+- The countdown and auto-apply are stored per provider. Toggle them in the menu (**Limits**, shown while a reset is
+  saved) or on the Codex and Claude provider settings pages; the Notifications switches set both providers at once and
+  show as on only when both are.
 - Settings → Notifications → **Auto-apply reset credits before expiry** (off by default) arms a timer for the
   soonest-expiring available credit and, 10 minutes before it expires, re-reads the inventory and sends
   `POST …/wham/rate-limit-reset-credits/consume` with `redeem_request_id` (a fresh idempotency key) and `credit_id`,

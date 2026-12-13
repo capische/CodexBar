@@ -2697,3 +2697,6 @@
 "claude_reset_wake_offer_title" = "El restablecimiento de Claude caduca en menos de un día";
 "claude_reset_wake_offer_note" = "Claude puede rechazarlo si no has alcanzado un límite de uso.";
 "claude_reset_wake_admin_prompt" = "CodexBar quiere programar una activación para tu restablecimiento de Claude.";
+"limits_menu_title" = "Límites";
+"limits_auto_reset_title" = "Restablecer los límites automáticamente antes de que caduquen";
+"limits_reminder_title" = "Recordarme antes de que caduque un restablecimiento";

@@ -2698,3 +2698,6 @@
 "claude_reset_wake_offer_title" = "Claude-återställningen går ut inom ett dygn";
 "claude_reset_wake_offer_note" = "Claude kan neka den om du inte har nått en användningsgräns.";
 "claude_reset_wake_admin_prompt" = "CodexBar vill schemalägga en väckning för din Claude-återställning.";
+"limits_menu_title" = "Gränser";
+"limits_auto_reset_title" = "Återställ gränser automatiskt före utgång";
+"limits_reminder_title" = "Påminn mig innan en återställning går ut";

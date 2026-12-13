@@ -2703,3 +2703,6 @@
 "claude_reset_wake_offer_title" = "Il ripristino Claude scade entro un giorno";
 "claude_reset_wake_offer_note" = "Claude potrebbe rifiutarlo se non hai raggiunto un limite di utilizzo.";
 "claude_reset_wake_admin_prompt" = "CodexBar vuole programmare una riattivazione per il ripristino Claude.";
+"limits_menu_title" = "Limiti";
+"limits_auto_reset_title" = "Reimposta i limiti automaticamente prima della scadenza";
+"limits_reminder_title" = "Ricordamelo prima che scada un ripristino";

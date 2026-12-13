@@ -165,7 +165,7 @@ struct ClaudeProviderImplementation: ProviderImplementation {
             isVisible: { context.settings.claudeSwapEnabled },
             onChange: nil)
 
-        return [
+        return context.resetCreditToggles() + [
             ProviderSettingsToggleDescriptor(
                 id: "claude-desktop-cookies",
                 title: "Use Claude desktop app cookies",

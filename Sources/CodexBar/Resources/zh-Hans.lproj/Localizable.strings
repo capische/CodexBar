@@ -2689,3 +2689,6 @@
 "claude_reset_wake_offer_title" = "Claude 重置将在一天内过期";
 "claude_reset_wake_offer_note" = "如果你未达到用量上限，Claude 可能会拒绝。";
 "claude_reset_wake_admin_prompt" = "CodexBar 想要为你的 Claude 重置安排一次唤醒。";
+"limits_menu_title" = "限额";
+"limits_auto_reset_title" = "到期前自动重置限额";
+"limits_reminder_title" = "重置到期前提醒我";

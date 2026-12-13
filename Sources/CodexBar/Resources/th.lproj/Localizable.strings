@@ -2701,3 +2701,6 @@
 "claude_reset_wake_offer_title" = "การรีเซ็ต Claude จะหมดอายุภายในหนึ่งวัน";
 "claude_reset_wake_offer_note" = "Claude อาจปฏิเสธหากคุณยังไม่ถึงขีดจำกัดการใช้งาน";
 "claude_reset_wake_admin_prompt" = "CodexBar ต้องการตั้งเวลาปลุกเครื่องสำหรับการรีเซ็ต Claude ของคุณ";
+"limits_menu_title" = "ขีดจำกัด";
+"limits_auto_reset_title" = "รีเซ็ตขีดจำกัดอัตโนมัติก่อนหมดอายุ";
+"limits_reminder_title" = "เตือนฉันก่อนการรีเซ็ตหมดอายุ";

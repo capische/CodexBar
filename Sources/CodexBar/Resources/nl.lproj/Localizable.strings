@@ -2696,3 +2696,6 @@
 "claude_reset_wake_offer_title" = "Claude-reset verloopt binnen een dag";
 "claude_reset_wake_offer_note" = "Claude kan hem weigeren als je geen gebruikslimiet hebt bereikt.";
 "claude_reset_wake_admin_prompt" = "CodexBar wil een wekmoment plannen voor je Claude-reset.";
+"limits_menu_title" = "Limieten";
+"limits_auto_reset_title" = "Limieten automatisch resetten vóór de vervaldatum";
+"limits_reminder_title" = "Herinner me voordat een reset verloopt";

@@ -2701,3 +2701,6 @@
 "claude_reset_wake_offer_title" = "Reset Claude kedaluwarsa dalam sehari";
 "claude_reset_wake_offer_note" = "Claude mungkin menolaknya jika Anda belum mencapai batas penggunaan.";
 "claude_reset_wake_admin_prompt" = "CodexBar ingin menjadwalkan bangun untuk reset Claude Anda.";
+"limits_menu_title" = "Batas";
+"limits_auto_reset_title" = "Reset batas otomatis sebelum kedaluwarsa";
+"limits_reminder_title" = "Ingatkan saya sebelum reset kedaluwarsa";

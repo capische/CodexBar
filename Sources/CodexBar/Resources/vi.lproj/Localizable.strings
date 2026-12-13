@@ -2700,3 +2700,6 @@
 "claude_reset_wake_offer_title" = "Lượt đặt lại Claude sẽ hết hạn trong vòng một ngày";
 "claude_reset_wake_offer_note" = "Claude có thể từ chối nếu bạn chưa chạm giới hạn sử dụng.";
 "claude_reset_wake_admin_prompt" = "CodexBar muốn lên lịch đánh thức máy cho lượt đặt lại Claude của bạn.";
+"limits_menu_title" = "Giới hạn";
+"limits_auto_reset_title" = "Tự động đặt lại giới hạn trước khi hết hạn";
+"limits_reminder_title" = "Nhắc tôi trước khi lượt đặt lại hết hạn";

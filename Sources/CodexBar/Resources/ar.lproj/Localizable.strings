@@ -2703,3 +2703,6 @@
 "claude_reset_wake_offer_title" = "تنتهي إعادة تعيين Claude خلال يوم";
 "claude_reset_wake_offer_note" = "قد يرفضها Claude ما لم تكن قد بلغت حد الاستخدام.";
 "claude_reset_wake_admin_prompt" = "يريد CodexBar جدولة إيقاظ لإعادة تعيين Claude.";
+"limits_menu_title" = "الحدود";
+"limits_auto_reset_title" = "إعادة ضبط الحدود تلقائيًا قبل انتهاء الصلاحية";
+"limits_reminder_title" = "ذكّرني قبل انتهاء صلاحية إعادة الضبط";

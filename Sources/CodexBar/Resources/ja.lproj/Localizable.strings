@@ -2699,3 +2699,6 @@
 "claude_reset_wake_offer_title" = "Claudeのリセットが1日以内に期限切れになります";
 "claude_reset_wake_offer_note" = "使用量の上限に達していない場合、Claudeに拒否されることがあります。";
 "claude_reset_wake_admin_prompt" = "CodexBarがClaudeのリセットのためにスリープ解除を予約しようとしています。";
+"limits_menu_title" = "制限";
+"limits_auto_reset_title" = "期限切れ前に制限を自動でリセット";
+"limits_reminder_title" = "リセットの期限切れ前に通知";

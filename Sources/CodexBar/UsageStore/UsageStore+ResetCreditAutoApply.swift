@@ -152,7 +152,28 @@ extension UsageStore {
     }
 
     func isResetCreditAutoApplyEnabled(_ provider: UsageProvider) -> Bool {
-        self.settings.autoApplyResetCreditsBeforeExpiryEnabled && self.isEnabled(provider)
+        self.settings.isResetCreditOptionEnabled(.autoApply, for: provider) && self.isEnabled(provider)
+    }
+
+    /// Changes one provider's option and acts on it now instead of at the next scheduled refresh.
+    func setResetCreditOption(_ option: ResetCreditOption, enabled: Bool, for provider: UsageProvider) {
+        self.settings.setResetCreditOption(option, enabled: enabled, for: provider)
+        if option == .autoApply, !enabled { self.disarmResetCreditAutoApply(provider) }
+        guard enabled, self.startupBehavior.automaticallyStartsBackgroundWork else { return }
+        // Arming needs the inventory, source and account of a real refresh.
+        Task { @MainActor [weak self] in
+            await ProviderInteractionContext.$current.withValue(.background) {
+                await self?.refreshProvider(provider, coalesceIfRefreshing: true)
+            }
+        }
+    }
+
+    private func disarmResetCreditAutoApply(_ provider: UsageProvider) {
+        self.resetCreditAutoApplyStates[provider]?.task?.cancel()
+        self.resetCreditAutoApplyStates[provider]?.task = nil
+        self.resetCreditAutoApplyStates[provider]?.fireDate = nil
+        self.resetCreditAutoApplyStates[provider]?.targetExpiry = nil
+        self.resetCreditWakeCoordinators[provider]?.update(expiry: nil)
     }
 
     func handleResetCreditWakeChoice(_ choice: ResetCreditWakeChoice, identifier: String) {

@@ -2698,3 +2698,6 @@
 "claude_reset_wake_offer_title" = "La réinitialisation Claude expire dans moins d’un jour";
 "claude_reset_wake_offer_note" = "Claude peut la refuser si aucune limite d’utilisation n’est atteinte.";
 "claude_reset_wake_admin_prompt" = "CodexBar souhaite programmer un réveil pour votre réinitialisation Claude.";
+"limits_menu_title" = "Limites";
+"limits_auto_reset_title" = "Réinitialiser les limites automatiquement avant expiration";
+"limits_reminder_title" = "Me rappeler avant l’expiration d’une réinitialisation";

@@ -611,6 +611,10 @@ extension SettingsStore {
                 forKey: "codexResetCreditExpiryNotificationsEnabled"),
             autoApplyResetCreditsBeforeExpiryEnabled: userDefaults.bool(
                 forKey: "autoApplyResetCreditsBeforeExpiryEnabled"),
+            resetCreditAutoApplyByProvider: userDefaults.dictionary(
+                forKey: "resetCreditAutoApplyByProvider") as? [String: Bool] ?? [:],
+            resetCreditRemindersByProvider: userDefaults.dictionary(
+                forKey: "resetCreditRemindersByProvider") as? [String: Bool] ?? [:],
             upcomingResetNotificationsEnabled: notificationDefaults.upcomingResetNotificationsEnabled,
             quotaWarningThresholdsRaw: quotaWarnings.thresholdsRaw,
             quotaWarningSessionThresholdsRaw: quotaWarnings.sessionThresholdsRaw,

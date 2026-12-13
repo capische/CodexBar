@@ -2667,3 +2667,6 @@
 "claude_reset_wake_offer_title" = "Claude 초기화가 하루 안에 만료됩니다";
 "claude_reset_wake_offer_note" = "사용 한도에 도달하지 않았다면 Claude가 거부할 수 있습니다.";
 "claude_reset_wake_admin_prompt" = "CodexBar가 Claude 초기화를 위해 깨우기를 예약하려고 합니다.";
+"limits_menu_title" = "한도";
+"limits_auto_reset_title" = "만료 전에 한도 자동 재설정";
+"limits_reminder_title" = "재설정이 만료되기 전에 알림";

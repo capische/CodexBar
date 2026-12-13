@@ -2703,3 +2703,6 @@
 "claude_reset_wake_offer_title" = "بازنشانی Claude تا کمتر از یک روز دیگر منقضی می‌شود";
 "claude_reset_wake_offer_note" = "اگر به سقف استفاده نرسیده باشید، ممکن است Claude آن را نپذیرد.";
 "claude_reset_wake_admin_prompt" = "CodexBar می‌خواهد بیدارشدن مک را برای بازنشانی Claude زمان‌بندی کند.";
+"limits_menu_title" = "محدودیت‌ها";
+"limits_auto_reset_title" = "بازنشانی خودکار محدودیت‌ها پیش از انقضا";
+"limits_reminder_title" = "یادآوری پیش از انقضای بازنشانی";

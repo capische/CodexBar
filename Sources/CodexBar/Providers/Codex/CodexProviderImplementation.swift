@@ -69,7 +69,7 @@ struct CodexProviderImplementation: ProviderImplementation {
             "[\(L("weekly_progress_work_days_title")) = \(L("Automatic"))]",
         ].joined(separator: " ")
 
-        return [
+        return context.resetCreditToggles() + [
             ProviderSettingsToggleDescriptor(
                 id: "codex-local-session-cost-ledger",
                 title: "Local session cost estimates",

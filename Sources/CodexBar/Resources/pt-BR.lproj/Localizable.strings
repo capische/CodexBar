@@ -2699,3 +2699,6 @@
 "claude_reset_wake_offer_title" = "O reset do Claude expira em menos de um dia";
 "claude_reset_wake_offer_note" = "O Claude pode recusá-lo se você não tiver atingido um limite de uso.";
 "claude_reset_wake_admin_prompt" = "O CodexBar quer agendar um despertar para o seu reset do Claude.";
+"limits_menu_title" = "Limites";
+"limits_auto_reset_title" = "Redefinir os limites automaticamente antes de expirar";
+"limits_reminder_title" = "Lembrar antes que uma redefinição expire";

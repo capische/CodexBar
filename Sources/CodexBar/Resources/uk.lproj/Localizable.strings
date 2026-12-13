@@ -2699,3 +2699,6 @@
 "claude_reset_wake_offer_title" = "Скидання Claude спливає протягом доби";
 "claude_reset_wake_offer_note" = "Claude може відхилити його, якщо ліміту використання не досягнуто.";
 "claude_reset_wake_admin_prompt" = "CodexBar хоче запланувати пробудження для скидання Claude.";
+"limits_menu_title" = "Ліміти";
+"limits_auto_reset_title" = "Автоматично скидати ліміти до завершення терміну дії";
+"limits_reminder_title" = "Нагадувати до завершення терміну дії скидання";

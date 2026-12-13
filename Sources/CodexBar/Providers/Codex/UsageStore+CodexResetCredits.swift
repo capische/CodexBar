@@ -24,7 +24,7 @@ extension UsageStore {
         self.resetCreditExpiryNotifier(provider: .codex).postExpiringCreditsIfNeeded(
             snapshot: resetCredits,
             summaryEnabled: self.settings.showOptionalCreditsAndExtraUsage,
-            countdownEnabled: self.settings.codexResetCreditExpiryNotificationsEnabled,
+            countdownEnabled: self.settings.isResetCreditOptionEnabled(.reminder, for: .codex),
             resetStyle: self.settings.resetTimeDisplayStyle)
     }
 
@@ -35,7 +35,7 @@ extension UsageStore {
         self.resetCreditExpiryNotifier(provider: .claude).postExpiringClaudeCreditsIfNeeded(
             snapshot: resetCredits,
             summaryEnabled: self.settings.showOptionalCreditsAndExtraUsage,
-            countdownEnabled: self.settings.codexResetCreditExpiryNotificationsEnabled,
+            countdownEnabled: self.settings.isResetCreditOptionEnabled(.reminder, for: .claude),
             resetStyle: self.settings.resetTimeDisplayStyle)
     }
 
@@ -55,7 +55,7 @@ extension UsageStore {
                 isCurrent: { [weak self] in
                     guard let self, self.isEnabled(provider) else { return false }
                     return countdownPrefixes.contains(prefix)
-                        ? self.settings.codexResetCreditExpiryNotificationsEnabled
+                        ? self.settings.isResetCreditOptionEnabled(.reminder, for: provider)
                         : self.settings.showOptionalCreditsAndExtraUsage
                 })
         }

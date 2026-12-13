@@ -2702,3 +2702,6 @@
 "claude_reset_wake_offer_title" = "Claude sıfırlamasının süresi bir gün içinde doluyor";
 "claude_reset_wake_offer_note" = "Kullanım sınırına ulaşmadıysanız Claude bunu reddedebilir.";
 "claude_reset_wake_admin_prompt" = "CodexBar, Claude sıfırlamanız için bir uyandırma planlamak istiyor.";
+"limits_menu_title" = "Sınırlar";
+"limits_auto_reset_title" = "Süresi dolmadan sınırları otomatik sıfırla";
+"limits_reminder_title" = "Sıfırlamanın süresi dolmadan hatırlat";

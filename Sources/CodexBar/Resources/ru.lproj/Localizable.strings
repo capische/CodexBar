@@ -2700,3 +2700,6 @@
 "claude_reset_wake_offer_title" = "Сброс Claude истекает в течение суток";
 "claude_reset_wake_offer_note" = "Claude может отклонить его, если лимит использования не достигнут.";
 "claude_reset_wake_admin_prompt" = "CodexBar хочет запланировать пробуждение для сброса Claude.";
+"limits_menu_title" = "Лимиты";
+"limits_auto_reset_title" = "Автоматически сбрасывать лимиты до истечения срока";
+"limits_reminder_title" = "Напоминать до истечения срока сброса";

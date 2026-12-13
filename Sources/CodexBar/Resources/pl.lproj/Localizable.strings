@@ -2702,3 +2702,6 @@
 "claude_reset_wake_offer_title" = "Reset Claude wygasa w ciągu doby";
 "claude_reset_wake_offer_note" = "Claude może go odrzucić, jeśli limit użycia nie został osiągnięty.";
 "claude_reset_wake_admin_prompt" = "CodexBar chce zaplanować wybudzenie na reset Claude.";
+"limits_menu_title" = "Limity";
+"limits_auto_reset_title" = "Automatycznie resetuj limity przed wygaśnięciem";
+"limits_reminder_title" = "Przypomnij przed wygaśnięciem resetu";
