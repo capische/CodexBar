@@ -99,7 +99,8 @@ extension UsageStore {
             self.handleClaudeResetCreditNotifications(snapshot: snapshot)
         }
         if context.tokenAccount == nil {
-            self.scheduleResetCreditAutoApply(provider: provider, snapshot: snapshot)
+            self.scheduleResetCreditAutoApply(
+                provider: provider, snapshot: snapshot, sourceLabel: result.sourceLabel)
         }
         return (warningAccounts.source, sessionRestored)
     }

@@ -2680,7 +2680,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Tự động dùng tín dụng đặt lại trước khi hết hạn";
-"auto_apply_reset_credits_subtitle" = "10 phút trước khi tín dụng đặt lại hết hạn, Codex tự động đổi và Claude gửi lời nhắc cuối.";
+"auto_apply_reset_credits_subtitle" = "10 phút trước khi lượt đặt lại Codex hoặc Claude đã lưu hết hạn, CodexBar tự động dùng lượt đó.";
 "auto_apply_reset_credit_applied_title" = "Đã dùng tín dụng đặt lại Codex";
 "auto_apply_reset_credit_applied_body" = "Một tín dụng đặt lại sắp hết hạn đã được dùng tự động.";
 "auto_apply_reset_credit_failed_title" = "Chưa dùng được tín dụng đặt lại Codex";
@@ -2695,3 +2695,8 @@
 "reset_wake_action_keep_awake" = "Giữ máy thức";
 "reset_wake_action_schedule" = "Đánh thức để đặt lại";
 "reset_wake_admin_prompt" = "CodexBar muốn lên lịch đánh thức máy cho lượt đặt lại Codex của bạn.";
+"claude_reset_credit_applied_title" = "Đã dùng tín dụng đặt lại Claude";
+"claude_reset_credit_needs_limit_body" = "Một lượt đặt lại Claude đã lưu sẽ hết hạn sau 10 phút. Claude chỉ chấp nhận khi bạn đã chạm giới hạn sử dụng, nên CodexBar không thể dùng.";
+"claude_reset_wake_offer_title" = "Lượt đặt lại Claude sẽ hết hạn trong vòng một ngày";
+"claude_reset_wake_offer_note" = "Claude có thể từ chối nếu bạn chưa chạm giới hạn sử dụng.";
+"claude_reset_wake_admin_prompt" = "CodexBar muốn lên lịch đánh thức máy cho lượt đặt lại Claude của bạn.";

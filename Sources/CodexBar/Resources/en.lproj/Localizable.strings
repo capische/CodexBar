@@ -2684,7 +2684,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Auto-apply reset credits before expiry";
-"auto_apply_reset_credits_subtitle" = "10 minutes before a reset credit expires, Codex redeems it automatically and Claude sends a last-call reminder.";
+"auto_apply_reset_credits_subtitle" = "10 minutes before a saved Codex or Claude reset expires, CodexBar uses it automatically.";
 "auto_apply_reset_credit_applied_title" = "Codex reset credit applied";
 "auto_apply_reset_credit_applied_body" = "A reset credit about to expire was applied automatically.";
 "auto_apply_reset_credit_failed_title" = "Codex reset credit not applied";
@@ -2699,3 +2699,8 @@
 "reset_wake_action_keep_awake" = "Keep Awake";
 "reset_wake_action_schedule" = "Wake for Reset";
 "reset_wake_admin_prompt" = "CodexBar wants to schedule a wake-up for your Codex reset.";
+"claude_reset_credit_applied_title" = "Claude reset credit applied";
+"claude_reset_credit_needs_limit_body" = "A saved Claude reset expires in 10 minutes. Claude only accepts it while you are at a usage limit, so CodexBar could not use it.";
+"claude_reset_wake_offer_title" = "Claude reset expires within a day";
+"claude_reset_wake_offer_note" = "Claude may refuse it unless you are at a usage limit.";
+"claude_reset_wake_admin_prompt" = "CodexBar wants to schedule a wake-up for your Claude reset.";

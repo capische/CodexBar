@@ -2677,7 +2677,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Reset-Guthaben vor Ablauf automatisch einlösen";
-"auto_apply_reset_credits_subtitle" = "10 Minuten vor Ablauf eines Reset-Guthabens löst Codex es automatisch ein und Claude sendet eine letzte Erinnerung.";
+"auto_apply_reset_credits_subtitle" = "10 Minuten vor Ablauf eines gespeicherten Codex- oder Claude-Resets löst CodexBar ihn automatisch ein.";
 "auto_apply_reset_credit_applied_title" = "Codex-Reset-Guthaben eingelöst";
 "auto_apply_reset_credit_applied_body" = "Ein bald ablaufendes Reset-Guthaben wurde automatisch eingelöst.";
 "auto_apply_reset_credit_failed_title" = "Codex-Reset-Guthaben nicht eingelöst";
@@ -2692,3 +2692,8 @@
 "reset_wake_action_keep_awake" = "Wach halten";
 "reset_wake_action_schedule" = "Für Reset aufwecken";
 "reset_wake_admin_prompt" = "CodexBar möchte ein Aufwecken für deinen Codex-Reset planen.";
+"claude_reset_credit_applied_title" = "Claude-Reset-Guthaben eingelöst";
+"claude_reset_credit_needs_limit_body" = "Ein gespeicherter Claude-Reset läuft in 10 Minuten ab. Claude akzeptiert ihn nur, wenn ein Nutzungslimit erreicht ist. Deshalb konnte CodexBar ihn nicht einlösen.";
+"claude_reset_wake_offer_title" = "Claude-Reset läuft innerhalb eines Tages ab";
+"claude_reset_wake_offer_note" = "Claude lehnt ihn möglicherweise ab, solange kein Nutzungslimit erreicht ist.";
+"claude_reset_wake_admin_prompt" = "CodexBar möchte ein Aufwecken für deinen Claude-Reset planen.";

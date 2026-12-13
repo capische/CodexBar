@@ -2678,7 +2678,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Appliquer les crédits de réinitialisation avant expiration";
-"auto_apply_reset_credits_subtitle" = "10 minutes avant l’expiration d’un crédit de réinitialisation, Codex l’utilise automatiquement et Claude envoie un dernier rappel.";
+"auto_apply_reset_credits_subtitle" = "10 minutes avant l’expiration d’une réinitialisation Codex ou Claude enregistrée, CodexBar l’utilise automatiquement.";
 "auto_apply_reset_credit_applied_title" = "Crédit de réinitialisation Codex appliqué";
 "auto_apply_reset_credit_applied_body" = "Un crédit de réinitialisation sur le point d’expirer a été appliqué automatiquement.";
 "auto_apply_reset_credit_failed_title" = "Crédit de réinitialisation Codex non appliqué";
@@ -2693,3 +2693,8 @@
 "reset_wake_action_keep_awake" = "Garder actif";
 "reset_wake_action_schedule" = "Réveiller à temps";
 "reset_wake_admin_prompt" = "CodexBar souhaite programmer un réveil pour votre réinitialisation Codex.";
+"claude_reset_credit_applied_title" = "Crédit de réinitialisation Claude appliqué";
+"claude_reset_credit_needs_limit_body" = "Une réinitialisation Claude enregistrée expire dans 10 minutes. Claude ne l’accepte que lorsqu’une limite d’utilisation est atteinte : CodexBar n’a donc pas pu l’utiliser.";
+"claude_reset_wake_offer_title" = "La réinitialisation Claude expire dans moins d’un jour";
+"claude_reset_wake_offer_note" = "Claude peut la refuser si aucune limite d’utilisation n’est atteinte.";
+"claude_reset_wake_admin_prompt" = "CodexBar souhaite programmer un réveil pour votre réinitialisation Claude.";

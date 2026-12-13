@@ -7,14 +7,18 @@ enum ResetCreditWakeChoice: String {
     case scheduleWake
 }
 
-/// One Codex reset credit that auto-apply will redeem, with the moments that matter for a sleeping Mac.
+/// One reset that auto-apply will use, with the moments that matter for a sleeping Mac.
 struct ResetCreditWakePlan: Equatable {
     static let offerLeadTime: TimeInterval = 24 * 60 * 60
     /// Wake slightly before the redemption so the network is back when the request goes out.
     static let wakeLeadTime: TimeInterval = 2 * 60
-    static let identifierPrefix = "codexbar-codex-reset-wake-"
 
+    let provider: UsageProvider
     let expiry: Date
+
+    private static func identifierPrefix(_ provider: UsageProvider) -> String {
+        "codexbar-\(provider.rawValue)-reset-wake-"
+    }
 
     var offerDate: Date {
         self.expiry.addingTimeInterval(-Self.offerLeadTime)
@@ -26,19 +30,19 @@ struct ResetCreditWakePlan: Equatable {
 
     /// Doubles as the notification identifier, so a click can be matched even after a relaunch.
     var identifier: String {
-        "\(Self.identifierPrefix)\(Int(self.expiry.timeIntervalSince1970))"
+        "\(Self.identifierPrefix(self.provider))\(Int(self.expiry.timeIntervalSince1970))"
     }
 
-    static func expiry(identifier: String) -> Date? {
-        guard identifier.hasPrefix(self.identifierPrefix),
-              let seconds = TimeInterval(identifier.dropFirst(self.identifierPrefix.count))
+    static func expiry(identifier: String, provider: UsageProvider) -> Date? {
+        let prefix = self.identifierPrefix(provider)
+        guard identifier.hasPrefix(prefix), let seconds = TimeInterval(identifier.dropFirst(prefix.count))
         else { return nil }
         return Date(timeIntervalSince1970: seconds)
     }
 }
 
-/// Auto-apply only works while the Mac is awake. A day before a Codex reset credit expires, this offers to keep the
-/// Mac awake until the redemption or to schedule a wake-up for it, and carries out the choice.
+/// Auto-apply only works while the Mac is awake. A day before one provider's reset expires, this offers to keep the
+/// Mac awake until it is used or to schedule a wake-up for it, and carries out the choice.
 @MainActor
 final class ResetCreditWakeCoordinator {
     struct Dependencies {
@@ -58,8 +62,7 @@ final class ResetCreditWakeCoordinator {
         case wakeScheduled
     }
 
-    static let progressKey = "codexResetCreditWakeProgress"
-
+    private let provider: UsageProvider
     private let dependencies: Dependencies
     private(set) var plan: ResetCreditWakePlan?
     private var offerTask: Task<Void, Never>?
@@ -67,8 +70,13 @@ final class ResetCreditWakeCoordinator {
     private var wakeTask: Task<Void, Never>?
     private var assertionID: UInt32?
 
-    init(dependencies: Dependencies) {
+    init(provider: UsageProvider, dependencies: Dependencies) {
+        self.provider = provider
         self.dependencies = dependencies
+    }
+
+    static func progressKey(_ provider: UsageProvider) -> String {
+        "\(provider.rawValue)ResetCreditWakeProgress"
     }
 
     var isHoldingAwake: Bool {
@@ -77,7 +85,7 @@ final class ResetCreditWakeCoordinator {
 
     /// Follows the credit auto-apply is armed for. `nil` (redeemed, expired, or turned off) lets the Mac sleep again.
     func update(expiry: Date?) {
-        let plan = expiry.map(ResetCreditWakePlan.init(expiry:))
+        let plan = expiry.map { ResetCreditWakePlan(provider: self.provider, expiry: $0) }
         guard plan != self.plan else { return }
         self.stop()
         self.plan = plan
@@ -86,8 +94,9 @@ final class ResetCreditWakeCoordinator {
         self.resume(plan)
     }
 
+    /// Ignores offers that belong to another provider.
     func handle(_ choice: ResetCreditWakeChoice, identifier: String) {
-        guard let expiry = ResetCreditWakePlan.expiry(identifier: identifier),
+        guard let expiry = ResetCreditWakePlan.expiry(identifier: identifier, provider: self.provider),
               expiry > self.dependencies.now()
         else { return }
         self.setProgress(choice == .keepAwake ? .keepAwake : .wakeRequested, identifier: identifier)
@@ -208,14 +217,14 @@ final class ResetCreditWakeCoordinator {
     private func setProgress(_ progress: Progress, identifier: String) {
         let now = self.dependencies.now()
         var stored = self.storedProgress.filter { key, _ in
-            ResetCreditWakePlan.expiry(identifier: key).map { $0 > now } ?? false
+            ResetCreditWakePlan.expiry(identifier: key, provider: self.provider).map { $0 > now } ?? false
         }
         stored[identifier] = progress.rawValue
-        self.dependencies.userDefaults.set(stored, forKey: Self.progressKey)
+        self.dependencies.userDefaults.set(stored, forKey: Self.progressKey(self.provider))
     }
 
     private var storedProgress: [String: String] {
-        self.dependencies.userDefaults.object(forKey: Self.progressKey) as? [String: String] ?? [:]
+        self.dependencies.userDefaults.object(forKey: Self.progressKey(self.provider)) as? [String: String] ?? [:]
     }
 }
 

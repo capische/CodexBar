@@ -2677,7 +2677,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Aplicar créditos de reinicio antes de que caduquen";
-"auto_apply_reset_credits_subtitle" = "10 minutos antes de que caduque un crédito de reinicio, Codex lo canjea automáticamente y Claude envía un último aviso.";
+"auto_apply_reset_credits_subtitle" = "10 minutos antes de que caduque un reinicio guardado de Codex o Claude, CodexBar lo usa automáticamente.";
 "auto_apply_reset_credit_applied_title" = "Crédito de reinicio de Codex aplicado";
 "auto_apply_reset_credit_applied_body" = "Se aplicó automáticamente un crédito de reinicio a punto de caducar.";
 "auto_apply_reset_credit_failed_title" = "Crédito de reinicio de Codex no aplicado";
@@ -2692,3 +2692,8 @@
 "reset_wake_action_keep_awake" = "Mantener activo";
 "reset_wake_action_schedule" = "Activar para restablecer";
 "reset_wake_admin_prompt" = "CodexBar quiere programar una activación para tu restablecimiento de Codex.";
+"claude_reset_credit_applied_title" = "Crédito de reinicio de Claude aplicado";
+"claude_reset_credit_needs_limit_body" = "Un reinicio guardado de Claude caduca en 10 minutos. Claude solo lo acepta cuando has alcanzado un límite de uso, por lo que CodexBar no pudo usarlo.";
+"claude_reset_wake_offer_title" = "El restablecimiento de Claude caduca en menos de un día";
+"claude_reset_wake_offer_note" = "Claude puede rechazarlo si no has alcanzado un límite de uso.";
+"claude_reset_wake_admin_prompt" = "CodexBar quiere programar una activación para tu restablecimiento de Claude.";

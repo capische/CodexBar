@@ -14,10 +14,12 @@ struct ResetCreditAutoApplyState {
     var task: Task<Void, Never>?
     /// Expiries already handled (applied, reminded, or failed), so a refresh never repeats an attempt.
     var handledExpiries: Set<Date> = []
+    /// The source that reported the current Claude inventory. Any other one may belong to a different account.
+    var claudeClaimSource: ClaudeLimitResetClaim.Source?
 }
 
 enum ResetCreditAutoApplyPlanner {
-    /// How long before a reset credit expires CodexBar applies it (Codex) or sends a last call (Claude).
+    /// How long before a reset credit expires CodexBar applies it.
     static let leadTime: TimeInterval = 10 * 60
     /// Extra window accepted by the redeem call to absorb timer and clock jitter.
     static let redeemSlack: TimeInterval = 2 * 60
@@ -42,14 +44,19 @@ enum ResetCreditAutoApplyPlanner {
 extension UsageStore {
     typealias CodexResetCreditRedeemer = @Sendable (CodexResetCreditAutoApplyContext) async throws
         -> CodexRateLimitResetCreditRedemption?
+    typealias ClaudeResetClaimPass = @Sendable (ClaudeLimitResetClaim) async -> ClaudeLimitResetClaimOutcome?
 
-    /// Remembers whose credentials the ambient Codex refresh uses. Token-account refreshes never arm auto-apply.
+    /// Remembers whose credentials the ambient refresh uses. Token-account refreshes never arm auto-apply.
     func captureResetCreditAutoApplyContext(
         provider: UsageProvider,
         tokenAccount: ProviderTokenAccount?,
         fetchContext: ProviderFetchContext)
     {
-        // Provider-specific by design: only Codex exposes a reset credit redemption that needs this scope.
+        // Provider-specific by design: only Codex and Claude resets can be applied, each in its own scope.
+        if provider == .claude {
+            self.claudeResetCreditAutoApplyContext = tokenAccount == nil ? fetchContext : nil
+            return
+        }
         guard provider == .codex, tokenAccount == nil else { return }
         self.codexResetCreditAutoApplyContext = CodexResetCreditAutoApplyContext(
             env: fetchContext.env,
@@ -57,8 +64,13 @@ extension UsageStore {
     }
 
     /// Arms (or re-arms) a timer that fires `leadTime` before the soonest reset credit expires.
-    /// Codex credits are redeemed; Claude has no redeem API, so it gets a last-call notification instead.
-    func scheduleResetCreditAutoApply(provider: UsageProvider, snapshot: UsageSnapshot, now: Date = Date()) {
+    /// Codex credits are redeemed directly; a saved Claude reset is claimed through a Claude usage fetch.
+    func scheduleResetCreditAutoApply(
+        provider: UsageProvider,
+        snapshot: UsageSnapshot,
+        sourceLabel: String,
+        now: Date = Date())
+    {
         // Provider-specific by design: only Codex and Claude report saved reset credits, each in its own snapshot.
         guard provider == .codex || provider == .claude else { return }
         var state = self.resetCreditAutoApplyStates[provider] ?? ResetCreditAutoApplyState()
@@ -66,6 +78,12 @@ extension UsageStore {
         case .codex: snapshot.codexResetCredits?.availableCredits(at: now).compactMap(\.expiresAt) ?? []
         case .claude: snapshot.claudeResetCredits?.availableExpirations(at: now).compactMap(\.self) ?? []
         default: []
+        }
+        if provider == .claude {
+            // Without a source that can claim, Claude still gets a reminder.
+            state.claudeClaimSource = self.claudeResetCreditAutoApplyContext == nil
+                ? nil
+                : ClaudeLimitResetClaim.Source(rawValue: sourceLabel)
         }
         let enabled = self.isResetCreditAutoApplyEnabled(provider)
         // A refresh that could not read the Codex inventory says nothing about the credit, so stay armed.
@@ -82,12 +100,16 @@ extension UsageStore {
             state.fireDate = nil
             state.targetExpiry = nil
             self.resetCreditAutoApplyStates[provider] = state
-            if provider == .codex { self.resetCreditWakeCoordinator.update(expiry: nil) }
+            self.resetCreditWakeCoordinators[provider]?.update(expiry: nil)
             return
         }
-        // Only Codex redeems by itself, so only Codex has a reason to keep or bring the Mac awake.
-        if provider == .codex { self.resetCreditWakeCoordinator.update(expiry: plan.expiry) }
-        if state.task != nil, state.fireDate == plan.fireDate, state.targetExpiry == plan.expiry { return }
+        // Provider-specific by design: Claude without a claim source only gets a reminder, which needs no awake Mac.
+        let canApply = provider != .claude || state.claudeClaimSource != nil
+        self.resetCreditWakeCoordinators[provider]?.update(expiry: canApply ? plan.expiry : nil)
+        if state.task != nil, state.fireDate == plan.fireDate, state.targetExpiry == plan.expiry {
+            self.resetCreditAutoApplyStates[provider] = state
+            return
+        }
 
         state.task?.cancel()
         state.fireDate = plan.fireDate
@@ -115,43 +137,46 @@ extension UsageStore {
             state.handledExpiries.remove(oldest)
         }
         self.resetCreditAutoApplyStates[provider] = state
-        // Provider-specific by design: Codex can be redeemed here, while Claude only supports a reminder.
-        if provider == .codex { self.resetCreditWakeCoordinator.update(expiry: nil) }
+        self.resetCreditWakeCoordinators[provider]?.update(expiry: nil)
         guard self.isResetCreditAutoApplyEnabled(provider), expiry > Date() else { return }
 
+        // The coordinator let go above; hold the Mac awake for the attempt itself.
+        let assertion = AgentSessionPowerAssertion.resetCredit.acquire()
+        defer { assertion.map(AgentSessionPowerAssertion.resetCredit.release) }
+        // Provider-specific by design: each provider has its own redemption contract.
         switch provider {
-        case .codex:
-            // The coordinator let go above; hold the Mac awake for the attempt itself.
-            let assertion = AgentSessionPowerAssertion.resetCredit.acquire()
-            defer { assertion.map(AgentSessionPowerAssertion.resetCredit.release) }
-            await self.applyCodexResetCredit()
-        case .claude:
-            AppNotifications.shared.post(
-                idPrefix: "claude-reset-credit-last-call",
-                title: L("claude_reset_credit_last_call_title"),
-                body: L("claude_reset_credit_last_call_body"),
-                provider: .claude,
-                isCurrent: { [weak self] in
-                    guard let self else { return false }
-                    return self.settings.autoApplyResetCreditsBeforeExpiryEnabled && self.isEnabled(.claude)
-                })
-        default:
-            break
+        case .codex: await self.applyCodexResetCredit()
+        case .claude: await self.applyClaudeResetCredit(expiry: expiry)
+        default: break
         }
     }
 
-    private func isResetCreditAutoApplyEnabled(_ provider: UsageProvider) -> Bool {
+    func isResetCreditAutoApplyEnabled(_ provider: UsageProvider) -> Bool {
         self.settings.autoApplyResetCreditsBeforeExpiryEnabled && self.isEnabled(provider)
     }
 
-    func makeResetCreditWakeCoordinator() -> ResetCreditWakeCoordinator {
-        // Provider-specific by design: waking the Mac only helps Codex, the one provider redeemed automatically.
-        let isEnabled: @MainActor () -> Bool = { [weak self] in self?.isResetCreditAutoApplyEnabled(.codex) ?? false }
-        return ResetCreditWakeCoordinator(dependencies: .init(
+    func handleResetCreditWakeChoice(_ choice: ResetCreditWakeChoice, identifier: String) {
+        self.resetCreditWakeCoordinators.values.forEach { $0.handle(choice, identifier: identifier) }
+    }
+
+    func makeResetCreditWakeCoordinators() -> [UsageProvider: ResetCreditWakeCoordinator] {
+        // Provider-specific by design: waking the Mac only helps providers whose resets are applied automatically.
+        [
+            .codex: self.makeResetCreditWakeCoordinator(.codex, prompt: "reset_wake_admin_prompt"),
+            .claude: self.makeResetCreditWakeCoordinator(.claude, prompt: "claude_reset_wake_admin_prompt"),
+        ]
+    }
+
+    private func makeResetCreditWakeCoordinator(
+        _ provider: UsageProvider,
+        prompt: String) -> ResetCreditWakeCoordinator
+    {
+        let isEnabled: @MainActor () -> Bool = { [weak self] in self?.isResetCreditAutoApplyEnabled(provider) ?? false }
+        return ResetCreditWakeCoordinator(provider: provider, dependencies: .init(
             userDefaults: self.settings.userDefaults,
             powerAssertion: .resetCredit,
             scheduleWake: { wakeDate in
-                try await SystemWakeScheduler.schedule(wakeDate: wakeDate, prompt: L("reset_wake_admin_prompt"))
+                try await SystemWakeScheduler.schedule(wakeDate: wakeDate, prompt: L(prompt))
             },
             postOffer: { plan, wakeFailed in
                 AppNotifications.shared.postResetWakeOffer(plan: plan, wakeFailed: wakeFailed, isCurrent: isEnabled)

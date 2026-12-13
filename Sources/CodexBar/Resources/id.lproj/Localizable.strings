@@ -2681,7 +2681,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Terapkan kredit reset otomatis sebelum kedaluwarsa";
-"auto_apply_reset_credits_subtitle" = "10 menit sebelum kredit reset kedaluwarsa, Codex menukarnya otomatis dan Claude mengirim pengingat terakhir.";
+"auto_apply_reset_credits_subtitle" = "10 menit sebelum reset Codex atau Claude yang tersimpan kedaluwarsa, CodexBar menggunakannya secara otomatis.";
 "auto_apply_reset_credit_applied_title" = "Kredit reset Codex diterapkan";
 "auto_apply_reset_credit_applied_body" = "Kredit reset yang hampir kedaluwarsa diterapkan secara otomatis.";
 "auto_apply_reset_credit_failed_title" = "Kredit reset Codex tidak diterapkan";
@@ -2696,3 +2696,8 @@
 "reset_wake_action_keep_awake" = "Tetap Terjaga";
 "reset_wake_action_schedule" = "Bangunkan untuk Reset";
 "reset_wake_admin_prompt" = "CodexBar ingin menjadwalkan bangun untuk reset Codex Anda.";
+"claude_reset_credit_applied_title" = "Kredit reset Claude diterapkan";
+"claude_reset_credit_needs_limit_body" = "Reset Claude yang tersimpan kedaluwarsa dalam 10 menit. Claude hanya menerimanya saat Anda mencapai batas penggunaan, jadi CodexBar tidak dapat menggunakannya.";
+"claude_reset_wake_offer_title" = "Reset Claude kedaluwarsa dalam sehari";
+"claude_reset_wake_offer_note" = "Claude mungkin menolaknya jika Anda belum mencapai batas penggunaan.";
+"claude_reset_wake_admin_prompt" = "CodexBar ingin menjadwalkan bangun untuk reset Claude Anda.";

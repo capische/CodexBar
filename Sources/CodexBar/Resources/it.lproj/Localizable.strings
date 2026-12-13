@@ -2683,7 +2683,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Applica i crediti di ripristino prima della scadenza";
-"auto_apply_reset_credits_subtitle" = "10 minuti prima della scadenza di un credito di ripristino, Codex lo riscatta automaticamente e Claude invia un ultimo promemoria.";
+"auto_apply_reset_credits_subtitle" = "10 minuti prima della scadenza di un ripristino Codex o Claude salvato, CodexBar lo usa automaticamente.";
 "auto_apply_reset_credit_applied_title" = "Credito di ripristino Codex applicato";
 "auto_apply_reset_credit_applied_body" = "Un credito di ripristino in scadenza è stato applicato automaticamente.";
 "auto_apply_reset_credit_failed_title" = "Credito di ripristino Codex non applicato";
@@ -2698,3 +2698,8 @@
 "reset_wake_action_keep_awake" = "Tieni attivo";
 "reset_wake_action_schedule" = "Riattiva per il ripristino";
 "reset_wake_admin_prompt" = "CodexBar vuole programmare una riattivazione per il ripristino Codex.";
+"claude_reset_credit_applied_title" = "Credito di ripristino Claude applicato";
+"claude_reset_credit_needs_limit_body" = "Un ripristino Claude salvato scade tra 10 minuti. Claude lo accetta solo quando hai raggiunto un limite di utilizzo, quindi CodexBar non ha potuto usarlo.";
+"claude_reset_wake_offer_title" = "Il ripristino Claude scade entro un giorno";
+"claude_reset_wake_offer_note" = "Claude potrebbe rifiutarlo se non hai raggiunto un limite di utilizzo.";
+"claude_reset_wake_admin_prompt" = "CodexBar vuole programmare una riattivazione per il ripristino Claude.";

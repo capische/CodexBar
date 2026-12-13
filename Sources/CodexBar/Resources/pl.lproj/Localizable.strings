@@ -2682,7 +2682,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Automatycznie używaj kredytów resetu przed wygaśnięciem";
-"auto_apply_reset_credits_subtitle" = "10 minut przed wygaśnięciem kredytu resetu Codex wykorzystuje go automatycznie, a Claude wysyła ostatnie przypomnienie.";
+"auto_apply_reset_credits_subtitle" = "10 minut przed wygaśnięciem zapisanego resetu Codex lub Claude CodexBar używa go automatycznie.";
 "auto_apply_reset_credit_applied_title" = "Użyto kredytu resetu Codex";
 "auto_apply_reset_credit_applied_body" = "Kredyt resetu, który miał wygasnąć, został użyty automatycznie.";
 "auto_apply_reset_credit_failed_title" = "Nie użyto kredytu resetu Codex";
@@ -2697,3 +2697,8 @@
 "reset_wake_action_keep_awake" = "Nie usypiaj";
 "reset_wake_action_schedule" = "Wybudź na reset";
 "reset_wake_admin_prompt" = "CodexBar chce zaplanować wybudzenie na reset Codex.";
+"claude_reset_credit_applied_title" = "Użyto kredytu resetu Claude";
+"claude_reset_credit_needs_limit_body" = "Zapisany reset Claude wygaśnie za 10 minut. Claude przyjmuje go tylko po osiągnięciu limitu użycia, więc CodexBar nie mógł go użyć.";
+"claude_reset_wake_offer_title" = "Reset Claude wygasa w ciągu doby";
+"claude_reset_wake_offer_note" = "Claude może go odrzucić, jeśli limit użycia nie został osiągnięty.";
+"claude_reset_wake_admin_prompt" = "CodexBar chce zaplanować wybudzenie na reset Claude.";

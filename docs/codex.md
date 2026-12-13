@@ -79,11 +79,11 @@ Usage source picker:
   `no_credit`, and `already_redeemed` stay silent. Connection failures are retried twice; any
   other failure posts one notification for that credit and is not retried. Raw credit IDs stay inside the redeem
   call and never enter a snapshot. Only the ambient (non-token-account) Codex login is used.
-- Auto-apply needs an awake Mac, so a day before a Codex credit expires CodexBar offers, once per credit, to
+- Auto-apply needs an awake Mac, so a day before a credit expires CodexBar offers, once per credit, to
   **Keep Awake** (blocks idle sleep until the redemption) or **Wake for Reset** (`pmset schedule wake`, two minutes
   before the redemption). Scheduling a wake-up needs root, so macOS asks for an administrator password each time.
   Neither overrides a closed lid, and CodexBar must still be running. A scheduled wake-up is not removed if the
-  credit is used earlier. Claude resets get no offer because CodexBar cannot redeem them.
+  credit is used earlier. Claude resets get the same offer (see [claude.md](claude.md)).
 - `rate_limit.primary_window` / `secondary_window` map to the session/weekly lanes.
 - When a response explicitly reports a fixed 30-day window (`limit_window_seconds: 2592000`),
   pace uses those 43,200 minutes rather than inferring a calendar month from the reset date.

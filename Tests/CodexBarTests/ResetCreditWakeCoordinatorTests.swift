@@ -48,11 +48,16 @@ struct ResetCreditWakeCoordinatorTests {
         private(set) var offers: [Bool] = []
         private(set) var coordinator: ResetCreditWakeCoordinator!
 
-        init(now: Date, defaults: InMemoryUserDefaults = InMemoryUserDefaults(), wakeError: (any Error)? = nil) {
+        init(
+            provider: UsageProvider = .codex,
+            now: Date,
+            defaults: InMemoryUserDefaults = InMemoryUserDefaults(),
+            wakeError: (any Error)? = nil)
+        {
             self.defaults = defaults
             let wakeRequests = WakeRequests(error: wakeError)
             self.wakeRequests = wakeRequests
-            self.coordinator = ResetCreditWakeCoordinator(dependencies: .init(
+            self.coordinator = ResetCreditWakeCoordinator(provider: provider, dependencies: .init(
                 userDefaults: defaults,
                 powerAssertion: self.assertions.api,
                 scheduleWake: { try await wakeRequests.request($0) },
@@ -81,16 +86,16 @@ struct ResetCreditWakeCoordinatorTests {
     private let now = Date(timeIntervalSince1970: 1_781_726_400)
 
     private func identifier(_ expiry: Date) -> String {
-        ResetCreditWakePlan(expiry: expiry).identifier
+        ResetCreditWakePlan(provider: .codex, expiry: expiry).identifier
     }
 
     @Test
     func `plan offers a day ahead and wakes before the redemption`() {
-        let plan = ResetCreditWakePlan(expiry: self.now)
+        let plan = ResetCreditWakePlan(provider: .codex, expiry: self.now)
         #expect(plan.offerDate == self.now.addingTimeInterval(-86400))
         #expect(plan.wakeDate == self.now.addingTimeInterval(-12 * 60))
-        #expect(ResetCreditWakePlan.expiry(identifier: plan.identifier) == self.now)
-        #expect(ResetCreditWakePlan.expiry(identifier: "something-else") == nil)
+        #expect(ResetCreditWakePlan.expiry(identifier: plan.identifier, provider: .codex) == self.now)
+        #expect(ResetCreditWakePlan.expiry(identifier: "something-else", provider: .codex) == nil)
     }
 
     @Test
@@ -161,7 +166,7 @@ struct ResetCreditWakeCoordinatorTests {
         let scheduling = Harness(now: self.now, defaults: defaults)
         scheduling.coordinator.update(expiry: expiry)
         scheduling.coordinator.handle(.scheduleWake, identifier: self.identifier(expiry))
-        let key = ResetCreditWakeCoordinator.progressKey
+        let key = ResetCreditWakeCoordinator.progressKey(.codex)
         #expect(await scheduling.waitUntil {
             (defaults.object(forKey: key) as? [String: String])?.values.first == "wakeScheduled"
         })
@@ -180,6 +185,22 @@ struct ResetCreditWakeCoordinatorTests {
         harness.coordinator.handle(.scheduleWake, identifier: self.identifier(expiry))
         #expect(await harness.waitUntil { harness.offers.contains(true) })
         #expect(harness.activeAssertions == 0)
+    }
+
+    @Test
+    func `providers with the same expiry keep separate choices`() {
+        let expiry = self.now.addingTimeInterval(3600)
+        let defaults = InMemoryUserDefaults()
+        let codex = Harness(now: self.now, defaults: defaults)
+        let claude = Harness(provider: .claude, now: self.now, defaults: defaults)
+        codex.coordinator.update(expiry: expiry)
+        claude.coordinator.update(expiry: expiry)
+        let claudeOffer = ResetCreditWakePlan(provider: .claude, expiry: expiry).identifier
+        for harness in [codex, claude] {
+            harness.coordinator.handle(.keepAwake, identifier: claudeOffer)
+        }
+        #expect(codex.activeAssertions == 0)
+        #expect(claude.activeAssertions == 1)
     }
 
     @Test
@@ -217,7 +238,7 @@ struct ResetCreditWakeCoordinatorTests {
         var received: [ResetCreditWakeChoice] = []
         notifications.configureResetWakeActions { choice, _ in received.append(choice) }
         for answer in [ResetCreditWakeChoice.scheduleWake, nil] {
-            notifications.resetWakeChoicePrompt = { answer }
+            notifications.resetWakeChoicePrompt = { _ in answer }
             notifications.handleResponse(
                 categoryIdentifier: AppNotifications.resetWakeCategoryIdentifier,
                 actionIdentifier: UNNotificationDefaultActionIdentifier,

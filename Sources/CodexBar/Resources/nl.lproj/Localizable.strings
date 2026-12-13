@@ -2676,7 +2676,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Resettegoed automatisch toepassen vóór verloop";
-"auto_apply_reset_credits_subtitle" = "10 minuten voordat resettegoed verloopt, wisselt Codex het automatisch in en stuurt Claude een laatste herinnering.";
+"auto_apply_reset_credits_subtitle" = "10 minuten voordat een opgeslagen Codex- of Claude-reset verloopt, gebruikt CodexBar hem automatisch.";
 "auto_apply_reset_credit_applied_title" = "Codex-resettegoed toegepast";
 "auto_apply_reset_credit_applied_body" = "Resettegoed dat bijna verliep is automatisch toegepast.";
 "auto_apply_reset_credit_failed_title" = "Codex-resettegoed niet toegepast";
@@ -2691,3 +2691,8 @@
 "reset_wake_action_keep_awake" = "Wakker houden";
 "reset_wake_action_schedule" = "Wekken voor reset";
 "reset_wake_admin_prompt" = "CodexBar wil een wekmoment plannen voor je Codex-reset.";
+"claude_reset_credit_applied_title" = "Claude-resettegoed toegepast";
+"claude_reset_credit_needs_limit_body" = "Een opgeslagen Claude-reset verloopt over 10 minuten. Claude accepteert hem alleen als je een gebruikslimiet hebt bereikt, dus CodexBar kon hem niet gebruiken.";
+"claude_reset_wake_offer_title" = "Claude-reset verloopt binnen een dag";
+"claude_reset_wake_offer_note" = "Claude kan hem weigeren als je geen gebruikslimiet hebt bereikt.";
+"claude_reset_wake_admin_prompt" = "CodexBar wil een wekmoment plannen voor je Claude-reset.";

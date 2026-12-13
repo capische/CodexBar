@@ -2669,7 +2669,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "到期前自动使用重置卡";
-"auto_apply_reset_credits_subtitle" = "重置卡到期前 10 分钟，Codex 会自动兑换，Claude 会发送最后提醒。";
+"auto_apply_reset_credits_subtitle" = "已保存的 Codex 或 Claude 重置到期前 10 分钟，CodexBar 会自动使用它。";
 "auto_apply_reset_credit_applied_title" = "已使用 Codex 重置卡";
 "auto_apply_reset_credit_applied_body" = "一张即将到期的重置卡已自动使用。";
 "auto_apply_reset_credit_failed_title" = "未能使用 Codex 重置卡";
@@ -2684,3 +2684,8 @@
 "reset_wake_action_keep_awake" = "保持唤醒";
 "reset_wake_action_schedule" = "为重置唤醒";
 "reset_wake_admin_prompt" = "CodexBar 想要为你的 Codex 重置安排一次唤醒。";
+"claude_reset_credit_applied_title" = "已使用 Claude 重置卡";
+"claude_reset_credit_needs_limit_body" = "一次已保存的 Claude 重置将在 10 分钟后到期。Claude 仅在你达到用量上限时接受重置，因此 CodexBar 未能使用它。";
+"claude_reset_wake_offer_title" = "Claude 重置将在一天内过期";
+"claude_reset_wake_offer_note" = "如果你未达到用量上限，Claude 可能会拒绝。";
+"claude_reset_wake_admin_prompt" = "CodexBar 想要为你的 Claude 重置安排一次唤醒。";

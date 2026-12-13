@@ -2683,7 +2683,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "اعمال خودکار اعتبارهای بازنشانی پیش از انقضا";
-"auto_apply_reset_credits_subtitle" = "۱۰ دقیقه پیش از انقضای اعتبار بازنشانی، Codex آن را خودکار استفاده می‌کند و Claude یادآوری پایانی می‌فرستد.";
+"auto_apply_reset_credits_subtitle" = "۱۰ دقیقه پیش از انقضای بازنشانی ذخیره‌شدهٔ Codex یا Claude، ‏CodexBar آن را خودکار استفاده می‌کند.";
 "auto_apply_reset_credit_applied_title" = "اعتبار بازنشانی Codex اعمال شد";
 "auto_apply_reset_credit_applied_body" = "یک اعتبار بازنشانی در آستانهٔ انقضا خودکار اعمال شد.";
 "auto_apply_reset_credit_failed_title" = "اعتبار بازنشانی Codex اعمال نشد";
@@ -2698,3 +2698,8 @@
 "reset_wake_action_keep_awake" = "بیدار نگه داشتن";
 "reset_wake_action_schedule" = "بیدارشدن برای بازنشانی";
 "reset_wake_admin_prompt" = "CodexBar می‌خواهد بیدارشدن مک را برای بازنشانی Codex زمان‌بندی کند.";
+"claude_reset_credit_applied_title" = "اعتبار بازنشانی Claude اعمال شد";
+"claude_reset_credit_needs_limit_body" = "یک بازنشانی ذخیره‌شدهٔ Claude تا ۱۰ دقیقهٔ دیگر منقضی می‌شود. Claude آن را فقط هنگام رسیدن به سقف استفاده می‌پذیرد، برای همین CodexBar نتوانست از آن استفاده کند.";
+"claude_reset_wake_offer_title" = "بازنشانی Claude تا کمتر از یک روز دیگر منقضی می‌شود";
+"claude_reset_wake_offer_note" = "اگر به سقف استفاده نرسیده باشید، ممکن است Claude آن را نپذیرد.";
+"claude_reset_wake_admin_prompt" = "CodexBar می‌خواهد بیدارشدن مک را برای بازنشانی Claude زمان‌بندی کند.";

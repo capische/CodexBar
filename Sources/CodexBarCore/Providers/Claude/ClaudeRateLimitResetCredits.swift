@@ -3,9 +3,9 @@ import Foundation
 /// Claude usage-limit resets ("Reset for free" in Claude Settings > Usage), read from the `cedar_ember`
 /// block of the Claude Web or OAuth usage response.
 ///
-/// Display-safe, live-only inventory. Grant identifiers are redemption handles; they are never decoded, so
-/// they never enter a UsageSnapshot, its persisted JSON, or CLI output. The usage request skips the URL cache,
-/// so the raw response is not kept on disk either.
+/// Display-safe, live-only inventory. Grant identifiers are redemption handles; they stay in the internal response
+/// types for `ClaudeLimitResetClaim`, so they never enter a UsageSnapshot, its persisted JSON, or CLI output. The
+/// usage request skips the URL cache, so the raw response is not kept on disk either.
 public struct ClaudeRateLimitResetCreditsSnapshot: Sendable, Equatable {
     static let detailLabel = "Limit Reset Credits"
 
@@ -111,6 +111,10 @@ struct ClaudeLimitResetStatusResponse: Decodable {
 }
 
 struct ClaudeLimitResetGrantResponse: Decodable {
+    /// Redemption handle. Optional, because a grant without one can still be displayed.
+    let id: String?
+    /// False while Claude would refuse to redeem the grant. Does not affect the displayed inventory.
+    let usableNow: Bool?
     let resetsLeft: Int
     let resetsTotal: Int?
     let startsAt: Date?
@@ -119,6 +123,8 @@ struct ClaudeLimitResetGrantResponse: Decodable {
     let paused: Bool
 
     private enum CodingKeys: String, CodingKey {
+        case id
+        case usableNow = "usable_now"
         case resetsLeft = "resets_left"
         case resetsTotal = "resets_total"
         case startsAt = "starts_at"
@@ -128,6 +134,8 @@ struct ClaudeLimitResetGrantResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try? container.decodeIfPresent(String.self, forKey: .id)
+        self.usableNow = try? container.decodeIfPresent(Bool.self, forKey: .usableNow)
         self.resetsLeft = try container.decode(Int.self, forKey: .resetsLeft)
         self.resetsTotal = try container.decodeIfPresent(Int.self, forKey: .resetsTotal)
         self.startsAt = try Self.decodeBound(container, forKey: .startsAt)

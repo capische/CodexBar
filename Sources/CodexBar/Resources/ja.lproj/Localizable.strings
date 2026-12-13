@@ -2679,7 +2679,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "期限前にリセットクレジットを自動適用";
-"auto_apply_reset_credits_subtitle" = "リセットクレジットの期限の10分前に、Codexは自動で引き換え、Claudeは最終リマインダーを送ります。";
+"auto_apply_reset_credits_subtitle" = "保存されたCodexまたはClaudeのリセットの期限の10分前に、CodexBarが自動で使用します。";
 "auto_apply_reset_credit_applied_title" = "Codexのリセットクレジットを適用しました";
 "auto_apply_reset_credit_applied_body" = "期限切れ間近のリセットクレジットを自動で適用しました。";
 "auto_apply_reset_credit_failed_title" = "Codexのリセットクレジットを適用できませんでした";
@@ -2694,3 +2694,8 @@
 "reset_wake_action_keep_awake" = "スリープさせない";
 "reset_wake_action_schedule" = "リセット時に解除";
 "reset_wake_admin_prompt" = "CodexBarがCodexのリセットのためにスリープ解除を予約しようとしています。";
+"claude_reset_credit_applied_title" = "Claudeのリセットクレジットを適用しました";
+"claude_reset_credit_needs_limit_body" = "保存されたClaudeのリセットは10分後に期限切れになります。Claudeは使用量の上限に達しているときだけ受け付けるため、CodexBarは使用できませんでした。";
+"claude_reset_wake_offer_title" = "Claudeのリセットが1日以内に期限切れになります";
+"claude_reset_wake_offer_note" = "使用量の上限に達していない場合、Claudeに拒否されることがあります。";
+"claude_reset_wake_admin_prompt" = "CodexBarがClaudeのリセットのためにスリープ解除を予約しようとしています。";

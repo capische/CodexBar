@@ -14,7 +14,8 @@ final class AppNotifications: NSObject, UNUserNotificationCenterDelegate {
     private var authorizationTask: Task<Bool, Never>?
     private var openUpdateSettings: (@MainActor () -> Void)?
     private var resetWakeHandler: (@MainActor (ResetCreditWakeChoice, String) -> Void)?
-    var resetWakeChoicePrompt: @MainActor () -> ResetCreditWakeChoice? = AppNotifications.askResetWakeChoice
+    var resetWakeChoicePrompt: @MainActor (_ requestIdentifier: String) -> ResetCreditWakeChoice? =
+        AppNotifications.askResetWakeChoice
     /// A click can launch the app and arrive before the usage store exists.
     private var pendingResetWake: (choice: ResetCreditWakeChoice, identifier: String)?
 
@@ -55,23 +56,33 @@ final class AppNotifications: NSObject, UNUserNotificationCenterDelegate {
                     title: L("reset_wake_action_schedule")),
             ],
             intentIdentifiers: [])])
-        // Provider-specific by design: only Codex reset credits are redeemed automatically.
+        let text = Self.resetWakeOfferText(plan.provider)
         self.post(
-            idPrefix: "codex-reset-wake-offer",
-            title: L("reset_wake_offer_title"),
-            body: wakeFailed ? L("reset_wake_failed_body") : L("reset_wake_offer_body"),
+            idPrefix: "\(plan.provider.rawValue)-reset-wake-offer",
+            title: text.title,
+            body: wakeFailed ? L("reset_wake_failed_body") : text.body,
             identifier: plan.identifier,
             categoryIdentifier: Self.resetWakeCategoryIdentifier,
-            provider: .codex,
+            provider: plan.provider,
             isCurrent: isCurrent)
     }
 
-    private static func askResetWakeChoice() -> ResetCreditWakeChoice? {
+    static func resetWakeOfferText(_ provider: UsageProvider) -> (title: String, body: String) {
+        // Provider-specific by design: Claude may refuse a reset that Codex would accept, so its offer says so.
+        provider == .claude
+            ? (L("claude_reset_wake_offer_title"), L("reset_wake_offer_body") + " " + L("claude_reset_wake_offer_note"))
+            : (L("reset_wake_offer_title"), L("reset_wake_offer_body"))
+    }
+
+    private static func askResetWakeChoice(requestIdentifier: String) -> ResetCreditWakeChoice? {
         guard !self.isRunningUnderTests else { return nil }
+        // Provider-specific by design: Codex and Claude are the only providers with automatically used resets.
+        let isClaude = ResetCreditWakePlan.expiry(identifier: requestIdentifier, provider: .claude) != nil
+        let text = self.resetWakeOfferText(isClaude ? .claude : .codex)
         let alert = NSAlert()
         alert.alertStyle = .informational
-        alert.messageText = L("reset_wake_offer_title")
-        alert.informativeText = L("reset_wake_offer_body")
+        alert.messageText = text.title
+        alert.informativeText = text.body
         alert.addButton(withTitle: L("reset_wake_action_keep_awake"))
         alert.addButton(withTitle: L("reset_wake_action_schedule"))
         alert.addButton(withTitle: L("Cancel")).keyEquivalent = "\u{1B}"
@@ -87,7 +98,7 @@ final class AppNotifications: NSObject, UNUserNotificationCenterDelegate {
         if categoryIdentifier == Self.resetWakeCategoryIdentifier {
             // Banners hide the buttons until hovered, so a plain click asks in a dialog instead of doing nothing.
             let choice = actionIdentifier == UNNotificationDefaultActionIdentifier
-                ? self.resetWakeChoicePrompt()
+                ? self.resetWakeChoicePrompt(requestIdentifier)
                 : ResetCreditWakeChoice(rawValue: actionIdentifier)
             guard let choice else { return }
             if let handler = self.resetWakeHandler {

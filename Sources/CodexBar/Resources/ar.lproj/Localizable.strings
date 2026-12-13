@@ -2683,7 +2683,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "تطبيق أرصدة إعادة الضبط تلقائيًا قبل انتهائها";
-"auto_apply_reset_credits_subtitle" = "قبل 10 دقائق من انتهاء رصيد إعادة الضبط، يستبدله Codex تلقائيًا ويرسل Claude تذكيرًا أخيرًا.";
+"auto_apply_reset_credits_subtitle" = "قبل 10 دقائق من انتهاء إعادة ضبط محفوظة لـ Codex أو Claude، يستخدمها CodexBar تلقائيًا.";
 "auto_apply_reset_credit_applied_title" = "تم تطبيق رصيد إعادة ضبط Codex";
 "auto_apply_reset_credit_applied_body" = "تم تطبيق رصيد إعادة ضبط على وشك الانتهاء تلقائيًا.";
 "auto_apply_reset_credit_failed_title" = "لم يتم تطبيق رصيد إعادة ضبط Codex";
@@ -2698,3 +2698,8 @@
 "reset_wake_action_keep_awake" = "إبقاء مستيقظًا";
 "reset_wake_action_schedule" = "إيقاظ لإعادة التعيين";
 "reset_wake_admin_prompt" = "يريد CodexBar جدولة إيقاظ لإعادة تعيين Codex.";
+"claude_reset_credit_applied_title" = "تم تطبيق رصيد إعادة ضبط Claude";
+"claude_reset_credit_needs_limit_body" = "تنتهي إعادة ضبط Claude محفوظة خلال 10 دقائق. لا يقبلها Claude إلا عند بلوغ حد الاستخدام، لذلك لم يتمكن CodexBar من استخدامها.";
+"claude_reset_wake_offer_title" = "تنتهي إعادة تعيين Claude خلال يوم";
+"claude_reset_wake_offer_note" = "قد يرفضها Claude ما لم تكن قد بلغت حد الاستخدام.";
+"claude_reset_wake_admin_prompt" = "يريد CodexBar جدولة إيقاظ لإعادة تعيين Claude.";

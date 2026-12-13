@@ -2682,7 +2682,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Sıfırlama kredilerini süresi dolmadan uygula";
-"auto_apply_reset_credits_subtitle" = "Bir sıfırlama kredisinin süresi dolmadan 10 dakika önce Codex onu otomatik kullanır, Claude ise son bir hatırlatma gönderir.";
+"auto_apply_reset_credits_subtitle" = "Kayıtlı bir Codex veya Claude sıfırlamasının süresi dolmadan 10 dakika önce CodexBar onu otomatik kullanır.";
 "auto_apply_reset_credit_applied_title" = "Codex sıfırlama kredisi uygulandı";
 "auto_apply_reset_credit_applied_body" = "Süresi dolmak üzere olan bir sıfırlama kredisi otomatik olarak uygulandı.";
 "auto_apply_reset_credit_failed_title" = "Codex sıfırlama kredisi uygulanmadı";
@@ -2697,3 +2697,8 @@
 "reset_wake_action_keep_awake" = "Uyanık Tut";
 "reset_wake_action_schedule" = "Sıfırlama İçin Uyandır";
 "reset_wake_admin_prompt" = "CodexBar, Codex sıfırlamanız için bir uyandırma planlamak istiyor.";
+"claude_reset_credit_applied_title" = "Claude sıfırlama kredisi uygulandı";
+"claude_reset_credit_needs_limit_body" = "Kayıtlı bir Claude sıfırlamasının süresi 10 dakika içinde doluyor. Claude bunu yalnızca kullanım sınırına ulaştığınızda kabul ettiği için CodexBar kullanamadı.";
+"claude_reset_wake_offer_title" = "Claude sıfırlamasının süresi bir gün içinde doluyor";
+"claude_reset_wake_offer_note" = "Kullanım sınırına ulaşmadıysanız Claude bunu reddedebilir.";
+"claude_reset_wake_admin_prompt" = "CodexBar, Claude sıfırlamanız için bir uyandırma planlamak istiyor.";

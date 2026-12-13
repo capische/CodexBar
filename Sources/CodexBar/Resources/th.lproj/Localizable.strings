@@ -2681,7 +2681,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "ใช้เครดิตรีเซ็ตอัตโนมัติก่อนหมดอายุ";
-"auto_apply_reset_credits_subtitle" = "10 นาทีก่อนเครดิตรีเซ็ตหมดอายุ Codex จะใช้เครดิตโดยอัตโนมัติ และ Claude จะส่งการแจ้งเตือนครั้งสุดท้าย";
+"auto_apply_reset_credits_subtitle" = "10 นาทีก่อนการรีเซ็ต Codex หรือ Claude ที่บันทึกไว้จะหมดอายุ CodexBar จะใช้โดยอัตโนมัติ";
 "auto_apply_reset_credit_applied_title" = "ใช้เครดิตรีเซ็ต Codex แล้ว";
 "auto_apply_reset_credit_applied_body" = "เครดิตรีเซ็ตที่ใกล้หมดอายุถูกใช้โดยอัตโนมัติ";
 "auto_apply_reset_credit_failed_title" = "ไม่ได้ใช้เครดิตรีเซ็ต Codex";
@@ -2696,3 +2696,8 @@
 "reset_wake_action_keep_awake" = "ให้ตื่นไว้";
 "reset_wake_action_schedule" = "ปลุกเพื่อรีเซ็ต";
 "reset_wake_admin_prompt" = "CodexBar ต้องการตั้งเวลาปลุกเครื่องสำหรับการรีเซ็ต Codex ของคุณ";
+"claude_reset_credit_applied_title" = "ใช้เครดิตรีเซ็ต Claude แล้ว";
+"claude_reset_credit_needs_limit_body" = "การรีเซ็ต Claude ที่บันทึกไว้จะหมดอายุใน 10 นาที Claude ยอมรับเฉพาะเมื่อคุณถึงขีดจำกัดการใช้งาน CodexBar จึงใช้ไม่ได้";
+"claude_reset_wake_offer_title" = "การรีเซ็ต Claude จะหมดอายุภายในหนึ่งวัน";
+"claude_reset_wake_offer_note" = "Claude อาจปฏิเสธหากคุณยังไม่ถึงขีดจำกัดการใช้งาน";
+"claude_reset_wake_admin_prompt" = "CodexBar ต้องการตั้งเวลาปลุกเครื่องสำหรับการรีเซ็ต Claude ของคุณ";

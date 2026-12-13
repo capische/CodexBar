@@ -2678,7 +2678,7 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Använd återställningskrediter före utgång";
-"auto_apply_reset_credits_subtitle" = "10 minuter innan en återställningskredit går ut löser Codex in den automatiskt och Claude skickar en sista påminnelse.";
+"auto_apply_reset_credits_subtitle" = "10 minuter innan en sparad Codex- eller Claude-återställning går ut använder CodexBar den automatiskt.";
 "auto_apply_reset_credit_applied_title" = "Codex-återställningskredit använd";
 "auto_apply_reset_credit_applied_body" = "En återställningskredit som snart gick ut användes automatiskt.";
 "auto_apply_reset_credit_failed_title" = "Codex-återställningskredit inte använd";
@@ -2693,3 +2693,8 @@
 "reset_wake_action_keep_awake" = "Håll vaken";
 "reset_wake_action_schedule" = "Väck för återställning";
 "reset_wake_admin_prompt" = "CodexBar vill schemalägga en väckning för din Codex-återställning.";
+"claude_reset_credit_applied_title" = "Claude-återställningskredit använd";
+"claude_reset_credit_needs_limit_body" = "En sparad Claude-återställning går ut om 10 minuter. Claude godtar den bara när du har nått en användningsgräns, så CodexBar kunde inte använda den.";
+"claude_reset_wake_offer_title" = "Claude-återställningen går ut inom ett dygn";
+"claude_reset_wake_offer_note" = "Claude kan neka den om du inte har nått en användningsgräns.";
+"claude_reset_wake_admin_prompt" = "CodexBar vill schemalägga en väckning för din Claude-återställning.";
