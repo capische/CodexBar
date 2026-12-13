@@ -2690,3 +2690,11 @@
 "auto_apply_reset_credit_failed_body" = "فشل الاستبدال التلقائي. استبدله في Codex قبل انتهائه.";
 "claude_reset_credit_last_call_title" = "إعادة ضبط Claude تنتهي قريبًا";
 "claude_reset_credit_last_call_body" = "تنتهي إعادة ضبط Claude محفوظة خلال 10 دقائق. استخدمها على claude.ai أو في Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "تنتهي إعادة تعيين Codex خلال يوم";
+"reset_wake_offer_body" = "لا يستطيع CodexBar تطبيقها إلا وجهاز Mac هذا مستيقظ. أبقه مستيقظًا حتى ذلك الحين، أو جدوِل إيقاظه (يتطلب كلمة مرور مسؤول). اترك الغطاء مفتوحًا.";
+"reset_wake_failed_body" = "لم تتم جدولة الإيقاظ. أبقِ جهاز Mac هذا مستيقظًا بدلًا من ذلك، أو حاول مرة أخرى.";
+"reset_wake_action_keep_awake" = "إبقاء مستيقظًا";
+"reset_wake_action_schedule" = "إيقاظ لإعادة التعيين";
+"reset_wake_admin_prompt" = "يريد CodexBar جدولة إيقاظ لإعادة تعيين Codex.";

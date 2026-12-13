@@ -2691,3 +2691,11 @@
 "auto_apply_reset_credit_failed_body" = "Automatic redemption failed. Redeem it in Codex before it expires.";
 "claude_reset_credit_last_call_title" = "Claude reset expires soon";
 "claude_reset_credit_last_call_body" = "A saved Claude reset expires in 10 minutes. Use it on claude.ai or in Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Codex reset expires within a day";
+"reset_wake_offer_body" = "CodexBar can only apply it while this Mac is awake. Keep it awake until then, or schedule a wake-up (needs an admin password). Leave the lid open.";
+"reset_wake_failed_body" = "The wake-up was not scheduled. Keep this Mac awake instead, or try again.";
+"reset_wake_action_keep_awake" = "Keep Awake";
+"reset_wake_action_schedule" = "Wake for Reset";
+"reset_wake_admin_prompt" = "CodexBar wants to schedule a wake-up for your Codex reset.";

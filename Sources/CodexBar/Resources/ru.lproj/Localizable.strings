@@ -2687,3 +2687,11 @@
 "auto_apply_reset_credit_failed_body" = "Автоматическое применение не удалось. Используйте его в Codex до истечения срока.";
 "claude_reset_credit_last_call_title" = "Сброс Claude скоро истечёт";
 "claude_reset_credit_last_call_body" = "Сохранённый сброс Claude истечёт через 10 минут. Используйте его на claude.ai или в Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Сброс Codex истекает в течение суток";
+"reset_wake_offer_body" = "CodexBar может применить его, только пока этот Mac не спит. Не давайте ему заснуть до этого времени или запланируйте пробуждение (нужен пароль администратора). Не закрывайте крышку.";
+"reset_wake_failed_body" = "Пробуждение не запланировано. Не давайте этому Mac заснуть или повторите попытку.";
+"reset_wake_action_keep_awake" = "Не давать заснуть";
+"reset_wake_action_schedule" = "Разбудить для сброса";
+"reset_wake_admin_prompt" = "CodexBar хочет запланировать пробуждение для сброса Codex.";

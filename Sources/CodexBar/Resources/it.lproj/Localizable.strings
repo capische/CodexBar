@@ -2690,3 +2690,11 @@
 "auto_apply_reset_credit_failed_body" = "Il riscatto automatico non è riuscito. Riscattalo in Codex prima della scadenza.";
 "claude_reset_credit_last_call_title" = "Il ripristino Claude scade a breve";
 "claude_reset_credit_last_call_body" = "Un ripristino Claude salvato scade tra 10 minuti. Usalo su claude.ai o in Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Il ripristino Codex scade entro un giorno";
+"reset_wake_offer_body" = "CodexBar può applicarlo solo mentre questo Mac è attivo. Tienilo attivo fino ad allora o programma una riattivazione (serve una password di amministratore). Lascia aperto il coperchio.";
+"reset_wake_failed_body" = "La riattivazione non è stata programmata. Tieni attivo questo Mac oppure riprova.";
+"reset_wake_action_keep_awake" = "Tieni attivo";
+"reset_wake_action_schedule" = "Riattiva per il ripristino";
+"reset_wake_admin_prompt" = "CodexBar vuole programmare una riattivazione per il ripristino Codex.";

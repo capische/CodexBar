@@ -30,10 +30,8 @@ struct CodexResetCreditExpiryNotifier {
         }
         self.postIfNeeded(
             credits: credits,
-            summaryPrefix: Self.notificationPrefix,
-            countdownPrefix: Self.countdownNotificationPrefix,
-            summaryEnabled: summaryEnabled,
-            countdownEnabled: countdownEnabled,
+            prefixes: (Self.notificationPrefix, Self.countdownNotificationPrefix),
+            enabled: (summaryEnabled, countdownEnabled),
             resetStyle: resetStyle,
             now: now)
     }
@@ -56,45 +54,41 @@ struct CodexResetCreditExpiryNotifier {
         }
         self.postIfNeeded(
             credits: credits,
-            summaryPrefix: Self.claudeNotificationPrefix,
-            countdownPrefix: Self.claudeCountdownNotificationPrefix,
-            summaryEnabled: summaryEnabled,
-            countdownEnabled: countdownEnabled,
+            prefixes: (Self.claudeNotificationPrefix, Self.claudeCountdownNotificationPrefix),
+            enabled: (summaryEnabled, countdownEnabled),
             resetStyle: resetStyle,
             now: now)
     }
 
     private func postIfNeeded(
         credits availableCredits: [ExpiringResetCredit],
-        summaryPrefix: String,
-        countdownPrefix: String,
-        summaryEnabled: Bool,
-        countdownEnabled: Bool,
+        prefixes: (summary: String, countdown: String),
+        enabled: (summary: Bool, countdown: Bool),
         resetStyle: ResetTimeDisplayStyle,
         now: Date)
     {
-        guard summaryEnabled || countdownEnabled else { return }
+        guard enabled.summary || enabled.countdown else { return }
         let expiringCredits = availableCredits.filter { credit in
             guard let expiresAt = credit.expiresAt else { return false }
             return expiresAt > now && expiresAt.timeIntervalSince(now) <= Self.expiryWindow
         }
         guard !expiringCredits.isEmpty else { return }
 
-        let fingerprint = Self.summaryFingerprint(expiringCredits, namespace: summaryPrefix)
+        let fingerprint = Self.summaryFingerprint(expiringCredits, namespace: prefixes.summary)
         var notifiedFingerprints = self.userDefaults.stringArray(forKey: Self.summaryFingerprintsKey) ?? []
-        let sendsSummary = summaryEnabled && !notifiedFingerprints.contains(fingerprint)
+        let sendsSummary = enabled.summary && !notifiedFingerprints.contains(fingerprint)
         var reminders: [ExpiringResetCredit] = []
-        if countdownEnabled {
+        if enabled.countdown {
             for credit in expiringCredits {
                 guard let expiresAt = credit.expiresAt,
                       let threshold = Self.reminderThresholds.last(where: { expiresAt.timeIntervalSince(now) <= $0 })
                 else { continue }
-                let receipt = Self.summaryFingerprint([credit], threshold: threshold, namespace: summaryPrefix)
+                let receipt = Self.summaryFingerprint([credit], threshold: threshold, namespace: prefixes.summary)
                 guard !notifiedFingerprints.contains(receipt) else { continue }
                 reminders.append(credit)
                 // A late first refresh consumes earlier stages too, so they cannot arrive after the last call.
                 for stage in Self.reminderThresholds where stage >= threshold {
-                    let receipt = Self.summaryFingerprint([credit], threshold: stage, namespace: summaryPrefix)
+                    let receipt = Self.summaryFingerprint([credit], threshold: stage, namespace: prefixes.summary)
                     if !notifiedFingerprints.contains(receipt) { notifiedFingerprints.append(receipt) }
                 }
             }
@@ -115,7 +109,7 @@ struct CodexResetCreditExpiryNotifier {
             return
         }
         self.notificationPoster(
-            sendsSummary ? summaryPrefix : countdownPrefix,
+            sendsSummary ? prefixes.summary : prefixes.countdown,
             L("Limit Reset Credits"),
             presentation.helpText)
     }

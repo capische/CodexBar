@@ -2686,3 +2686,11 @@
 "auto_apply_reset_credit_failed_body" = "自動引き換えに失敗しました。期限前にCodexで引き換えてください。";
 "claude_reset_credit_last_call_title" = "Claudeのリセットがまもなく期限切れ";
 "claude_reset_credit_last_call_body" = "保存されたClaudeのリセットは10分後に期限切れになります。claude.aiまたはClaude Desktopで使用してください。";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Codexのリセットが1日以内に期限切れになります";
+"reset_wake_offer_body" = "CodexBarが適用できるのは、このMacがスリープしていない間だけです。それまでスリープさせないか、スリープ解除を予約してください（管理者パスワードが必要）。ふたは開けたままにしてください。";
+"reset_wake_failed_body" = "スリープ解除を予約できませんでした。代わりにこのMacをスリープさせないか、もう一度お試しください。";
+"reset_wake_action_keep_awake" = "スリープさせない";
+"reset_wake_action_schedule" = "リセット時に解除";
+"reset_wake_admin_prompt" = "CodexBarがCodexのリセットのためにスリープ解除を予約しようとしています。";

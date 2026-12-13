@@ -2687,3 +2687,11 @@
 "auto_apply_reset_credit_failed_body" = "Đổi tự động không thành công. Hãy đổi trong Codex trước khi hết hạn.";
 "claude_reset_credit_last_call_title" = "Lượt đặt lại Claude sắp hết hạn";
 "claude_reset_credit_last_call_body" = "Một lượt đặt lại Claude đã lưu sẽ hết hạn sau 10 phút. Hãy dùng trên claude.ai hoặc Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Lượt đặt lại Codex sẽ hết hạn trong vòng một ngày";
+"reset_wake_offer_body" = "CodexBar chỉ có thể áp dụng khi máy Mac này đang thức. Hãy giữ máy thức đến lúc đó hoặc lên lịch đánh thức (cần mật khẩu quản trị viên). Để nắp máy mở.";
+"reset_wake_failed_body" = "Chưa lên lịch đánh thức được. Hãy giữ máy Mac này thức hoặc thử lại.";
+"reset_wake_action_keep_awake" = "Giữ máy thức";
+"reset_wake_action_schedule" = "Đánh thức để đặt lại";
+"reset_wake_admin_prompt" = "CodexBar muốn lên lịch đánh thức máy cho lượt đặt lại Codex của bạn.";

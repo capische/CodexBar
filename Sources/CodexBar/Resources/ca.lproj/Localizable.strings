@@ -2688,3 +2688,11 @@
 "auto_apply_reset_credit_failed_body" = "El bescanvi automàtic ha fallat. Bescanvia’l a Codex abans que caduqui.";
 "claude_reset_credit_last_call_title" = "El restabliment de Claude caduca aviat";
 "claude_reset_credit_last_call_body" = "Un restabliment desat de Claude caduca d’aquí a 10 minuts. Fes-lo servir a claude.ai o a Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "El restabliment de Codex caduca en menys d’un dia";
+"reset_wake_offer_body" = "CodexBar només el pot aplicar mentre aquest Mac estigui actiu. Mantén-lo actiu fins llavors o programa’n l’activació (cal una contrasenya d’administrador). Deixa la tapa oberta.";
+"reset_wake_failed_body" = "No s’ha programat l’activació. Mantén aquest Mac actiu o torna-ho a provar.";
+"reset_wake_action_keep_awake" = "Mantén actiu";
+"reset_wake_action_schedule" = "Activa per al restabliment";
+"reset_wake_admin_prompt" = "CodexBar vol programar una activació per al restabliment de Codex.";

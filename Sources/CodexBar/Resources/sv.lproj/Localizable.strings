@@ -2685,3 +2685,11 @@
 "auto_apply_reset_credit_failed_body" = "Automatisk inlösen misslyckades. Lös in den i Codex innan den går ut.";
 "claude_reset_credit_last_call_title" = "Claude-återställning går snart ut";
 "claude_reset_credit_last_call_body" = "En sparad Claude-återställning går ut om 10 minuter. Använd den på claude.ai eller i Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Codex-återställningen går ut inom ett dygn";
+"reset_wake_offer_body" = "CodexBar kan bara använda den när den här datorn är vaken. Håll den vaken tills dess eller schemalägg en väckning (kräver administratörslösenord). Låt locket vara öppet.";
+"reset_wake_failed_body" = "Väckningen schemalades inte. Håll den här datorn vaken i stället eller försök igen.";
+"reset_wake_action_keep_awake" = "Håll vaken";
+"reset_wake_action_schedule" = "Väck för återställning";
+"reset_wake_admin_prompt" = "CodexBar vill schemalägga en väckning för din Codex-återställning.";

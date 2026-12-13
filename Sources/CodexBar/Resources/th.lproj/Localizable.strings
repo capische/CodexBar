@@ -2688,3 +2688,11 @@
 "auto_apply_reset_credit_failed_body" = "การใช้อัตโนมัติล้มเหลว โปรดใช้ใน Codex ก่อนหมดอายุ";
 "claude_reset_credit_last_call_title" = "การรีเซ็ต Claude ใกล้หมดอายุ";
 "claude_reset_credit_last_call_body" = "การรีเซ็ต Claude ที่บันทึกไว้จะหมดอายุใน 10 นาที ใช้บน claude.ai หรือใน Claude Desktop";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "การรีเซ็ต Codex จะหมดอายุภายในหนึ่งวัน";
+"reset_wake_offer_body" = "CodexBar ใช้การรีเซ็ตได้เฉพาะเมื่อ Mac เครื่องนี้ตื่นอยู่ ให้เครื่องตื่นไว้จนถึงตอนนั้น หรือตั้งเวลาปลุก (ต้องใช้รหัสผ่านผู้ดูแลระบบ) และเปิดฝาเครื่องทิ้งไว้";
+"reset_wake_failed_body" = "ตั้งเวลาปลุกไม่สำเร็จ ให้ Mac เครื่องนี้ตื่นไว้แทน หรือลองอีกครั้ง";
+"reset_wake_action_keep_awake" = "ให้ตื่นไว้";
+"reset_wake_action_schedule" = "ปลุกเพื่อรีเซ็ต";
+"reset_wake_admin_prompt" = "CodexBar ต้องการตั้งเวลาปลุกเครื่องสำหรับการรีเซ็ต Codex ของคุณ";

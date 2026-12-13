@@ -2683,3 +2683,11 @@
 "auto_apply_reset_credit_failed_body" = "Automatisch inwisselen is mislukt. Wissel het in Codex in voordat het verloopt.";
 "claude_reset_credit_last_call_title" = "Claude-reset verloopt binnenkort";
 "claude_reset_credit_last_call_body" = "Een opgeslagen Claude-reset verloopt over 10 minuten. Gebruik hem op claude.ai of in Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Codex-reset verloopt binnen een dag";
+"reset_wake_offer_body" = "CodexBar kan deze alleen toepassen als deze Mac wakker is. Houd hem tot dan wakker of plan een wekmoment (beheerderswachtwoord nodig). Laat de klep open.";
+"reset_wake_failed_body" = "Het wekmoment is niet gepland. Houd deze Mac wakker of probeer het opnieuw.";
+"reset_wake_action_keep_awake" = "Wakker houden";
+"reset_wake_action_schedule" = "Wekken voor reset";
+"reset_wake_admin_prompt" = "CodexBar wil een wekmoment plannen voor je Codex-reset.";

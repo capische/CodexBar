@@ -1,3 +1,4 @@
+import AppKit
 import CodexBarCore
 import Foundation
 @preconcurrency import UserNotifications
@@ -6,11 +7,16 @@ import Foundation
 final class AppNotifications: NSObject, UNUserNotificationCenterDelegate {
     static let shared = AppNotifications()
     nonisolated static let updateCategoryIdentifier = "codexbar-update-available"
+    nonisolated static let resetWakeCategoryIdentifier = "codexbar-reset-wake"
 
     private let centerProvider: @Sendable () -> UNUserNotificationCenter
     private let logger = CodexBarLog.logger(LogCategories.notifications)
     private var authorizationTask: Task<Bool, Never>?
     private var openUpdateSettings: (@MainActor () -> Void)?
+    private var resetWakeHandler: (@MainActor (ResetCreditWakeChoice, String) -> Void)?
+    var resetWakeChoicePrompt: @MainActor () -> ResetCreditWakeChoice? = AppNotifications.askResetWakeChoice
+    /// A click can launch the app and arrive before the usage store exists.
+    private var pendingResetWake: (choice: ResetCreditWakeChoice, identifier: String)?
 
     init(centerProvider: @escaping @Sendable () -> UNUserNotificationCenter = { UNUserNotificationCenter.current() }) {
         self.centerProvider = centerProvider
@@ -23,14 +29,83 @@ final class AppNotifications: NSObject, UNUserNotificationCenterDelegate {
         self.centerProvider().delegate = self
     }
 
-    func handleResponse(categoryIdentifier: String, actionIdentifier: String) {
+    func configureResetWakeActions(_ handler: @escaping @MainActor (ResetCreditWakeChoice, String) -> Void) {
+        self.resetWakeHandler = handler
+        if let pending = self.pendingResetWake {
+            self.pendingResetWake = nil
+            handler(pending.choice, pending.identifier)
+        }
+    }
+
+    func postResetWakeOffer(
+        plan: ResetCreditWakePlan,
+        wakeFailed: Bool,
+        isCurrent: @escaping @MainActor () -> Bool)
+    {
+        guard !Self.isRunningUnderTests else { return }
+        // Registered per offer so the button titles follow the current app language.
+        self.centerProvider().setNotificationCategories([UNNotificationCategory(
+            identifier: Self.resetWakeCategoryIdentifier,
+            actions: [
+                UNNotificationAction(
+                    identifier: ResetCreditWakeChoice.keepAwake.rawValue,
+                    title: L("reset_wake_action_keep_awake")),
+                UNNotificationAction(
+                    identifier: ResetCreditWakeChoice.scheduleWake.rawValue,
+                    title: L("reset_wake_action_schedule")),
+            ],
+            intentIdentifiers: [])])
+        // Provider-specific by design: only Codex reset credits are redeemed automatically.
+        self.post(
+            idPrefix: "codex-reset-wake-offer",
+            title: L("reset_wake_offer_title"),
+            body: wakeFailed ? L("reset_wake_failed_body") : L("reset_wake_offer_body"),
+            identifier: plan.identifier,
+            categoryIdentifier: Self.resetWakeCategoryIdentifier,
+            provider: .codex,
+            isCurrent: isCurrent)
+    }
+
+    private static func askResetWakeChoice() -> ResetCreditWakeChoice? {
+        guard !self.isRunningUnderTests else { return nil }
+        let alert = NSAlert()
+        alert.alertStyle = .informational
+        alert.messageText = L("reset_wake_offer_title")
+        alert.informativeText = L("reset_wake_offer_body")
+        alert.addButton(withTitle: L("reset_wake_action_keep_awake"))
+        alert.addButton(withTitle: L("reset_wake_action_schedule"))
+        alert.addButton(withTitle: L("Cancel")).keyEquivalent = "\u{1B}"
+        NSApp.activate(ignoringOtherApps: true)
+        return switch alert.runModal() {
+        case .alertFirstButtonReturn: .keepAwake
+        case .alertSecondButtonReturn: .scheduleWake
+        default: nil
+        }
+    }
+
+    func handleResponse(categoryIdentifier: String, actionIdentifier: String, requestIdentifier: String = "") {
+        if categoryIdentifier == Self.resetWakeCategoryIdentifier {
+            // Banners hide the buttons until hovered, so a plain click asks in a dialog instead of doing nothing.
+            let choice = actionIdentifier == UNNotificationDefaultActionIdentifier
+                ? self.resetWakeChoicePrompt()
+                : ResetCreditWakeChoice(rawValue: actionIdentifier)
+            guard let choice else { return }
+            if let handler = self.resetWakeHandler {
+                handler(choice, requestIdentifier)
+            } else {
+                self.pendingResetWake = (choice, requestIdentifier)
+            }
+            return
+        }
         guard categoryIdentifier == Self.updateCategoryIdentifier,
               actionIdentifier == UNNotificationDefaultActionIdentifier else { return }
         self.openUpdateSettings?()
     }
 
     nonisolated static func presentationOptions(categoryIdentifier: String) -> UNNotificationPresentationOptions {
-        categoryIdentifier == self.updateCategoryIdentifier ? [.banner, .list] : []
+        [self.updateCategoryIdentifier, self.resetWakeCategoryIdentifier].contains(categoryIdentifier)
+            ? [.banner, .list]
+            : []
     }
 
     nonisolated func userNotificationCenter(
@@ -46,7 +121,11 @@ final class AppNotifications: NSObject, UNUserNotificationCenterDelegate {
     {
         let category = response.notification.request.content.categoryIdentifier
         let action = response.actionIdentifier
-        await self.handleResponse(categoryIdentifier: category, actionIdentifier: action)
+        let identifier = response.notification.request.identifier
+        await self.handleResponse(
+            categoryIdentifier: category,
+            actionIdentifier: action,
+            requestIdentifier: identifier)
     }
 
     func requestAuthorizationOnStartup() {

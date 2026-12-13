@@ -2686,3 +2686,11 @@
 "auto_apply_reset_credit_failed_body" = "Автоматичне застосування не вдалося. Використайте його в Codex до завершення терміну.";
 "claude_reset_credit_last_call_title" = "Скидання Claude скоро завершиться";
 "claude_reset_credit_last_call_body" = "Збережене скидання Claude завершиться через 10 хвилин. Використайте його на claude.ai або в Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Скидання Codex спливає протягом доби";
+"reset_wake_offer_body" = "CodexBar може застосувати його, лише поки цей Mac не спить. Не давайте йому заснути до того часу або заплануйте пробудження (потрібен пароль адміністратора). Не закривайте кришку.";
+"reset_wake_failed_body" = "Пробудження не заплановано. Не давайте цьому Mac заснути або спробуйте ще раз.";
+"reset_wake_action_keep_awake" = "Не давати заснути";
+"reset_wake_action_schedule" = "Розбудити для скидання";
+"reset_wake_admin_prompt" = "CodexBar хоче запланувати пробудження для скидання Codex.";

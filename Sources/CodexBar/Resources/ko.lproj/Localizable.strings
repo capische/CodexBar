@@ -2654,3 +2654,11 @@
 "auto_apply_reset_credit_failed_body" = "자동 사용에 실패했습니다. 만료 전에 Codex에서 사용하세요.";
 "claude_reset_credit_last_call_title" = "Claude 초기화가 곧 만료됨";
 "claude_reset_credit_last_call_body" = "저장된 Claude 초기화가 10분 후 만료됩니다. claude.ai 또는 Claude Desktop에서 사용하세요.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Codex 초기화가 하루 안에 만료됩니다";
+"reset_wake_offer_body" = "CodexBar는 이 Mac이 깨어 있을 때만 적용할 수 있습니다. 그때까지 깨어 있게 하거나 깨우기를 예약하세요(관리자 암호 필요). 덮개는 열어 두세요.";
+"reset_wake_failed_body" = "깨우기가 예약되지 않았습니다. 대신 이 Mac을 깨어 있게 하거나 다시 시도하세요.";
+"reset_wake_action_keep_awake" = "깨어 있게 유지";
+"reset_wake_action_schedule" = "초기화 시 깨우기";
+"reset_wake_admin_prompt" = "CodexBar가 Codex 초기화를 위해 깨우기를 예약하려고 합니다.";

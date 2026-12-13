@@ -2684,3 +2684,11 @@
 "auto_apply_reset_credit_failed_body" = "El canje automático falló. Canjéalo en Codex antes de que caduque.";
 "claude_reset_credit_last_call_title" = "El reinicio de Claude caduca pronto";
 "claude_reset_credit_last_call_body" = "Un reinicio guardado de Claude caduca en 10 minutos. Úsalo en claude.ai o en Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "El restablecimiento de Codex caduca en menos de un día";
+"reset_wake_offer_body" = "CodexBar solo puede aplicarlo mientras este Mac esté activo. Mantenlo activo hasta entonces o programa su activación (requiere contraseña de administrador). Deja la tapa abierta.";
+"reset_wake_failed_body" = "No se programó la activación. Mantén este Mac activo o inténtalo de nuevo.";
+"reset_wake_action_keep_awake" = "Mantener activo";
+"reset_wake_action_schedule" = "Activar para restablecer";
+"reset_wake_admin_prompt" = "CodexBar quiere programar una activación para tu restablecimiento de Codex.";

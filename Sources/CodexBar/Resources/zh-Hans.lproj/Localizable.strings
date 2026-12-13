@@ -2676,3 +2676,11 @@
 "auto_apply_reset_credit_failed_body" = "自动兑换失败。请在到期前在 Codex 中兑换。";
 "claude_reset_credit_last_call_title" = "Claude 重置即将到期";
 "claude_reset_credit_last_call_body" = "一次已保存的 Claude 重置将在 10 分钟后到期。请在 claude.ai 或 Claude Desktop 中使用。";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Codex 重置将在一天内过期";
+"reset_wake_offer_body" = "只有这台 Mac 处于唤醒状态时，CodexBar 才能使用它。请在此之前保持唤醒，或安排定时唤醒（需要管理员密码）。请勿合上盖子。";
+"reset_wake_failed_body" = "未能安排唤醒。请改为让这台 Mac 保持唤醒，或重试。";
+"reset_wake_action_keep_awake" = "保持唤醒";
+"reset_wake_action_schedule" = "为重置唤醒";
+"reset_wake_admin_prompt" = "CodexBar 想要为你的 Codex 重置安排一次唤醒。";

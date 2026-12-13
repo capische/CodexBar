@@ -2688,3 +2688,11 @@
 "auto_apply_reset_credit_failed_body" = "Penukaran otomatis gagal. Tukarkan di Codex sebelum kedaluwarsa.";
 "claude_reset_credit_last_call_title" = "Reset Claude segera kedaluwarsa";
 "claude_reset_credit_last_call_body" = "Reset Claude yang tersimpan kedaluwarsa dalam 10 menit. Gunakan di claude.ai atau Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Reset Codex kedaluwarsa dalam sehari";
+"reset_wake_offer_body" = "CodexBar hanya dapat menerapkannya saat Mac ini terjaga. Biarkan tetap terjaga hingga saat itu, atau jadwalkan bangun (perlu kata sandi admin). Biarkan layar terbuka.";
+"reset_wake_failed_body" = "Jadwal bangun tidak dibuat. Biarkan Mac ini tetap terjaga, atau coba lagi.";
+"reset_wake_action_keep_awake" = "Tetap Terjaga";
+"reset_wake_action_schedule" = "Bangunkan untuk Reset";
+"reset_wake_admin_prompt" = "CodexBar ingin menjadwalkan bangun untuk reset Codex Anda.";

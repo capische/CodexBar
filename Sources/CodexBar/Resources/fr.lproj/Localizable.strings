@@ -2685,3 +2685,11 @@
 "auto_apply_reset_credit_failed_body" = "L’utilisation automatique a échoué. Utilisez-le dans Codex avant son expiration.";
 "claude_reset_credit_last_call_title" = "La réinitialisation Claude expire bientôt";
 "claude_reset_credit_last_call_body" = "Une réinitialisation Claude enregistrée expire dans 10 minutes. Utilisez-la sur claude.ai ou dans Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "La réinitialisation Codex expire dans moins d’un jour";
+"reset_wake_offer_body" = "CodexBar ne peut l’appliquer que si ce Mac est actif. Gardez-le actif jusque-là ou programmez son réveil (mot de passe administrateur requis). Laissez le capot ouvert.";
+"reset_wake_failed_body" = "Le réveil n’a pas été programmé. Gardez plutôt ce Mac actif ou réessayez.";
+"reset_wake_action_keep_awake" = "Garder actif";
+"reset_wake_action_schedule" = "Réveiller à temps";
+"reset_wake_admin_prompt" = "CodexBar souhaite programmer un réveil pour votre réinitialisation Codex.";

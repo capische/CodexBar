@@ -266,6 +266,7 @@ final class UsageStore {
     @ObservationIgnored var _test_codexResetCreditRedeemerOverride: CodexResetCreditRedeemer?
     @ObservationIgnored var resetCreditAutoApplyStates: [UsageProvider: ResetCreditAutoApplyState] = [:]
     @ObservationIgnored var codexResetCreditAutoApplyContext: CodexResetCreditAutoApplyContext?
+    @ObservationIgnored lazy var resetCreditWakeCoordinator = self.makeResetCreditWakeCoordinator()
     @ObservationIgnored var _test_widgetSnapshotSaveOverride: (@MainActor (WidgetSnapshot) async -> Void)?
     @ObservationIgnored var _test_providerRefreshOverride: (@MainActor (UsageProvider) async -> Void)?
     @ObservationIgnored var _test_providerFetchOutcomeOverride: (@MainActor (

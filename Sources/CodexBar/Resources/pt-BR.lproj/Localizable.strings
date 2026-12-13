@@ -2686,3 +2686,11 @@
 "auto_apply_reset_credit_failed_body" = "O resgate automático falhou. Resgate-o no Codex antes que expire.";
 "claude_reset_credit_last_call_title" = "A redefinição do Claude expira em breve";
 "claude_reset_credit_last_call_body" = "Uma redefinição salva do Claude expira em 10 minutos. Use-a no claude.ai ou no Claude Desktop.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "O reset do Codex expira em menos de um dia";
+"reset_wake_offer_body" = "O CodexBar só pode aplicá-lo com este Mac ativo. Mantenha-o ativo até lá ou agende o despertar (exige senha de administrador). Deixe a tampa aberta.";
+"reset_wake_failed_body" = "O despertar não foi agendado. Mantenha este Mac ativo ou tente novamente.";
+"reset_wake_action_keep_awake" = "Manter ativo";
+"reset_wake_action_schedule" = "Despertar para o reset";
+"reset_wake_admin_prompt" = "O CodexBar quer agendar um despertar para o seu reset do Codex.";

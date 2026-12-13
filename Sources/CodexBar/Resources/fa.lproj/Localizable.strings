@@ -2690,3 +2690,11 @@
 "auto_apply_reset_credit_failed_body" = "استفادهٔ خودکار ناموفق بود. پیش از انقضا آن را در Codex استفاده کنید.";
 "claude_reset_credit_last_call_title" = "بازنشانی Claude به‌زودی منقضی می‌شود";
 "claude_reset_credit_last_call_body" = "یک بازنشانی ذخیره‌شدهٔ Claude تا ۱۰ دقیقهٔ دیگر منقضی می‌شود. از آن در claude.ai یا Claude Desktop استفاده کنید.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "بازنشانی Codex تا کمتر از یک روز دیگر منقضی می‌شود";
+"reset_wake_offer_body" = "CodexBar فقط وقتی این مک بیدار است می‌تواند آن را اعمال کند. تا آن زمان مک را بیدار نگه دارید یا بیدارشدن آن را زمان‌بندی کنید (به گذرواژهٔ مدیر نیاز دارد). درِ مک را باز بگذارید.";
+"reset_wake_failed_body" = "بیدارشدن زمان‌بندی نشد. به‌جای آن این مک را بیدار نگه دارید یا دوباره تلاش کنید.";
+"reset_wake_action_keep_awake" = "بیدار نگه داشتن";
+"reset_wake_action_schedule" = "بیدارشدن برای بازنشانی";
+"reset_wake_admin_prompt" = "CodexBar می‌خواهد بیدارشدن مک را برای بازنشانی Codex زمان‌بندی کند.";

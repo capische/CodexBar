@@ -2689,3 +2689,11 @@
 "auto_apply_reset_credit_failed_body" = "Otomatik kullanım başarısız oldu. Süresi dolmadan Codex'te kullanın.";
 "claude_reset_credit_last_call_title" = "Claude sıfırlamasının süresi yakında doluyor";
 "claude_reset_credit_last_call_body" = "Kayıtlı bir Claude sıfırlamasının süresi 10 dakika içinde doluyor. claude.ai'da veya Claude Desktop'ta kullanın.";
+
+/* Wake offer for reset credit auto-apply */
+"reset_wake_offer_title" = "Codex sıfırlamasının süresi bir gün içinde doluyor";
+"reset_wake_offer_body" = "CodexBar bunu yalnızca bu Mac uyanıkken uygulayabilir. O zamana kadar uyanık tutun veya uyandırma planlayın (yönetici parolası gerekir). Kapağı açık bırakın.";
+"reset_wake_failed_body" = "Uyandırma planlanmadı. Bunun yerine bu Mac’i uyanık tutun veya yeniden deneyin.";
+"reset_wake_action_keep_awake" = "Uyanık Tut";
+"reset_wake_action_schedule" = "Sıfırlama İçin Uyandır";
+"reset_wake_admin_prompt" = "CodexBar, Codex sıfırlamanız için bir uyandırma planlamak istiyor.";
