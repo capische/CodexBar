@@ -27,6 +27,20 @@ extension StatusItemController {
     func makeResetCreditsSubmenu(provider: UsageProvider) -> NSMenu {
         let submenu = NSMenu(title: L("Limit Reset Credits"))
         submenu.autoenablesItems = false
+        for credit in self.store.usableResetCredits(for: provider) {
+            let child = NSMenuItem(
+                title: credit.title + "…",
+                action: #selector(self.useResetCredit(_:)),
+                keyEquivalent: "")
+            child.target = self
+            child.isEnabled = credit.isUsable
+            child.representedObject = credit
+            if let nextExpiry = credit.nextExpiry {
+                child.badge = NSMenuItemBadge(string: L(UsageFormatter.resetCountdownDuration(from: nextExpiry)))
+            }
+            submenu.addItem(child)
+        }
+        submenu.addItem(.separator())
         for option in ResetCreditOption.allCases {
             let child = NSMenuItem(
                 title: option.menuTitle(minutes: self.settings.resetCreditMinutes(option, for: provider)),
@@ -38,6 +52,22 @@ extension StatusItemController {
             submenu.addItem(child)
         }
         return submenu
+    }
+
+    @objc func useResetCredit(_ sender: NSMenuItem) {
+        guard let credit = sender.representedObject as? UsableResetCredit, credit.isUsable else { return }
+        NSApp.activate(ignoringOtherApps: true)
+        // Cancel is the default button there, so a stray Return cannot spend a reset.
+        guard self.presentLoginConfirmation(
+            title: credit.title + "?",
+            message: credit.confirmationText(),
+            confirmButtonTitle: L("reset_use_button"))
+        else { return }
+        Task { @MainActor [weak self] in
+            guard let self, let outcome = await self.store.useResetCredit(credit) else { return }
+            NSApp.activate(ignoringOtherApps: true)
+            self.presentLoginAlert(title: credit.title, message: outcome.message)
+        }
     }
 
     @objc func toggleResetCreditOption(_ sender: NSMenuItem) {

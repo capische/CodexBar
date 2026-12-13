@@ -267,6 +267,8 @@ final class UsageStore {
     @ObservationIgnored var resetCreditAutoApplyStates: [UsageProvider: ResetCreditAutoApplyState] = [:]
     @ObservationIgnored var codexResetCreditAutoApplyContext: CodexResetCreditAutoApplyContext?
     @ObservationIgnored var _test_claudeResetClaimPassOverride: ClaudeResetClaimPass?
+    /// Providers whose saved reset is being used, so a menu click and the timer never spend two at once.
+    @ObservationIgnored var resetCreditUsesInFlight: Set<UsageProvider> = []
     @ObservationIgnored var claudeResetCreditAutoApplyContext: ProviderFetchContext?
     @ObservationIgnored lazy var resetCreditWakeCoordinators = self.makeResetCreditWakeCoordinators()
     @ObservationIgnored var _test_widgetSnapshotSaveOverride: (@MainActor (WidgetSnapshot) async -> Void)?

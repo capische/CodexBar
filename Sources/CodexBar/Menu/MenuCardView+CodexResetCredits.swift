@@ -153,7 +153,8 @@ struct LimitResetCreditsContent: View {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Image(systemName: "clock")
                         .font(.caption2)
-                    Text(self.presentation.expirySummaryText)
+                    // The tooltip lists the others.
+                    Text(self.presentation.items.first?.compactExpiryText ?? "")
                         .font(.caption)
                         .foregroundStyle(MenuHighlightStyle.secondary(self.isHighlighted))
                         .lineLimit(1)

@@ -48,9 +48,20 @@ extension UsageStore {
     /// Retries only while the answer is unknown. One claim object spans the retries, so a reset that a lost answer
     /// already spent is recognized from the inventory instead of being claimed twice.
     func claimClaudeReset(expiry: Date, retryDelays: [Duration]) async -> ClaudeLimitResetClaimOutcome? {
-        guard let source = self.resetCreditAutoApplyStates[.claude]?.claudeClaimSource,
-              let context = self.claudeResetCreditAutoApplyContext
-        else { return nil }
+        guard let source = self.resetCreditAutoApplyStates[.claude]?.claudeClaimSource else { return nil }
+        return await self.runClaudeResetClaim(
+            ClaudeLimitResetClaim(expiry: expiry, source: source),
+            retryDelays: retryDelays,
+            // Turning the setting or Claude off stops the retries.
+            shouldContinue: { self.isResetCreditAutoApplyEnabled(.claude) && expiry > Date() })
+    }
+
+    func runClaudeResetClaim(
+        _ claim: ClaudeLimitResetClaim,
+        retryDelays: [Duration],
+        shouldContinue: @MainActor () -> Bool) async -> ClaudeLimitResetClaimOutcome?
+    {
+        guard let context = self.claudeResetCreditAutoApplyContext else { return nil }
         let pass = self._test_claudeResetClaimPassOverride ?? { claim in
             await claim.pass {
                 // Nobody may be present: never prompt.
@@ -59,13 +70,13 @@ extension UsageStore {
                 }
             }
         }
-        let claim = ClaudeLimitResetClaim(expiry: expiry, source: source)
         var outcome: ClaudeLimitResetClaimOutcome?
         for delay in [.zero] + retryDelays {
             if delay > .zero { try? await Task.sleep(for: delay) }
-            // Turning the setting or Claude off stops the retries.
-            guard self.isResetCreditAutoApplyEnabled(.claude), expiry > Date() else { return outcome }
-            outcome = await pass(claim)
+            guard shouldContinue() else { return outcome }
+            let answer = await pass(claim)
+            // A pass that could not read the inventory does not undo an earlier claim that may have arrived.
+            outcome = answer ?? outcome
             guard outcome == nil || outcome == .unconfirmed else { return outcome }
         }
         return outcome

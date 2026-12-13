@@ -4,7 +4,7 @@ import Foundation
 public enum ClaudeLimitResetKind: Sendable, Equatable {
     /// Returns what Fable used, to its own limit and to the weekly limit.
     case fable
-    /// Refills the ordinary usage limits.
+    /// Refills the whole weekly limit along with the 5-hour one.
     case limits
 }
 
@@ -68,7 +68,7 @@ public struct ClaudeRateLimitResetCreditsSnapshot: Sendable, Equatable {
     func detailSections(now: Date) -> [ProviderDetailSection] {
         let resets = self.availableResets(at: now)
         guard !resets.isEmpty else { return [] }
-        let kinds = [(ClaudeLimitResetKind.fable, "Fable"), (.limits, "limits")].compactMap { kind, name in
+        let kinds = [(ClaudeLimitResetKind.fable, "Fable"), (.limits, "weekly")].compactMap { kind, name in
             let count = resets.count { $0.kind == kind }
             return count > 0 ? "\(name): \(count)" : nil
         }
@@ -202,7 +202,7 @@ struct ClaudeLimitResetGrantResponse: Decodable {
     private static func kind(clears: [String], givesBackWeekly: Bool) -> ClaudeLimitResetKind? {
         if clears.contains("seven_day") { return .limits }
         if givesBackWeekly || clears.contains("seven_day_overage_included") { return .fable }
-        return clears.contains("five_hour") ? .limits : nil
+        return nil
     }
 
     /// True when the grant offers a reset at `date`: not paused, not used up, started, and not expired.

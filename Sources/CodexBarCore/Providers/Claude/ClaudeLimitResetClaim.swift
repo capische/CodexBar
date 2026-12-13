@@ -29,7 +29,13 @@ public actor ClaudeLimitResetClaim {
 
     @TaskLocal static var current: ClaudeLimitResetClaim?
 
-    private let expiry: Date
+    private enum Target {
+        case expiry(Date)
+        /// Any available reset of this kind, chosen by the user.
+        case kind(ClaudeLimitResetKind?)
+    }
+
+    private let target: Target
     private let source: Source
     private let now: @Sendable () -> Date
     private let requestID = UUID().uuidString.lowercased()
@@ -39,7 +45,13 @@ public actor ClaudeLimitResetClaim {
     private var outcome: ClaudeLimitResetClaimOutcome?
 
     public init(expiry: Date, source: Source, now: @escaping @Sendable () -> Date = { Date() }) {
-        self.expiry = expiry
+        self.target = .expiry(expiry)
+        self.source = source
+        self.now = now
+    }
+
+    public init(kind: ClaudeLimitResetKind?, source: Source, now: @escaping @Sendable () -> Date = { Date() }) {
+        self.target = .kind(kind)
         self.source = source
         self.now = now
     }
@@ -59,7 +71,12 @@ public actor ClaudeLimitResetClaim {
         send: @Sendable (Data) async throws -> Reply) async
     {
         let now = self.now()
-        guard source == self.source, self.outcome == nil, now < self.expiry, let status, status.eligible else { return }
+        guard source == self.source, self.outcome == nil, let status, status.eligible else { return }
+        if case let .expiry(expiry) = self.target, now >= expiry { return }
+        if self.nextGrantIsAnotherKind(in: status, now: now) {
+            self.outcome = .refused
+            return
+        }
         let grant = self.grant(in: status, now: now)
         if let resetsLeftBeforeClaim, (grant?.resetsLeft ?? 0) < resetsLeftBeforeClaim {
             self.outcome = .reset
@@ -87,15 +104,28 @@ public actor ClaudeLimitResetClaim {
         self.outcome = Self.outcome(of: reply, isRetry: isRetry)
     }
 
+    /// Claude names the one reset it accepts next. When that is not the kind the user chose, nothing may be sent: a
+    /// server that ignored `grant_id` would spend the wrong one.
+    private func nextGrantIsAnotherKind(in status: ClaudeLimitResetStatusResponse, now: Date) -> Bool {
+        guard case let .kind(kind) = self.target, self.claimedGrantID == nil, let nextID = status.nextGrantID,
+              let next = status.grants.first(where: { $0.id == nextID })
+        else { return false }
+        return next.isAvailable(at: now) && next.kind != kind
+    }
+
     /// Several grants can share an expiry. Claude only accepts the one it names as next, so that one wins.
     private func grant(in status: ClaudeLimitResetStatusResponse, now: Date) -> ClaudeLimitResetGrantResponse? {
         if let claimedGrantID { return status.grants.first { $0.id == claimedGrantID } }
         // Whole-second tolerance: fractional ISO-8601 bounds do not survive every parser unchanged.
         let candidates = status.grants.filter { grant in
-            guard let endsAt = grant.endsAt, grant.isAvailable(at: now) else { return false }
-            return abs(endsAt.timeIntervalSince(self.expiry)) < 1
+            guard grant.isAvailable(at: now) else { return false }
+            return switch self.target {
+            case let .expiry(expiry): grant.endsAt.map { abs($0.timeIntervalSince(expiry)) < 1 } ?? false
+            case let .kind(kind): grant.kind == kind
+            }
         }
-        return candidates.first { $0.id != nil && $0.id == status.nextGrantID } ?? candidates.first
+        return candidates.first { $0.id != nil && $0.id == status.nextGrantID }
+            ?? candidates.min { ($0.endsAt ?? .distantFuture) < ($1.endsAt ?? .distantFuture) }
     }
 
     static func outcome(of reply: Reply, isRetry: Bool) -> ClaudeLimitResetClaimOutcome {
@@ -105,7 +135,8 @@ public actor ClaudeLimitResetClaim {
         case (200, "not_limited"): return .needsLimit
         // An earlier attempt of this same claim may be what used it; the next inventory read settles that.
         case (200, "already_used"): return isRetry ? .unconfirmed : .refused
-        case (200, "ineligible"), (200, "cooldown"): return .refused
+        case (200, "ineligible"), (200, "cooldown"), (200, "not_next_grant"), (200, "unknown_grant"),
+             (200, "grant_id_required"): return .refused
         case (408, _), (429, _): return .unconfirmed
         case (400..<500, _): return .refused
         default: return .unconfirmed

@@ -473,6 +473,7 @@ public enum CodexOAuthUsageFetcher {
     }
 
     /// Redeems the soonest-expiring available reset credit whose expiry falls within `leadTime` of `now`.
+    /// Without a `leadTime`, any available credit qualifies; that is for a reset the user asked for.
     ///
     /// Opt-in only (Settings → Notifications → auto-apply). The credit list is fetched fresh here so raw provider
     /// credit IDs (redemption handles) stay inside this call and never enter a `UsageSnapshot`.
@@ -481,7 +482,7 @@ public enum CodexOAuthUsageFetcher {
     public static func redeemExpiringRateLimitResetCredit(
         accessToken: String,
         accountId: String?,
-        leadTime: TimeInterval,
+        leadTime: TimeInterval?,
         connectionRetryDelays: [Duration] = [],
         now: Date = Date(),
         env: [String: String] = ProcessInfo.processInfo.environment,
@@ -553,12 +554,14 @@ public enum CodexOAuthUsageFetcher {
 
     private static func autoRedeemCandidate(
         in credits: [RateLimitResetCreditResponse],
-        leadTime: TimeInterval,
+        leadTime: TimeInterval?,
         now: Date) -> RateLimitResetCreditResponse?
     {
         credits
             .filter { credit in
-                guard credit.status == .available, let expiresAt = credit.expiresAt else { return false }
+                guard credit.status == .available else { return false }
+                guard let leadTime else { return credit.expiresAt.map { $0 > now } ?? true }
+                guard let expiresAt = credit.expiresAt else { return false }
                 return expiresAt > now && expiresAt.timeIntervalSince(now) <= leadTime
             }
             .min { ($0.expiresAt ?? .distantFuture) < ($1.expiresAt ?? .distantFuture) }

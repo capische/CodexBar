@@ -133,6 +133,12 @@ extension UsageStore {
         state.task = nil
         state.fireDate = nil
         state.targetExpiry = nil
+        // The user is using a reset right now. The refresh after it arms this again if one is still left.
+        guard self.resetCreditUsesInFlight.insert(provider).inserted else {
+            self.resetCreditAutoApplyStates[provider] = state
+            return
+        }
+        defer { self.resetCreditUsesInFlight.remove(provider) }
         state.handledExpiries.insert(expiry)
         if state.handledExpiries.count > ResetCreditAutoApplyPlanner.maximumHandledExpiries,
            let oldest = state.handledExpiries.min()
@@ -269,7 +275,7 @@ extension UsageStore {
 
     nonisolated static func redeemExpiringCodexResetCredit(
         context: CodexResetCreditAutoApplyContext,
-        leadTime: TimeInterval) async throws -> CodexRateLimitResetCreditRedemption?
+        leadTime: TimeInterval?) async throws -> CodexRateLimitResetCreditRedemption?
     {
         try Task.checkCancellation()
         let credentials = try CodexOAuthCredentialsStore.loadOAuthTokens(env: context.env)
@@ -278,7 +284,7 @@ extension UsageStore {
         return try await CodexOAuthUsageFetcher.redeemExpiringRateLimitResetCredit(
             accessToken: credentials.accessToken,
             accountId: context.workspaceAccountID ?? credentials.accountId,
-            leadTime: leadTime + ResetCreditAutoApplyPlanner.redeemSlack,
+            leadTime: leadTime.map { $0 + ResetCreditAutoApplyPlanner.redeemSlack },
             connectionRetryDelays: ResetCreditAutoApplyPlanner.retryDelays,
             env: context.env)
     }

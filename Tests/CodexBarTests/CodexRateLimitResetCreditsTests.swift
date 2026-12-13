@@ -303,6 +303,36 @@ struct CodexRateLimitResetCreditAutoRedeemTests {
         #expect(requests.map(\.httpMethod) == ["GET", "POST"])
     }
 
+    @Test
+    func `a reset the user asked for is redeemed long before it expires`() async throws {
+        let now = Date(timeIntervalSince1970: 1_781_726_400)
+        let expiry = ISO8601DateFormatter().string(from: now.addingTimeInterval(20 * 86400))
+        let dated = #"{"id":"dated","reset_type":"weekly","status":"available","granted_at":"2026-01-01T00:00:00Z","#
+            + #""expires_at":"\#(expiry)"}"#
+        let undated = #"{"id":"undated","reset_type":"weekly","status":"available","#
+            + #""granted_at":"2026-01-01T00:00:00Z"}"#
+        for (credits, expected) in [("\(undated),\(dated)", "dated"), (undated, "undated")] {
+            let transport = ProviderHTTPTransportStub { request in
+                guard request.httpMethod == "POST" else {
+                    return try Self.response(request, #"{"credits":[\#(credits)],"available_count":1}"#)
+                }
+                let body = try #require(request.httpBody)
+                let fields = try #require(JSONSerialization.jsonObject(with: body) as? [String: String])
+                #expect(fields["credit_id"] == expected)
+                return try Self.response(request, #"{"code":"reset"}"#)
+            }
+            let outcome = try await CodexOAuthUsageFetcher.redeemExpiringRateLimitResetCredit(
+                accessToken: "test-token",
+                accountId: nil,
+                leadTime: nil,
+                now: now,
+                env: ["CODEX_HOME": "/tmp/codexbar-reset-credit-use-test"],
+                session: transport)
+            #expect(outcome == .reset)
+            #expect(await transport.requests().map(\.httpMethod) == ["GET", "POST"])
+        }
+    }
+
     private static func redeem(consumeBody: String) async throws -> CodexRateLimitResetCreditRedemption? {
         let now = Date(timeIntervalSince1970: 1_781_726_400)
         let soon = ISO8601DateFormatter().string(from: now.addingTimeInterval(9 * 60))

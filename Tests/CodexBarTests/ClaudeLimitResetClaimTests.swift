@@ -96,6 +96,38 @@ struct ClaudeLimitResetClaimTests {
     }
 
     @Test
+    func `a chosen kind never spends the other kind`() async throws {
+        func status(_ clears: String) throws -> ClaudeLimitResetStatusResponse {
+            let grants = #"{"id":"grant-1","resets_left":1,"paused":false,"clears":[\#(clears)]}"#
+            return try JSONDecoder().decode(
+                ClaudeLimitResetStatusResponse.self,
+                from: Data(#"{"eligible":true,"next_grant_id":"grant-1","grants":[\#(grants)]}"#.utf8))
+        }
+        let server = Server([Self.reply(200, #"{"result":"reset"}"#)])
+        let claim = ClaudeLimitResetClaim(kind: .limits, source: .oauth, now: { [now] in now })
+        #expect(try await self.pass(claim, status(#""seven_day_overage_included""#), server) == .refused)
+        #expect(await server.bodies.isEmpty)
+        #expect(try await self.pass(claim, status(#""seven_day""#), server) == .reset)
+        #expect(await server.bodies.count == 1)
+    }
+
+    @Test
+    func `nothing is sent when claude would use the other kind next`() async throws {
+        let status = try JSONDecoder().decode(ClaudeLimitResetStatusResponse.self, from: Data("""
+        {"eligible":true,"next_grant_id":"fable","grants":[
+          {"id":"weekly","resets_left":1,"paused":false,"clears":["seven_day"]},
+          {"id":"fable","resets_left":1,"paused":false,"clears":["seven_day_overage_included"]}]}
+        """.utf8))
+        let server = Server([Self.reply(200, #"{"result":"reset"}"#)])
+        let weekly = ClaudeLimitResetClaim(kind: .limits, source: .oauth, now: { [now] in now })
+        #expect(await self.pass(weekly, status, server) == .refused)
+        #expect(await server.bodies.isEmpty)
+        let fable = ClaudeLimitResetClaim(kind: .fable, source: .oauth, now: { [now] in now })
+        #expect(await self.pass(fable, status, server) == .reset)
+        #expect(await server.bodies.count == 1)
+    }
+
+    @Test
     func `never sends for another source, another reset, or a reset Claude will not accept`() async throws {
         let server = Server([])
         let other = try self.status(expiry: self.expiry.addingTimeInterval(3600))

@@ -428,7 +428,7 @@ is stored on the token account in the config file and does not change quota fetc
   - The count sums `resets_left` over grants that, at refresh time, are not paused, have started, and have not
     expired. An expiry that passes before the next refresh drops that reset from the display. `usable_now` is not
     consulted, so a saved reset still counts while Claude gates its use.
-  - Each reset is labelled by what it gives back. `clears` containing `seven_day` (or only `five_hour`) is a limits
+  - Each reset is labelled by what it gives back. `clears` containing `seven_day` is a weekly
     reset; otherwise `gives_back_weekly: true` or `seven_day_overage_included` is a Fable reset. This was observed for
     Fable resets only. Without those fields the reset keeps the general label.
   - Requires `eligible: true`. A grant with an unreadable `resets_left`, `resets_total`, `paused`, `starts_at`, or

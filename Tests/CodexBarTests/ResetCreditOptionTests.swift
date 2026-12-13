@@ -122,7 +122,7 @@ struct ResetCreditOptionTests {
         #expect(menu.items[rowIndex + 1].isSeparatorItem)
         #expect(!zip(menu.items, menu.items.dropFirst()).contains { $0.isSeparatorItem && $1.isSeparatorItem })
 
-        let items = try #require(menu.items[rowIndex].submenu?.items)
+        let items = try #require(menu.items[rowIndex].submenu?.items).filter { $0.representedObject is [String] }
         #expect(items.map(\.state) == [.off, .off])
         controller.toggleResetCreditOption(items[0])
         #expect(items.map(\.state) == [.on, .off])
