@@ -12,6 +12,9 @@ final class AppNotifications: NSObject, UNUserNotificationCenterDelegate {
     private let centerProvider: @Sendable () -> UNUserNotificationCenter
     private let logger = CodexBarLog.logger(LogCategories.notifications)
     private var authorizationTask: Task<Bool, Never>?
+    /// Only the app that posted a notification can remove it.
+    private var notifiers: [String: ProviderNotifier] = [:]
+    private var notifiersAsked: Set<URL> = []
     private var openUpdateSettings: (@MainActor () -> Void)?
     private var resetWakeHandler: (@MainActor (ResetCreditWakeChoice, String) -> Void)?
     var resetWakeChoicePrompt: @MainActor (_ requestIdentifier: String) -> ResetCreditWakeChoice? =
@@ -181,7 +184,12 @@ final class AppNotifications: NSObject, UNUserNotificationCenterDelegate {
             do {
                 let delivered = try await Self.deliverIfCurrent(
                     authorize: { await self.ensureAuthorized() },
-                    submit: { try await center.add(request) },
+                    submit: {
+                        if await self.postWithNotifier(content, identifier: request.identifier, provider: provider) {
+                            return
+                        }
+                        try await center.add(request)
+                    },
                     remove: {
                         await withCheckedContinuation { continuation in
                             self.remove(identifier: request.identifier) { continuation.resume() }
@@ -197,9 +205,43 @@ final class AppNotifications: NSObject, UNUserNotificationCenterDelegate {
         }
     }
 
+    /// Buttons and badges belong to CodexBar itself, so those notifications never go through a helper.
+    private func postWithNotifier(
+        _ content: UNNotificationContent,
+        identifier: String,
+        provider: UsageProvider?) async -> Bool
+    {
+        guard let provider, content.categoryIdentifier.isEmpty, content.badge == nil,
+              let notifier = ProviderNotifier(provider: provider)
+        else { return false }
+        switch await notifier.post(.init(
+            identifier: identifier,
+            title: content.title,
+            body: content.body,
+            sound: content.sound != nil))
+        {
+        case .posted:
+            self.notifiers[identifier] = notifier
+            return true
+        case .needsPermission:
+            // CodexBar posts this one itself; the helper takes over once it is allowed.
+            if self.notifiersAsked.insert(notifier.bundleURL).inserted { notifier.requestPermission() }
+            return false
+        case .failed:
+            return false
+        }
+    }
+
     func remove(identifier: String, completion: @escaping @Sendable () -> Void = {}) {
         guard !Self.isRunningUnderTests else {
             completion()
+            return
+        }
+        if let notifier = self.notifiers.removeValue(forKey: identifier) {
+            Task {
+                await notifier.remove(identifier: identifier)
+                completion()
+            }
             return
         }
         let centerProvider = self.centerProvider
