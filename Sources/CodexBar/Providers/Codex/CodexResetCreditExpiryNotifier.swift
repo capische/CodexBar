@@ -11,8 +11,9 @@ struct CodexResetCreditExpiryNotifier {
     static let claudeCountdownNotificationPrefix = "claude-reset-credit-countdown"
     static let summaryFingerprintsKey = "codexResetCreditExpirySummaryFingerprints"
     static let maximumRememberedSummaries = 192
-    private static let reminderThresholds: [TimeInterval] = [86400, 3600]
 
+    /// Longest first.
+    var reminderThresholds: [TimeInterval] = [86400, 3600]
     var userDefaults: UserDefaults = .standard
     var notificationPoster: (String, String, String) -> Void = { prefix, title, body in
         AppNotifications.shared.post(idPrefix: prefix, title: title, body: body)
@@ -81,13 +82,13 @@ struct CodexResetCreditExpiryNotifier {
         if enabled.countdown {
             for credit in expiringCredits {
                 guard let expiresAt = credit.expiresAt,
-                      let threshold = Self.reminderThresholds.last(where: { expiresAt.timeIntervalSince(now) <= $0 })
+                      let threshold = self.reminderThresholds.last(where: { expiresAt.timeIntervalSince(now) <= $0 })
                 else { continue }
                 let receipt = Self.summaryFingerprint([credit], threshold: threshold, namespace: prefixes.summary)
                 guard !notifiedFingerprints.contains(receipt) else { continue }
                 reminders.append(credit)
                 // A late first refresh consumes earlier stages too, so they cannot arrive after the last call.
-                for stage in Self.reminderThresholds where stage >= threshold {
+                for stage in self.reminderThresholds where stage >= threshold {
                     let receipt = Self.summaryFingerprint([credit], threshold: stage, namespace: prefixes.summary)
                     if !notifiedFingerprints.contains(receipt) { notifiedFingerprints.append(receipt) }
                 }

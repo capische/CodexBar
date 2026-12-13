@@ -2521,7 +2521,7 @@
 
 "codex_reset_credit_expiry_notifications_title" = "Истечение срока кредитов сброса Codex";
 
-"codex_reset_credit_expiry_notifications_subtitle" = "Напоминает при обновлении использования за 1 день и за 1 час до истечения срока.";
+"codex_reset_credit_expiry_notifications_subtitle" = "Добавляет напоминания при обновлении использования до истечения срока.";
 /* OpenDesign */
 "OpenDesign" = "OpenDesign";
 "Show OpenDesign usage" = "Показывать использование OpenDesign";
@@ -2680,13 +2680,13 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Автоматически применять кредиты сброса до истечения";
-"auto_apply_reset_credits_subtitle" = "За 10 минут до истечения сохранённого сброса Codex или Claude CodexBar использует его автоматически.";
+"auto_apply_reset_credits_subtitle" = "Автоматически использует сохранённый сброс Codex или Claude до истечения срока.";
 "auto_apply_reset_credit_applied_title" = "Кредит сброса Codex применён";
 "auto_apply_reset_credit_applied_body" = "Кредит сброса, срок которого истекал, был применён автоматически.";
 "auto_apply_reset_credit_failed_title" = "Кредит сброса Codex не применён";
 "auto_apply_reset_credit_failed_body" = "Автоматическое применение не удалось. Используйте его в Codex до истечения срока.";
 "claude_reset_credit_last_call_title" = "Сброс Claude скоро истечёт";
-"claude_reset_credit_last_call_body" = "Сохранённый сброс Claude истечёт через 10 минут. Используйте его на claude.ai или в Claude Desktop.";
+"claude_reset_credit_last_call_body" = "Сохранённый сброс Claude истечёт через %d минут. Используйте его на claude.ai или в Claude Desktop.";
 
 /* Wake offer for reset credit auto-apply */
 "reset_wake_offer_title" = "Сброс Codex истекает в течение суток";
@@ -2696,10 +2696,11 @@
 "reset_wake_action_schedule" = "Разбудить для сброса";
 "reset_wake_admin_prompt" = "CodexBar хочет запланировать пробуждение для сброса Codex.";
 "claude_reset_credit_applied_title" = "Кредит сброса Claude применён";
-"claude_reset_credit_needs_limit_body" = "Сохранённый сброс Claude истечёт через 10 минут. Claude принимает его, только когда достигнут лимит использования, поэтому CodexBar не смог его применить.";
+"claude_reset_credit_needs_limit_body" = "Сохранённый сброс Claude истечёт через %d минут. Claude принимает его, только когда достигнут лимит использования, поэтому CodexBar не смог его применить.";
 "claude_reset_wake_offer_title" = "Сброс Claude истекает в течение суток";
 "claude_reset_wake_offer_note" = "Claude может отклонить его, если лимит использования не достигнут.";
 "claude_reset_wake_admin_prompt" = "CodexBar хочет запланировать пробуждение для сброса Claude.";
-"limits_menu_title" = "Лимиты";
 "limits_auto_reset_title" = "Автоматически сбрасывать лимиты до истечения срока";
 "limits_reminder_title" = "Напоминать до истечения срока сброса";
+"reset_credits_menu_auto" = "Сбросить за %d мин до истечения";
+"reset_credits_menu_reminder" = "Напоминание: %@";

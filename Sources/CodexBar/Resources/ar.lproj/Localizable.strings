@@ -2524,7 +2524,7 @@
 
 "codex_reset_credit_expiry_notifications_title" = "انتهاء صلاحية رصيد إعادة تعيين Codex";
 
-"codex_reset_credit_expiry_notifications_subtitle" = "يضيف تذكيرات عند تحديث الاستخدام قبل انتهاء الصلاحية بيوم واحد وساعة واحدة.";
+"codex_reset_credit_expiry_notifications_subtitle" = "يضيف تذكيرات عند تحديث الاستخدام قبل انتهاء الصلاحية.";
 /* OpenDesign */
 "OpenDesign" = "OpenDesign";
 "Show OpenDesign usage" = "إظهار استخدام OpenDesign";
@@ -2683,13 +2683,13 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "تطبيق أرصدة إعادة الضبط تلقائيًا قبل انتهائها";
-"auto_apply_reset_credits_subtitle" = "قبل 10 دقائق من انتهاء إعادة ضبط محفوظة لـ Codex أو Claude، يستخدمها CodexBar تلقائيًا.";
+"auto_apply_reset_credits_subtitle" = "يستخدم إعادة ضبط Codex أو Claude المحفوظة تلقائيًا قبل انتهاء صلاحيتها.";
 "auto_apply_reset_credit_applied_title" = "تم تطبيق رصيد إعادة ضبط Codex";
 "auto_apply_reset_credit_applied_body" = "تم تطبيق رصيد إعادة ضبط على وشك الانتهاء تلقائيًا.";
 "auto_apply_reset_credit_failed_title" = "لم يتم تطبيق رصيد إعادة ضبط Codex";
 "auto_apply_reset_credit_failed_body" = "فشل الاستبدال التلقائي. استبدله في Codex قبل انتهائه.";
 "claude_reset_credit_last_call_title" = "إعادة ضبط Claude تنتهي قريبًا";
-"claude_reset_credit_last_call_body" = "تنتهي إعادة ضبط Claude محفوظة خلال 10 دقائق. استخدمها على claude.ai أو في Claude Desktop.";
+"claude_reset_credit_last_call_body" = "تنتهي إعادة ضبط Claude محفوظة خلال %d دقائق. استخدمها على claude.ai أو في Claude Desktop.";
 
 /* Wake offer for reset credit auto-apply */
 "reset_wake_offer_title" = "تنتهي إعادة تعيين Codex خلال يوم";
@@ -2699,10 +2699,11 @@
 "reset_wake_action_schedule" = "إيقاظ لإعادة التعيين";
 "reset_wake_admin_prompt" = "يريد CodexBar جدولة إيقاظ لإعادة تعيين Codex.";
 "claude_reset_credit_applied_title" = "تم تطبيق رصيد إعادة ضبط Claude";
-"claude_reset_credit_needs_limit_body" = "تنتهي إعادة ضبط Claude محفوظة خلال 10 دقائق. لا يقبلها Claude إلا عند بلوغ حد الاستخدام، لذلك لم يتمكن CodexBar من استخدامها.";
+"claude_reset_credit_needs_limit_body" = "تنتهي إعادة ضبط Claude محفوظة خلال %d دقائق. لا يقبلها Claude إلا عند بلوغ حد الاستخدام، لذلك لم يتمكن CodexBar من استخدامها.";
 "claude_reset_wake_offer_title" = "تنتهي إعادة تعيين Claude خلال يوم";
 "claude_reset_wake_offer_note" = "قد يرفضها Claude ما لم تكن قد بلغت حد الاستخدام.";
 "claude_reset_wake_admin_prompt" = "يريد CodexBar جدولة إيقاظ لإعادة تعيين Claude.";
-"limits_menu_title" = "الحدود";
 "limits_auto_reset_title" = "إعادة ضبط الحدود تلقائيًا قبل انتهاء الصلاحية";
 "limits_reminder_title" = "ذكّرني قبل انتهاء صلاحية إعادة الضبط";
+"reset_credits_menu_auto" = "إعادة الضبط قبل %d دقائق من الانتهاء";
+"reset_credits_menu_reminder" = "تذكير: %@";

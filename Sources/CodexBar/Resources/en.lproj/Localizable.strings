@@ -2525,7 +2525,7 @@
 
 "codex_reset_credit_expiry_notifications_title" = "Codex & Claude reset credit expiry";
 
-"codex_reset_credit_expiry_notifications_subtitle" = "Adds reminders on usage refresh 1 day and 1 hour before expiry.";
+"codex_reset_credit_expiry_notifications_subtitle" = "Adds reminders on usage refresh before expiry.";
 /* OpenDesign */
 "OpenDesign" = "OpenDesign";
 "Show OpenDesign usage" = "Show OpenDesign usage";
@@ -2684,13 +2684,13 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Auto-apply reset credits before expiry";
-"auto_apply_reset_credits_subtitle" = "10 minutes before a saved Codex or Claude reset expires, CodexBar uses it automatically.";
+"auto_apply_reset_credits_subtitle" = "Uses a saved Codex or Claude reset automatically before it expires.";
 "auto_apply_reset_credit_applied_title" = "Codex reset credit applied";
 "auto_apply_reset_credit_applied_body" = "A reset credit about to expire was applied automatically.";
 "auto_apply_reset_credit_failed_title" = "Codex reset credit not applied";
 "auto_apply_reset_credit_failed_body" = "Automatic redemption failed. Redeem it in Codex before it expires.";
 "claude_reset_credit_last_call_title" = "Claude reset expires soon";
-"claude_reset_credit_last_call_body" = "A saved Claude reset expires in 10 minutes. Use it on claude.ai or in Claude Desktop.";
+"claude_reset_credit_last_call_body" = "A saved Claude reset expires in %d minutes. Use it on claude.ai or in Claude Desktop.";
 
 /* Wake offer for reset credit auto-apply */
 "reset_wake_offer_title" = "Codex reset expires within a day";
@@ -2700,10 +2700,11 @@
 "reset_wake_action_schedule" = "Wake for Reset";
 "reset_wake_admin_prompt" = "CodexBar wants to schedule a wake-up for your Codex reset.";
 "claude_reset_credit_applied_title" = "Claude reset credit applied";
-"claude_reset_credit_needs_limit_body" = "A saved Claude reset expires in 10 minutes. Claude only accepts it while you are at a usage limit, so CodexBar could not use it.";
+"claude_reset_credit_needs_limit_body" = "A saved Claude reset expires in %d minutes. Claude only accepts it while you are at a usage limit, so CodexBar could not use it.";
 "claude_reset_wake_offer_title" = "Claude reset expires within a day";
 "claude_reset_wake_offer_note" = "Claude may refuse it unless you are at a usage limit.";
 "claude_reset_wake_admin_prompt" = "CodexBar wants to schedule a wake-up for your Claude reset.";
-"limits_menu_title" = "Limits";
 "limits_auto_reset_title" = "Reset limits automatically before expiry";
 "limits_reminder_title" = "Remind me before a reset expires";
+"reset_credits_menu_auto" = "Reset %d min before expiry";
+"reset_credits_menu_reminder" = "Reminder: %@";

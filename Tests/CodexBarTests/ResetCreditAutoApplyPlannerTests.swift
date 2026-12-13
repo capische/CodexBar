@@ -12,6 +12,7 @@ struct ResetCreditAutoApplyPlannerTests {
         let plan = try #require(ResetCreditAutoApplyPlanner.plan(
             expirations: [self.now.addingTimeInterval(86400), soon],
             handledExpiries: [],
+            leadTime: 600,
             now: self.now))
         #expect(plan.expiry == soon)
         #expect(plan.fireDate == soon.addingTimeInterval(-600))
@@ -24,6 +25,7 @@ struct ResetCreditAutoApplyPlannerTests {
         let plan = try #require(ResetCreditAutoApplyPlanner.plan(
             expirations: [handled, next],
             handledExpiries: [handled],
+            leadTime: 600,
             now: self.now))
         #expect(plan.expiry == next)
         #expect(plan.fireDate == self.now)
@@ -34,8 +36,10 @@ struct ResetCreditAutoApplyPlannerTests {
         #expect(ResetCreditAutoApplyPlanner.plan(
             expirations: [self.now.addingTimeInterval(-1)],
             handledExpiries: [],
+            leadTime: 600,
             now: self.now) == nil)
-        #expect(ResetCreditAutoApplyPlanner.plan(expirations: [], handledExpiries: [], now: self.now) == nil)
+        #expect(ResetCreditAutoApplyPlanner
+            .plan(expirations: [], handledExpiries: [], leadTime: 600, now: self.now) == nil)
     }
 }
 

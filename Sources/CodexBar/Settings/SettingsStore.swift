@@ -615,6 +615,7 @@ extension SettingsStore {
                 forKey: "resetCreditAutoApplyByProvider") as? [String: Bool] ?? [:],
             resetCreditRemindersByProvider: userDefaults.dictionary(
                 forKey: "resetCreditRemindersByProvider") as? [String: Bool] ?? [:],
+            resetCreditTimes: userDefaults.dictionary(forKey: "resetCreditTimes") as? [String: String] ?? [:],
             upcomingResetNotificationsEnabled: notificationDefaults.upcomingResetNotificationsEnabled,
             quotaWarningThresholdsRaw: quotaWarnings.thresholdsRaw,
             quotaWarningSessionThresholdsRaw: quotaWarnings.sessionThresholdsRaw,

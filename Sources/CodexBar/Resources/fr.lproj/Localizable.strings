@@ -2519,7 +2519,7 @@
 
 "codex_reset_credit_expiry_notifications_title" = "Expiration des crédits de réinitialisation Codex";
 
-"codex_reset_credit_expiry_notifications_subtitle" = "Ajoute des rappels à l’actualisation de l’utilisation, 1 jour et 1 heure avant l’expiration.";
+"codex_reset_credit_expiry_notifications_subtitle" = "Ajoute des rappels lors de l’actualisation de l’utilisation avant l’expiration.";
 /* OpenDesign */
 "OpenDesign" = "OpenDesign";
 "Show OpenDesign usage" = "Afficher l’utilisation d’OpenDesign";
@@ -2678,13 +2678,13 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Appliquer les crédits de réinitialisation avant expiration";
-"auto_apply_reset_credits_subtitle" = "10 minutes avant l’expiration d’une réinitialisation Codex ou Claude enregistrée, CodexBar l’utilise automatiquement.";
+"auto_apply_reset_credits_subtitle" = "Utilise automatiquement une réinitialisation Codex ou Claude enregistrée avant son expiration.";
 "auto_apply_reset_credit_applied_title" = "Crédit de réinitialisation Codex appliqué";
 "auto_apply_reset_credit_applied_body" = "Un crédit de réinitialisation sur le point d’expirer a été appliqué automatiquement.";
 "auto_apply_reset_credit_failed_title" = "Crédit de réinitialisation Codex non appliqué";
 "auto_apply_reset_credit_failed_body" = "L’utilisation automatique a échoué. Utilisez-le dans Codex avant son expiration.";
 "claude_reset_credit_last_call_title" = "La réinitialisation Claude expire bientôt";
-"claude_reset_credit_last_call_body" = "Une réinitialisation Claude enregistrée expire dans 10 minutes. Utilisez-la sur claude.ai ou dans Claude Desktop.";
+"claude_reset_credit_last_call_body" = "Une réinitialisation Claude enregistrée expire dans %d minutes. Utilisez-la sur claude.ai ou dans Claude Desktop.";
 
 /* Wake offer for reset credit auto-apply */
 "reset_wake_offer_title" = "La réinitialisation Codex expire dans moins d’un jour";
@@ -2694,10 +2694,11 @@
 "reset_wake_action_schedule" = "Réveiller à temps";
 "reset_wake_admin_prompt" = "CodexBar souhaite programmer un réveil pour votre réinitialisation Codex.";
 "claude_reset_credit_applied_title" = "Crédit de réinitialisation Claude appliqué";
-"claude_reset_credit_needs_limit_body" = "Une réinitialisation Claude enregistrée expire dans 10 minutes. Claude ne l’accepte que lorsqu’une limite d’utilisation est atteinte : CodexBar n’a donc pas pu l’utiliser.";
+"claude_reset_credit_needs_limit_body" = "Une réinitialisation Claude enregistrée expire dans %d minutes. Claude ne l’accepte que lorsqu’une limite d’utilisation est atteinte : CodexBar n’a donc pas pu l’utiliser.";
 "claude_reset_wake_offer_title" = "La réinitialisation Claude expire dans moins d’un jour";
 "claude_reset_wake_offer_note" = "Claude peut la refuser si aucune limite d’utilisation n’est atteinte.";
 "claude_reset_wake_admin_prompt" = "CodexBar souhaite programmer un réveil pour votre réinitialisation Claude.";
-"limits_menu_title" = "Limites";
 "limits_auto_reset_title" = "Réinitialiser les limites automatiquement avant expiration";
 "limits_reminder_title" = "Me rappeler avant l’expiration d’une réinitialisation";
+"reset_credits_menu_auto" = "Réinitialiser %d min avant expiration";
+"reset_credits_menu_reminder" = "Rappel : %@";

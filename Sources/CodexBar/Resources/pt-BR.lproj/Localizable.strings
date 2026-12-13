@@ -2520,7 +2520,7 @@
 
 "codex_reset_credit_expiry_notifications_title" = "Expiração dos créditos de redefinição do Codex";
 
-"codex_reset_credit_expiry_notifications_subtitle" = "Adiciona lembretes ao atualizar o uso, 1 dia e 1 hora antes do vencimento.";
+"codex_reset_credit_expiry_notifications_subtitle" = "Adiciona lembretes ao atualizar o uso antes da expiração.";
 /* OpenDesign */
 "OpenDesign" = "OpenDesign";
 "Show OpenDesign usage" = "Mostrar uso do OpenDesign";
@@ -2679,13 +2679,13 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Aplicar créditos de redefinição antes de expirar";
-"auto_apply_reset_credits_subtitle" = "10 minutos antes de uma redefinição salva do Codex ou do Claude expirar, o CodexBar a usa automaticamente.";
+"auto_apply_reset_credits_subtitle" = "Usa automaticamente uma redefinição salva do Codex ou do Claude antes que expire.";
 "auto_apply_reset_credit_applied_title" = "Crédito de redefinição do Codex aplicado";
 "auto_apply_reset_credit_applied_body" = "Um crédito de redefinição prestes a expirar foi aplicado automaticamente.";
 "auto_apply_reset_credit_failed_title" = "Crédito de redefinição do Codex não aplicado";
 "auto_apply_reset_credit_failed_body" = "O resgate automático falhou. Resgate-o no Codex antes que expire.";
 "claude_reset_credit_last_call_title" = "A redefinição do Claude expira em breve";
-"claude_reset_credit_last_call_body" = "Uma redefinição salva do Claude expira em 10 minutos. Use-a no claude.ai ou no Claude Desktop.";
+"claude_reset_credit_last_call_body" = "Uma redefinição salva do Claude expira em %d minutos. Use-a no claude.ai ou no Claude Desktop.";
 
 /* Wake offer for reset credit auto-apply */
 "reset_wake_offer_title" = "O reset do Codex expira em menos de um dia";
@@ -2695,10 +2695,11 @@
 "reset_wake_action_schedule" = "Despertar para o reset";
 "reset_wake_admin_prompt" = "O CodexBar quer agendar um despertar para o seu reset do Codex.";
 "claude_reset_credit_applied_title" = "Crédito de redefinição do Claude aplicado";
-"claude_reset_credit_needs_limit_body" = "Uma redefinição salva do Claude expira em 10 minutos. O Claude só a aceita quando você atinge um limite de uso, por isso o CodexBar não conseguiu usá-la.";
+"claude_reset_credit_needs_limit_body" = "Uma redefinição salva do Claude expira em %d minutos. O Claude só a aceita quando você atinge um limite de uso, por isso o CodexBar não conseguiu usá-la.";
 "claude_reset_wake_offer_title" = "O reset do Claude expira em menos de um dia";
 "claude_reset_wake_offer_note" = "O Claude pode recusá-lo se você não tiver atingido um limite de uso.";
 "claude_reset_wake_admin_prompt" = "O CodexBar quer agendar um despertar para o seu reset do Claude.";
-"limits_menu_title" = "Limites";
 "limits_auto_reset_title" = "Redefinir os limites automaticamente antes de expirar";
 "limits_reminder_title" = "Lembrar antes que uma redefinição expire";
+"reset_credits_menu_auto" = "Redefinir %d min antes de expirar";
+"reset_credits_menu_reminder" = "Lembrete: %@";

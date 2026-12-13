@@ -592,8 +592,6 @@ struct ProviderSettingsDescriptorTests {
         let toggles = CodexProviderImplementation().settingsToggles(context: context)
         let extrasToggle = try #require(toggles.first(where: { $0.id == "codex-openai-web-extras" }))
         #expect(extrasToggle.binding.wrappedValue == false)
-        #expect(toggles.contains(where: { $0.id == "codex-reset-credit-autoApply" }))
-        #expect(toggles.contains(where: { $0.id == "codex-reset-credit-reminder" }))
         #expect(extrasToggle.subtitle.contains("Optional."))
         #expect(extrasToggle.subtitle.contains("Turn this on"))
 
@@ -617,8 +615,6 @@ struct ProviderSettingsDescriptorTests {
         #expect(pickers.contains(where: { $0.id == "claude-cookie-source" }))
         let toggles = ClaudeProviderImplementation().settingsToggles(context: context)
         #expect(!toggles.contains(where: { $0.id == "claude-peak-hours" }))
-        #expect(toggles.contains(where: { $0.id == "claude-reset-credit-autoApply" }))
-        #expect(toggles.contains(where: { $0.id == "claude-reset-credit-reminder" }))
         let keychainPicker = try #require(pickers.first(where: { $0.id == "claude-keychain-prompt-policy" }))
         let optionIDs = Set(keychainPicker.options.map(\.id))
         #expect(optionIDs.contains(ClaudeOAuthKeychainPromptMode.never.rawValue))

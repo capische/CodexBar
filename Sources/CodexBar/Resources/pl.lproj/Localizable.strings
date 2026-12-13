@@ -2523,7 +2523,7 @@
 
 "codex_reset_credit_expiry_notifications_title" = "Wygaśnięcie kredytów resetowania Codex";
 
-"codex_reset_credit_expiry_notifications_subtitle" = "Dodaje przypomnienia przy odświeżaniu użycia, 1 dzień i 1 godzinę przed wygaśnięciem.";
+"codex_reset_credit_expiry_notifications_subtitle" = "Dodaje przypomnienia przy odświeżaniu użycia przed wygaśnięciem.";
 /* OpenDesign */
 "OpenDesign" = "OpenDesign";
 "Show OpenDesign usage" = "Pokaż użycie OpenDesign";
@@ -2682,13 +2682,13 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Automatycznie używaj kredytów resetu przed wygaśnięciem";
-"auto_apply_reset_credits_subtitle" = "10 minut przed wygaśnięciem zapisanego resetu Codex lub Claude CodexBar używa go automatycznie.";
+"auto_apply_reset_credits_subtitle" = "Automatycznie używa zapisanego resetu Codex lub Claude przed jego wygaśnięciem.";
 "auto_apply_reset_credit_applied_title" = "Użyto kredytu resetu Codex";
 "auto_apply_reset_credit_applied_body" = "Kredyt resetu, który miał wygasnąć, został użyty automatycznie.";
 "auto_apply_reset_credit_failed_title" = "Nie użyto kredytu resetu Codex";
 "auto_apply_reset_credit_failed_body" = "Automatyczne użycie nie powiodło się. Użyj go w Codex przed wygaśnięciem.";
 "claude_reset_credit_last_call_title" = "Reset Claude wkrótce wygaśnie";
-"claude_reset_credit_last_call_body" = "Zapisany reset Claude wygaśnie za 10 minut. Użyj go na claude.ai lub w Claude Desktop.";
+"claude_reset_credit_last_call_body" = "Zapisany reset Claude wygaśnie za %d minut. Użyj go na claude.ai lub w Claude Desktop.";
 
 /* Wake offer for reset credit auto-apply */
 "reset_wake_offer_title" = "Reset Codex wygasa w ciągu doby";
@@ -2698,10 +2698,11 @@
 "reset_wake_action_schedule" = "Wybudź na reset";
 "reset_wake_admin_prompt" = "CodexBar chce zaplanować wybudzenie na reset Codex.";
 "claude_reset_credit_applied_title" = "Użyto kredytu resetu Claude";
-"claude_reset_credit_needs_limit_body" = "Zapisany reset Claude wygaśnie za 10 minut. Claude przyjmuje go tylko po osiągnięciu limitu użycia, więc CodexBar nie mógł go użyć.";
+"claude_reset_credit_needs_limit_body" = "Zapisany reset Claude wygaśnie za %d minut. Claude przyjmuje go tylko po osiągnięciu limitu użycia, więc CodexBar nie mógł go użyć.";
 "claude_reset_wake_offer_title" = "Reset Claude wygasa w ciągu doby";
 "claude_reset_wake_offer_note" = "Claude może go odrzucić, jeśli limit użycia nie został osiągnięty.";
 "claude_reset_wake_admin_prompt" = "CodexBar chce zaplanować wybudzenie na reset Claude.";
-"limits_menu_title" = "Limity";
 "limits_auto_reset_title" = "Automatycznie resetuj limity przed wygaśnięciem";
 "limits_reminder_title" = "Przypomnij przed wygaśnięciem resetu";
+"reset_credits_menu_auto" = "Resetuj %d min przed wygaśnięciem";
+"reset_credits_menu_reminder" = "Przypomnienie: %@";

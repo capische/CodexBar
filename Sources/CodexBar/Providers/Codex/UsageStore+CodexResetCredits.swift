@@ -44,8 +44,10 @@ extension UsageStore {
             CodexResetCreditExpiryNotifier.countdownNotificationPrefix,
             CodexResetCreditExpiryNotifier.claudeCountdownNotificationPrefix,
         ]
-        return CodexResetCreditExpiryNotifier(userDefaults: self.settings
-            .userDefaults)
+        let thresholds = self.settings.resetCreditMinutes(.reminder, for: provider).map { TimeInterval($0 * 60) }
+        return CodexResetCreditExpiryNotifier(
+            reminderThresholds: thresholds,
+            userDefaults: self.settings.userDefaults)
         { [weak self] prefix, title, body in
             AppNotifications.shared.post(
                 idPrefix: prefix,

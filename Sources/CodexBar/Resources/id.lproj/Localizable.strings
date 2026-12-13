@@ -2522,7 +2522,7 @@
 
 "codex_reset_credit_expiry_notifications_title" = "Kedaluwarsa kredit reset Codex";
 
-"codex_reset_credit_expiry_notifications_subtitle" = "Menambahkan pengingat saat penggunaan diperbarui, 1 hari dan 1 jam sebelum kedaluwarsa.";
+"codex_reset_credit_expiry_notifications_subtitle" = "Menambahkan pengingat saat penggunaan diperbarui sebelum kedaluwarsa.";
 /* OpenDesign */
 "OpenDesign" = "OpenDesign";
 "Show OpenDesign usage" = "Tampilkan penggunaan OpenDesign";
@@ -2681,13 +2681,13 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Terapkan kredit reset otomatis sebelum kedaluwarsa";
-"auto_apply_reset_credits_subtitle" = "10 menit sebelum reset Codex atau Claude yang tersimpan kedaluwarsa, CodexBar menggunakannya secara otomatis.";
+"auto_apply_reset_credits_subtitle" = "Memakai reset Codex atau Claude yang tersimpan secara otomatis sebelum kedaluwarsa.";
 "auto_apply_reset_credit_applied_title" = "Kredit reset Codex diterapkan";
 "auto_apply_reset_credit_applied_body" = "Kredit reset yang hampir kedaluwarsa diterapkan secara otomatis.";
 "auto_apply_reset_credit_failed_title" = "Kredit reset Codex tidak diterapkan";
 "auto_apply_reset_credit_failed_body" = "Penukaran otomatis gagal. Tukarkan di Codex sebelum kedaluwarsa.";
 "claude_reset_credit_last_call_title" = "Reset Claude segera kedaluwarsa";
-"claude_reset_credit_last_call_body" = "Reset Claude yang tersimpan kedaluwarsa dalam 10 menit. Gunakan di claude.ai atau Claude Desktop.";
+"claude_reset_credit_last_call_body" = "Reset Claude yang tersimpan kedaluwarsa dalam %d menit. Gunakan di claude.ai atau Claude Desktop.";
 
 /* Wake offer for reset credit auto-apply */
 "reset_wake_offer_title" = "Reset Codex kedaluwarsa dalam sehari";
@@ -2697,10 +2697,11 @@
 "reset_wake_action_schedule" = "Bangunkan untuk Reset";
 "reset_wake_admin_prompt" = "CodexBar ingin menjadwalkan bangun untuk reset Codex Anda.";
 "claude_reset_credit_applied_title" = "Kredit reset Claude diterapkan";
-"claude_reset_credit_needs_limit_body" = "Reset Claude yang tersimpan kedaluwarsa dalam 10 menit. Claude hanya menerimanya saat Anda mencapai batas penggunaan, jadi CodexBar tidak dapat menggunakannya.";
+"claude_reset_credit_needs_limit_body" = "Reset Claude yang tersimpan kedaluwarsa dalam %d menit. Claude hanya menerimanya saat Anda mencapai batas penggunaan, jadi CodexBar tidak dapat menggunakannya.";
 "claude_reset_wake_offer_title" = "Reset Claude kedaluwarsa dalam sehari";
 "claude_reset_wake_offer_note" = "Claude mungkin menolaknya jika Anda belum mencapai batas penggunaan.";
 "claude_reset_wake_admin_prompt" = "CodexBar ingin menjadwalkan bangun untuk reset Claude Anda.";
-"limits_menu_title" = "Batas";
 "limits_auto_reset_title" = "Reset batas otomatis sebelum kedaluwarsa";
 "limits_reminder_title" = "Ingatkan saya sebelum reset kedaluwarsa";
+"reset_credits_menu_auto" = "Reset %d mnt sebelum kedaluwarsa";
+"reset_credits_menu_reminder" = "Pengingat: %@";

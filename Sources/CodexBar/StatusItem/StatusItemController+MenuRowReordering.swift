@@ -2,13 +2,14 @@ import AppKit
 
 extension StatusItemController {
     func addUsageHistoryClusterIfNeeded(to menu: NSMenu, context: MenuCardContext) {
-        let addedLimits = self.addLimitsMenuItemIfNeeded(to: menu, provider: context.currentProvider)
-        let addedUsageHistory = self.addUsageHistoryMenuItemIfNeeded(
+        if self.addUsageHistoryMenuItemIfNeeded(
             to: menu,
             provider: context.currentProvider,
             width: context.menuWidth)
-        if addedUsageHistory { self.moveCostAndStorageRowsUnderUsageHistory(in: menu) }
-        if addedLimits || addedUsageHistory { menu.addItem(.separator()) }
+        {
+            self.moveCostAndStorageRowsUnderUsageHistory(in: menu)
+            menu.addItem(.separator())
+        }
     }
 
     func moveCostAndStorageRowsUnderUsageHistory(in menu: NSMenu) {

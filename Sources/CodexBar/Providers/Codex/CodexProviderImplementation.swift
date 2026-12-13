@@ -69,7 +69,7 @@ struct CodexProviderImplementation: ProviderImplementation {
             "[\(L("weekly_progress_work_days_title")) = \(L("Automatic"))]",
         ].joined(separator: " ")
 
-        return context.resetCreditToggles() + [
+        return [
             ProviderSettingsToggleDescriptor(
                 id: "codex-local-session-cost-ledger",
                 title: "Local session cost estimates",
@@ -151,7 +151,7 @@ struct CodexProviderImplementation: ProviderImplementation {
             ProviderSettingsPickerOption(id: $0.rawValue, title: $0.displayName)
         }
 
-        return [
+        return context.resetCreditPickers() + [
             ProviderSettingsPickerDescriptor(
                 id: "codex-usage-source",
                 title: "Quota usage source",

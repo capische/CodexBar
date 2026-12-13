@@ -165,7 +165,7 @@ struct ClaudeProviderImplementation: ProviderImplementation {
             isVisible: { context.settings.claudeSwapEnabled },
             onChange: nil)
 
-        return context.resetCreditToggles() + [
+        return [
             ProviderSettingsToggleDescriptor(
                 id: "claude-desktop-cookies",
                 title: "Use Claude desktop app cookies",
@@ -306,7 +306,7 @@ struct ClaudeProviderImplementation: ProviderImplementation {
             return "Choosing \"Never prompt\" can make OAuth unavailable; use Web/CLI when needed."
         }
 
-        return [
+        return context.resetCreditPickers() + [
             ProviderSettingsPickerDescriptor(
                 id: "claude-usage-source",
                 title: "Usage source",

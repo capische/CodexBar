@@ -2496,7 +2496,7 @@
 
 "codex_reset_credit_expiry_notifications_title" = "Codex 重置卡到期提醒";
 
-"codex_reset_credit_expiry_notifications_subtitle" = "重新整理用量時，在到期前 1 天和 1 小時傳送提醒。";
+"codex_reset_credit_expiry_notifications_subtitle" = "重新整理用量時，在到期前加入提醒。";
 /* OpenDesign */
 "OpenDesign" = "OpenDesign";
 "Show OpenDesign usage" = "顯示 OpenDesign 用量";
@@ -2655,13 +2655,13 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "到期前自動使用重置額度";
-"auto_apply_reset_credits_subtitle" = "已儲存的 Codex 或 Claude 重置到期前 10 分鐘，CodexBar 會自動使用它。";
+"auto_apply_reset_credits_subtitle" = "在到期前自動使用已儲存的 Codex 或 Claude 重置。";
 "auto_apply_reset_credit_applied_title" = "已使用 Codex 重置額度";
 "auto_apply_reset_credit_applied_body" = "一個即將到期的重置額度已自動使用。";
 "auto_apply_reset_credit_failed_title" = "未能使用 Codex 重置額度";
 "auto_apply_reset_credit_failed_body" = "自動兌換失敗。請在到期前於 Codex 中兌換。";
 "claude_reset_credit_last_call_title" = "Claude 重置即將到期";
-"claude_reset_credit_last_call_body" = "一次已儲存的 Claude 重置將在 10 分鐘後到期。請在 claude.ai 或 Claude Desktop 中使用。";
+"claude_reset_credit_last_call_body" = "一次已儲存的 Claude 重置將在 %d 分鐘後到期。請在 claude.ai 或 Claude Desktop 中使用。";
 
 /* Wake offer for reset credit auto-apply */
 "reset_wake_offer_title" = "Codex 重置將在一天內到期";
@@ -2671,10 +2671,11 @@
 "reset_wake_action_schedule" = "為重置喚醒";
 "reset_wake_admin_prompt" = "CodexBar 想要為你的 Codex 重置排定一次喚醒。";
 "claude_reset_credit_applied_title" = "已使用 Claude 重置額度";
-"claude_reset_credit_needs_limit_body" = "一次已儲存的 Claude 重置將在 10 分鐘後到期。Claude 僅在你達到用量上限時接受重置，因此 CodexBar 未能使用它。";
+"claude_reset_credit_needs_limit_body" = "一次已儲存的 Claude 重置將在 %d 分鐘後到期。Claude 僅在你達到用量上限時接受重置，因此 CodexBar 未能使用它。";
 "claude_reset_wake_offer_title" = "Claude 重置將在一天內到期";
 "claude_reset_wake_offer_note" = "如果你未達到用量上限，Claude 可能會拒絕。";
 "claude_reset_wake_admin_prompt" = "CodexBar 想要為你的 Claude 重置排定一次喚醒。";
-"limits_menu_title" = "限額";
 "limits_auto_reset_title" = "到期前自動重置限額";
 "limits_reminder_title" = "重置到期前提醒我";
+"reset_credits_menu_auto" = "到期前 %d 分鐘重置";
+"reset_credits_menu_reminder" = "提醒：%@";

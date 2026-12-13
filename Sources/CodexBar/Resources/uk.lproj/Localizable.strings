@@ -2520,7 +2520,7 @@
 
 "codex_reset_credit_expiry_notifications_title" = "Закінчення строку кредитів скидання Codex";
 
-"codex_reset_credit_expiry_notifications_subtitle" = "Нагадує під час оновлення використання за 1 день і за 1 годину до завершення терміну дії.";
+"codex_reset_credit_expiry_notifications_subtitle" = "Додає нагадування під час оновлення використання до завершення терміну дії.";
 /* OpenDesign */
 "OpenDesign" = "OpenDesign";
 "Show OpenDesign usage" = "Показувати використання OpenDesign";
@@ -2679,13 +2679,13 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Автоматично застосовувати кредити скидання до завершення";
-"auto_apply_reset_credits_subtitle" = "За 10 хвилин до завершення збереженого скидання Codex або Claude CodexBar використовує його автоматично.";
+"auto_apply_reset_credits_subtitle" = "Автоматично використовує збережене скидання Codex або Claude до завершення терміну дії.";
 "auto_apply_reset_credit_applied_title" = "Кредит скидання Codex застосовано";
 "auto_apply_reset_credit_applied_body" = "Кредит скидання, термін якого спливав, застосовано автоматично.";
 "auto_apply_reset_credit_failed_title" = "Кредит скидання Codex не застосовано";
 "auto_apply_reset_credit_failed_body" = "Автоматичне застосування не вдалося. Використайте його в Codex до завершення терміну.";
 "claude_reset_credit_last_call_title" = "Скидання Claude скоро завершиться";
-"claude_reset_credit_last_call_body" = "Збережене скидання Claude завершиться через 10 хвилин. Використайте його на claude.ai або в Claude Desktop.";
+"claude_reset_credit_last_call_body" = "Збережене скидання Claude завершиться через %d хвилин. Використайте його на claude.ai або в Claude Desktop.";
 
 /* Wake offer for reset credit auto-apply */
 "reset_wake_offer_title" = "Скидання Codex спливає протягом доби";
@@ -2695,10 +2695,11 @@
 "reset_wake_action_schedule" = "Розбудити для скидання";
 "reset_wake_admin_prompt" = "CodexBar хоче запланувати пробудження для скидання Codex.";
 "claude_reset_credit_applied_title" = "Кредит скидання Claude застосовано";
-"claude_reset_credit_needs_limit_body" = "Збережене скидання Claude завершиться через 10 хвилин. Claude приймає його, лише коли досягнуто ліміту використання, тому CodexBar не зміг його застосувати.";
+"claude_reset_credit_needs_limit_body" = "Збережене скидання Claude завершиться через %d хвилин. Claude приймає його, лише коли досягнуто ліміту використання, тому CodexBar не зміг його застосувати.";
 "claude_reset_wake_offer_title" = "Скидання Claude спливає протягом доби";
 "claude_reset_wake_offer_note" = "Claude може відхилити його, якщо ліміту використання не досягнуто.";
 "claude_reset_wake_admin_prompt" = "CodexBar хоче запланувати пробудження для скидання Claude.";
-"limits_menu_title" = "Ліміти";
 "limits_auto_reset_title" = "Автоматично скидати ліміти до завершення терміну дії";
 "limits_reminder_title" = "Нагадувати до завершення терміну дії скидання";
+"reset_credits_menu_auto" = "Скинути за %d хв до завершення";
+"reset_credits_menu_reminder" = "Нагадування: %@";

@@ -6,15 +6,18 @@ extension UsageStore {
         expiry: Date,
         retryDelays: [Duration] = ResetCreditAutoApplyPlanner.retryDelays) async
     {
+        let minutes = Int(self.resetCreditAutoApplyLeadTime(for: .claude) / 60)
         let outcome = await self.claimClaudeReset(expiry: expiry, retryDelays: retryDelays)
         guard outcome == .reset else {
             // Nothing was confirmed as used, so the user gets the remaining minutes to do it by hand.
             AppNotifications.shared.post(
                 idPrefix: "claude-reset-credit-last-call",
                 title: L("claude_reset_credit_last_call_title"),
-                body: L(outcome == .needsLimit
-                    ? "claude_reset_credit_needs_limit_body"
-                    : "claude_reset_credit_last_call_body"),
+                body: String(
+                    format: L(outcome == .needsLimit
+                        ? "claude_reset_credit_needs_limit_body"
+                        : "claude_reset_credit_last_call_body"),
+                    minutes),
                 provider: .claude,
                 isCurrent: { [weak self] in self?.isResetCreditAutoApplyEnabled(.claude) ?? false })
             return

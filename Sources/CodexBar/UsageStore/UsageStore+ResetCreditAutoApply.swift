@@ -19,8 +19,6 @@ struct ResetCreditAutoApplyState {
 }
 
 enum ResetCreditAutoApplyPlanner {
-    /// How long before a reset credit expires CodexBar applies it.
-    static let leadTime: TimeInterval = 10 * 60
     /// Extra window accepted by the redeem call to absorb timer and clock jitter.
     static let redeemSlack: TimeInterval = 2 * 60
     static let maximumHandledExpiries = 64
@@ -31,13 +29,14 @@ enum ResetCreditAutoApplyPlanner {
     static func plan(
         expirations: [Date],
         handledExpiries: Set<Date>,
+        leadTime: TimeInterval,
         now: Date) -> (expiry: Date, fireDate: Date)?
     {
         guard let expiry = expirations
             .filter({ $0 > now && !handledExpiries.contains($0) })
             .min()
         else { return nil }
-        return (expiry, max(now, expiry.addingTimeInterval(-self.leadTime)))
+        return (expiry, max(now, expiry.addingTimeInterval(-leadTime)))
     }
 }
 
@@ -63,7 +62,7 @@ extension UsageStore {
             workspaceAccountID: fetchContext.codexWorkspaceID)
     }
 
-    /// Arms (or re-arms) a timer that fires `leadTime` before the soonest reset credit expires.
+    /// Arms (or re-arms) a timer that fires at the chosen time before the soonest reset credit expires.
     /// Codex credits are redeemed directly; a saved Claude reset is claimed through a Claude usage fetch.
     func scheduleResetCreditAutoApply(
         provider: UsageProvider,
@@ -86,6 +85,7 @@ extension UsageStore {
                 : ClaudeLimitResetClaim.Source(rawValue: sourceLabel)
         }
         let enabled = self.isResetCreditAutoApplyEnabled(provider)
+        let leadTime = self.resetCreditAutoApplyLeadTime(for: provider)
         // A refresh that could not read the Codex inventory says nothing about the credit, so stay armed.
         if enabled, provider == .codex, snapshot.codexResetCredits == nil, state.task != nil { return }
         guard enabled,
@@ -93,6 +93,7 @@ extension UsageStore {
               let plan = ResetCreditAutoApplyPlanner.plan(
                   expirations: expirations,
                   handledExpiries: state.handledExpiries,
+                  leadTime: leadTime,
                   now: now)
         else {
             state.task?.cancel()
@@ -105,7 +106,9 @@ extension UsageStore {
         }
         // Provider-specific by design: Claude without a claim source only gets a reminder, which needs no awake Mac.
         let canApply = provider != .claude || state.claudeClaimSource != nil
-        self.resetCreditWakeCoordinators[provider]?.update(expiry: canApply ? plan.expiry : nil)
+        self.resetCreditWakeCoordinators[provider]?.update(
+            expiry: canApply ? plan.expiry : nil,
+            leadTime: leadTime)
         if state.task != nil, state.fireDate == plan.fireDate, state.targetExpiry == plan.expiry {
             self.resetCreditAutoApplyStates[provider] = state
             return
@@ -156,9 +159,17 @@ extension UsageStore {
     }
 
     /// Changes one provider's option and acts on it now instead of at the next scheduled refresh.
-    func setResetCreditOption(_ option: ResetCreditOption, enabled: Bool, for provider: UsageProvider) {
+    /// `minutes` keeps the stored time when nil.
+    func setResetCreditOption(
+        _ option: ResetCreditOption,
+        enabled: Bool,
+        minutes: [Int]? = nil,
+        for provider: UsageProvider)
+    {
+        if let minutes { self.settings.setResetCreditMinutes(option, minutes: minutes, for: provider) }
         self.settings.setResetCreditOption(option, enabled: enabled, for: provider)
-        if option == .autoApply, !enabled { self.disarmResetCreditAutoApply(provider) }
+        // A new time must not fire at the old one, so it is armed again from the refresh below.
+        if option == .autoApply { self.disarmResetCreditAutoApply(provider) }
         guard enabled, self.startupBehavior.automaticallyStartsBackgroundWork else { return }
         // Arming needs the inventory, source and account of a real refresh.
         Task { @MainActor [weak self] in
@@ -166,6 +177,10 @@ extension UsageStore {
                 await self?.refreshProvider(provider, coalesceIfRefreshing: true)
             }
         }
+    }
+
+    func resetCreditAutoApplyLeadTime(for provider: UsageProvider) -> TimeInterval {
+        TimeInterval((self.settings.resetCreditMinutes(.autoApply, for: provider).first ?? 10) * 60)
     }
 
     private func disarmResetCreditAutoApply(_ provider: UsageProvider) {
@@ -209,8 +224,10 @@ extension UsageStore {
         // Provider-specific by design: this redeems a Codex credit with the ambient Codex login.
         await self.refreshCodexLoginForRedemption()
         guard let context = self.codexResetCreditAutoApplyContext else { return }
+        // Provider-specific by design: the Codex window follows the time chosen for Codex.
+        let leadTime = self.resetCreditAutoApplyLeadTime(for: .codex)
         let redeemer = self._test_codexResetCreditRedeemerOverride ?? { context in
-            try await Self.redeemExpiringCodexResetCredit(context: context)
+            try await Self.redeemExpiringCodexResetCredit(context: context, leadTime: leadTime)
         }
         do {
             // Every other outcome leaves nothing for the user to act on, so only a real reset is announced.
@@ -250,8 +267,9 @@ extension UsageStore {
         }
     }
 
-    nonisolated static func redeemExpiringCodexResetCredit(context: CodexResetCreditAutoApplyContext) async throws
-        -> CodexRateLimitResetCreditRedemption?
+    nonisolated static func redeemExpiringCodexResetCredit(
+        context: CodexResetCreditAutoApplyContext,
+        leadTime: TimeInterval) async throws -> CodexRateLimitResetCreditRedemption?
     {
         try Task.checkCancellation()
         let credentials = try CodexOAuthCredentialsStore.loadOAuthTokens(env: context.env)
@@ -260,7 +278,7 @@ extension UsageStore {
         return try await CodexOAuthUsageFetcher.redeemExpiringRateLimitResetCredit(
             accessToken: credentials.accessToken,
             accountId: context.workspaceAccountID ?? credentials.accountId,
-            leadTime: ResetCreditAutoApplyPlanner.leadTime + ResetCreditAutoApplyPlanner.redeemSlack,
+            leadTime: leadTime + ResetCreditAutoApplyPlanner.redeemSlack,
             connectionRetryDelays: ResetCreditAutoApplyPlanner.retryDelays,
             env: context.env)
     }

@@ -86,12 +86,12 @@ struct ResetCreditWakeCoordinatorTests {
     private let now = Date(timeIntervalSince1970: 1_781_726_400)
 
     private func identifier(_ expiry: Date) -> String {
-        ResetCreditWakePlan(provider: .codex, expiry: expiry).identifier
+        ResetCreditWakePlan(provider: .codex, expiry: expiry, leadTime: 600).identifier
     }
 
     @Test
     func `plan offers a day ahead and wakes before the redemption`() {
-        let plan = ResetCreditWakePlan(provider: .codex, expiry: self.now)
+        let plan = ResetCreditWakePlan(provider: .codex, expiry: self.now, leadTime: 600)
         #expect(plan.offerDate == self.now.addingTimeInterval(-86400))
         #expect(plan.wakeDate == self.now.addingTimeInterval(-12 * 60))
         #expect(ResetCreditWakePlan.expiry(identifier: plan.identifier, provider: .codex) == self.now)
@@ -102,11 +102,11 @@ struct ResetCreditWakeCoordinatorTests {
     func `offers once per credit even after a relaunch`() async {
         let expiry = self.now.addingTimeInterval(3600)
         let first = Harness(now: self.now)
-        first.coordinator.update(expiry: expiry)
+        first.coordinator.update(expiry: expiry, leadTime: 600)
         #expect(await first.waitUntil { first.offers == [false] })
 
         let relaunched = Harness(now: self.now, defaults: first.defaults)
-        relaunched.coordinator.update(expiry: expiry)
+        relaunched.coordinator.update(expiry: expiry, leadTime: 600)
         try? await Task.sleep(for: .milliseconds(50))
         #expect(relaunched.offers.isEmpty)
         #expect(relaunched.activeAssertions == 0)
@@ -117,7 +117,7 @@ struct ResetCreditWakeCoordinatorTests {
         let delays: [TimeInterval] = [25 * 3600, 11 * 60]
         for delay in delays {
             let harness = Harness(now: self.now)
-            harness.coordinator.update(expiry: self.now.addingTimeInterval(delay))
+            harness.coordinator.update(expiry: self.now.addingTimeInterval(delay), leadTime: 600)
             try? await Task.sleep(for: .milliseconds(50))
             #expect(harness.offers.isEmpty)
         }
@@ -127,12 +127,12 @@ struct ResetCreditWakeCoordinatorTests {
     func `keep awake holds until the credit is gone and survives a relaunch`() {
         let expiry = self.now.addingTimeInterval(3600)
         let harness = Harness(now: self.now)
-        harness.coordinator.update(expiry: expiry)
+        harness.coordinator.update(expiry: expiry, leadTime: 600)
         harness.coordinator.handle(.keepAwake, identifier: self.identifier(expiry))
         #expect(harness.activeAssertions == 1)
 
         let relaunched = Harness(now: self.now, defaults: harness.defaults)
-        relaunched.coordinator.update(expiry: expiry)
+        relaunched.coordinator.update(expiry: expiry, leadTime: 600)
         #expect(relaunched.activeAssertions == 1)
 
         relaunched.coordinator.update(expiry: nil)
@@ -145,7 +145,7 @@ struct ResetCreditWakeCoordinatorTests {
         let harness = Harness(now: self.now)
         harness.coordinator.handle(.keepAwake, identifier: self.identifier(expiry))
         #expect(harness.activeAssertions == 0)
-        harness.coordinator.update(expiry: expiry)
+        harness.coordinator.update(expiry: expiry, leadTime: 600)
         #expect(harness.activeAssertions == 1)
     }
 
@@ -153,7 +153,7 @@ struct ResetCreditWakeCoordinatorTests {
     func `wake is scheduled before the redemption without holding the Mac awake meanwhile`() async {
         let expiry = self.now.addingTimeInterval(3600)
         let harness = Harness(now: self.now)
-        harness.coordinator.update(expiry: expiry)
+        harness.coordinator.update(expiry: expiry, leadTime: 600)
         harness.coordinator.handle(.scheduleWake, identifier: self.identifier(expiry))
         #expect(await harness.waitUntil { await harness.wakeDates() == [expiry.addingTimeInterval(-12 * 60)] })
         #expect(harness.activeAssertions == 0)
@@ -164,24 +164,46 @@ struct ResetCreditWakeCoordinatorTests {
         let expiry = self.now.addingTimeInterval(3600)
         let defaults = InMemoryUserDefaults()
         let scheduling = Harness(now: self.now, defaults: defaults)
-        scheduling.coordinator.update(expiry: expiry)
+        scheduling.coordinator.update(expiry: expiry, leadTime: 600)
         scheduling.coordinator.handle(.scheduleWake, identifier: self.identifier(expiry))
         let key = ResetCreditWakeCoordinator.progressKey(.codex)
         #expect(await scheduling.waitUntil {
-            (defaults.object(forKey: key) as? [String: String])?.values.first == "wakeScheduled"
+            (defaults.object(forKey: key) as? [String: String])?.values.first?.hasPrefix("wakeScheduled@") == true
         })
 
         let woken = Harness(now: expiry.addingTimeInterval(-11 * 60), defaults: defaults)
-        woken.coordinator.update(expiry: expiry)
+        woken.coordinator.update(expiry: expiry, leadTime: 600)
         #expect(woken.activeAssertions == 1)
         #expect(await woken.wakeDates().isEmpty)
+    }
+
+    @Test
+    func `a wake scheduled for another time is offered again`() async {
+        let expiry = self.now.addingTimeInterval(3 * 3600)
+        let defaults = InMemoryUserDefaults()
+        let scheduling = Harness(now: self.now, defaults: defaults)
+        scheduling.coordinator.update(expiry: expiry, leadTime: 600)
+        scheduling.coordinator.handle(.scheduleWake, identifier: self.identifier(expiry))
+        let key = ResetCreditWakeCoordinator.progressKey(.codex)
+        func progress() -> String? {
+            (defaults.object(forKey: key) as? [String: String])?.values.first
+        }
+        #expect(await scheduling.waitUntil { progress()?.hasPrefix("wakeScheduled@") == true })
+
+        let same = Harness(now: self.now, defaults: defaults)
+        same.coordinator.update(expiry: expiry, leadTime: 600)
+        #expect(progress()?.hasPrefix("wakeScheduled@") == true)
+
+        let changed = Harness(now: self.now, defaults: defaults)
+        changed.coordinator.update(expiry: expiry, leadTime: 3600)
+        #expect(await changed.waitUntil { progress() == "offered" })
     }
 
     @Test
     func `a declined administrator prompt offers keep awake again`() async {
         let expiry = self.now.addingTimeInterval(3600)
         let harness = Harness(now: self.now, wakeError: CancellationError())
-        harness.coordinator.update(expiry: expiry)
+        harness.coordinator.update(expiry: expiry, leadTime: 600)
         harness.coordinator.handle(.scheduleWake, identifier: self.identifier(expiry))
         #expect(await harness.waitUntil { harness.offers.contains(true) })
         #expect(harness.activeAssertions == 0)
@@ -193,9 +215,9 @@ struct ResetCreditWakeCoordinatorTests {
         let defaults = InMemoryUserDefaults()
         let codex = Harness(now: self.now, defaults: defaults)
         let claude = Harness(provider: .claude, now: self.now, defaults: defaults)
-        codex.coordinator.update(expiry: expiry)
-        claude.coordinator.update(expiry: expiry)
-        let claudeOffer = ResetCreditWakePlan(provider: .claude, expiry: expiry).identifier
+        codex.coordinator.update(expiry: expiry, leadTime: 600)
+        claude.coordinator.update(expiry: expiry, leadTime: 600)
+        let claudeOffer = ResetCreditWakePlan(provider: .claude, expiry: expiry, leadTime: 600).identifier
         for harness in [codex, claude] {
             harness.coordinator.handle(.keepAwake, identifier: claudeOffer)
         }

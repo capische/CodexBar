@@ -2521,7 +2521,7 @@
 
 "codex_reset_credit_expiry_notifications_title" = "Hạn sử dụng tín dụng đặt lại Codex";
 
-"codex_reset_credit_expiry_notifications_subtitle" = "Thêm lời nhắc khi làm mới mức sử dụng, 1 ngày và 1 giờ trước khi hết hạn.";
+"codex_reset_credit_expiry_notifications_subtitle" = "Thêm lời nhắc khi làm mới mức sử dụng trước khi hết hạn.";
 /* OpenDesign */
 "OpenDesign" = "OpenDesign";
 "Show OpenDesign usage" = "Hiển thị mức sử dụng OpenDesign";
@@ -2680,13 +2680,13 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Tự động dùng tín dụng đặt lại trước khi hết hạn";
-"auto_apply_reset_credits_subtitle" = "10 phút trước khi lượt đặt lại Codex hoặc Claude đã lưu hết hạn, CodexBar tự động dùng lượt đó.";
+"auto_apply_reset_credits_subtitle" = "Tự động dùng lượt đặt lại Codex hoặc Claude đã lưu trước khi hết hạn.";
 "auto_apply_reset_credit_applied_title" = "Đã dùng tín dụng đặt lại Codex";
 "auto_apply_reset_credit_applied_body" = "Một tín dụng đặt lại sắp hết hạn đã được dùng tự động.";
 "auto_apply_reset_credit_failed_title" = "Chưa dùng được tín dụng đặt lại Codex";
 "auto_apply_reset_credit_failed_body" = "Đổi tự động không thành công. Hãy đổi trong Codex trước khi hết hạn.";
 "claude_reset_credit_last_call_title" = "Lượt đặt lại Claude sắp hết hạn";
-"claude_reset_credit_last_call_body" = "Một lượt đặt lại Claude đã lưu sẽ hết hạn sau 10 phút. Hãy dùng trên claude.ai hoặc Claude Desktop.";
+"claude_reset_credit_last_call_body" = "Một lượt đặt lại Claude đã lưu sẽ hết hạn sau %d phút. Hãy dùng trên claude.ai hoặc Claude Desktop.";
 
 /* Wake offer for reset credit auto-apply */
 "reset_wake_offer_title" = "Lượt đặt lại Codex sẽ hết hạn trong vòng một ngày";
@@ -2696,10 +2696,11 @@
 "reset_wake_action_schedule" = "Đánh thức để đặt lại";
 "reset_wake_admin_prompt" = "CodexBar muốn lên lịch đánh thức máy cho lượt đặt lại Codex của bạn.";
 "claude_reset_credit_applied_title" = "Đã dùng tín dụng đặt lại Claude";
-"claude_reset_credit_needs_limit_body" = "Một lượt đặt lại Claude đã lưu sẽ hết hạn sau 10 phút. Claude chỉ chấp nhận khi bạn đã chạm giới hạn sử dụng, nên CodexBar không thể dùng.";
+"claude_reset_credit_needs_limit_body" = "Một lượt đặt lại Claude đã lưu sẽ hết hạn sau %d phút. Claude chỉ chấp nhận khi bạn đã chạm giới hạn sử dụng, nên CodexBar không thể dùng.";
 "claude_reset_wake_offer_title" = "Lượt đặt lại Claude sẽ hết hạn trong vòng một ngày";
 "claude_reset_wake_offer_note" = "Claude có thể từ chối nếu bạn chưa chạm giới hạn sử dụng.";
 "claude_reset_wake_admin_prompt" = "CodexBar muốn lên lịch đánh thức máy cho lượt đặt lại Claude của bạn.";
-"limits_menu_title" = "Giới hạn";
 "limits_auto_reset_title" = "Tự động đặt lại giới hạn trước khi hết hạn";
 "limits_reminder_title" = "Nhắc tôi trước khi lượt đặt lại hết hạn";
+"reset_credits_menu_auto" = "Đặt lại %d phút trước khi hết hạn";
+"reset_credits_menu_reminder" = "Nhắc nhở: %@";

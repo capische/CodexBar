@@ -2518,7 +2518,7 @@
 
 "codex_reset_credit_expiry_notifications_title" = "Ablauf von Codex-Reset-Guthaben";
 
-"codex_reset_credit_expiry_notifications_subtitle" = "Erinnert bei der Nutzungsaktualisierung 1 Tag und 1 Stunde vor Ablauf.";
+"codex_reset_credit_expiry_notifications_subtitle" = "Erinnert bei Nutzungsaktualisierungen vor Ablauf.";
 /* OpenDesign */
 "OpenDesign" = "OpenDesign";
 "Show OpenDesign usage" = "OpenDesign-Nutzung anzeigen";
@@ -2677,13 +2677,13 @@
 
 /* Reset credit auto-apply */
 "auto_apply_reset_credits_title" = "Reset-Guthaben vor Ablauf automatisch einlösen";
-"auto_apply_reset_credits_subtitle" = "10 Minuten vor Ablauf eines gespeicherten Codex- oder Claude-Resets löst CodexBar ihn automatisch ein.";
+"auto_apply_reset_credits_subtitle" = "Nutzt einen gespeicherten Codex- oder Claude-Reset automatisch vor Ablauf.";
 "auto_apply_reset_credit_applied_title" = "Codex-Reset-Guthaben eingelöst";
 "auto_apply_reset_credit_applied_body" = "Ein bald ablaufendes Reset-Guthaben wurde automatisch eingelöst.";
 "auto_apply_reset_credit_failed_title" = "Codex-Reset-Guthaben nicht eingelöst";
 "auto_apply_reset_credit_failed_body" = "Automatisches Einlösen fehlgeschlagen. Löse es vor Ablauf in Codex ein.";
 "claude_reset_credit_last_call_title" = "Claude-Reset läuft bald ab";
-"claude_reset_credit_last_call_body" = "Ein gespeicherter Claude-Reset läuft in 10 Minuten ab. Nutze ihn auf claude.ai oder in Claude Desktop.";
+"claude_reset_credit_last_call_body" = "Ein gespeicherter Claude-Reset läuft in %d Minuten ab. Nutze ihn auf claude.ai oder in Claude Desktop.";
 
 /* Wake offer for reset credit auto-apply */
 "reset_wake_offer_title" = "Codex-Reset läuft innerhalb eines Tages ab";
@@ -2693,10 +2693,11 @@
 "reset_wake_action_schedule" = "Für Reset aufwecken";
 "reset_wake_admin_prompt" = "CodexBar möchte ein Aufwecken für deinen Codex-Reset planen.";
 "claude_reset_credit_applied_title" = "Claude-Reset-Guthaben eingelöst";
-"claude_reset_credit_needs_limit_body" = "Ein gespeicherter Claude-Reset läuft in 10 Minuten ab. Claude akzeptiert ihn nur, wenn ein Nutzungslimit erreicht ist. Deshalb konnte CodexBar ihn nicht einlösen.";
+"claude_reset_credit_needs_limit_body" = "Ein gespeicherter Claude-Reset läuft in %d Minuten ab. Claude akzeptiert ihn nur, wenn ein Nutzungslimit erreicht ist. Deshalb konnte CodexBar ihn nicht einlösen.";
 "claude_reset_wake_offer_title" = "Claude-Reset läuft innerhalb eines Tages ab";
 "claude_reset_wake_offer_note" = "Claude lehnt ihn möglicherweise ab, solange kein Nutzungslimit erreicht ist.";
 "claude_reset_wake_admin_prompt" = "CodexBar möchte ein Aufwecken für deinen Claude-Reset planen.";
-"limits_menu_title" = "Limits";
 "limits_auto_reset_title" = "Limits vor Ablauf automatisch zurücksetzen";
 "limits_reminder_title" = "Vor Ablauf eines Resets erinnern";
+"reset_credits_menu_auto" = "%d Min. vor Ablauf zurücksetzen";
+"reset_credits_menu_reminder" = "Erinnerung: %@";

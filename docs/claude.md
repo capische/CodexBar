@@ -441,9 +441,9 @@ is stored on the token account in the config file and does not change quota fetc
     even when the account matches. The menu replaces the generic details row with one shared reset-credit section.
     A usage refresh never redeems a reset.
   - Expiry notifications match Codex: the optional-credits summary within three days of expiry, plus the opt-in
-    1 day / 1 hour countdown (Settings → Notifications → **Codex & Claude reset credit expiry**).
-  - With **Auto-apply reset credits before expiry** enabled, CodexBar claims a saved reset 10 minutes
-    before it expires: it repeats the Claude fetch that reported the reset and, with the same credential and
+    countdown, 1 day and 1 hour before by default (Settings → Notifications → **Codex & Claude reset credit expiry**).
+  - With **Auto-apply reset credits before expiry** enabled, CodexBar claims a saved reset at the
+    chosen time (10 minutes by default) before it expires: it repeats the Claude fetch that reported the reset and, with the same credential and
     organization, sends `POST /api/organizations/{org}/reset_rate_limits` with `program: cedar_ember`, `grant_id`, and
     `request_id`. This contract is undocumented. The path, headers, `program`, and the `result` reply were observed
     from Claude Code 2.1.346 for its sibling `juniper_tide` program; the two ID field names are inferred and

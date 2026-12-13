@@ -14,6 +14,43 @@ enum ResetCreditOption: String, CaseIterable {
         }
     }
 
+    /// Selectable times before expiry, in minutes. A reminder choice can hold several.
+    var choices: [[Int]] {
+        switch self {
+        case .autoApply: [[5], [10], [15], [30], [60]]
+        case .reminder: [[1440, 60], [1440], [60], [30]]
+        }
+    }
+
+    var defaultChoice: [Int] {
+        switch self {
+        case .autoApply: [10]
+        case .reminder: [1440, 60]
+        }
+    }
+
+    /// The submenu sits on the Limit Reset Credits row, so it can stay short.
+    func menuTitle(minutes: [Int]) -> String {
+        switch self {
+        case .autoApply: L("reset_credits_menu_auto", minutes.first ?? 0)
+        case .reminder: L("reset_credits_menu_reminder", Self.choiceTitle(minutes))
+        }
+    }
+
+    static func choiceID(_ minutes: [Int]) -> String {
+        minutes.map(String.init).joined(separator: ",")
+    }
+
+    static func choiceTitle(_ minutes: [Int]) -> String {
+        let formatter = DateComponentsFormatter()
+        formatter.unitsStyle = .full
+        formatter.allowedUnits = [.day, .hour, .minute]
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = codexBarLocalizedLocale()
+        formatter.calendar = calendar
+        return minutes.compactMap { formatter.string(from: TimeInterval($0 * 60)) }.joined(separator: ", ")
+    }
+
     var subtitle: String {
         switch self {
         case .autoApply: L("auto_apply_reset_credits_subtitle")
@@ -36,6 +73,20 @@ extension SettingsStore {
             self.defaultsState.resetCreditRemindersByProvider[provider.rawValue]
                 ?? self.codexResetCreditExpiryNotificationsEnabled
         }
+    }
+
+    /// The chosen times stay stored while the option is off, so turning it on again restores them.
+    func resetCreditMinutes(_ option: ResetCreditOption, for provider: UsageProvider) -> [Int] {
+        let stored = self.defaultsState.resetCreditTimes["\(option.rawValue).\(provider.rawValue)"]
+        return option.choices.first { ResetCreditOption.choiceID($0) == stored } ?? option.defaultChoice
+    }
+
+    func setResetCreditMinutes(_ option: ResetCreditOption, minutes: [Int], for provider: UsageProvider) {
+        guard Self.resetCreditProviders.contains(provider), option.choices.contains(minutes) else { return }
+        var times = self.defaultsState.resetCreditTimes
+        times["\(option.rawValue).\(provider.rawValue)"] = ResetCreditOption.choiceID(minutes)
+        guard times != self.defaultsState.resetCreditTimes else { return }
+        self.setDefault(\.resetCreditTimes, times, key: "resetCreditTimes")
     }
 
     /// The shared switch in Notifications stays on only while every provider is on, so per-provider choices are
@@ -70,22 +121,38 @@ extension SettingsStore {
 }
 
 extension ProviderSettingsContext {
+    private static let resetCreditOffID = "off"
+
     @MainActor
-    func resetCreditToggles() -> [ProviderSettingsToggleDescriptor] {
+    func resetCreditPickers() -> [ProviderSettingsPickerDescriptor] {
         ResetCreditOption.allCases.map { option in
-            ProviderSettingsToggleDescriptor(
+            ProviderSettingsPickerDescriptor(
                 id: "\(self.provider.rawValue)-reset-credit-\(option.rawValue)",
                 title: option.title,
                 subtitle: option.subtitle,
+                placement: .options,
                 binding: Binding(
-                    get: { self.settings.isResetCreditOptionEnabled(option, for: self.provider) },
-                    set: { self.store.setResetCreditOption(option, enabled: $0, for: self.provider) }),
-                statusText: nil,
-                actions: [],
+                    get: {
+                        self.settings.isResetCreditOptionEnabled(option, for: self.provider)
+                            ? ResetCreditOption.choiceID(self.settings.resetCreditMinutes(option, for: self.provider))
+                            : Self.resetCreditOffID
+                    },
+                    set: { selection in
+                        self.store.setResetCreditOption(
+                            option,
+                            enabled: selection != Self.resetCreditOffID,
+                            minutes: option.choices.first { ResetCreditOption.choiceID($0) == selection },
+                            for: self.provider)
+                    }),
+                options: [ProviderSettingsPickerOption(id: Self.resetCreditOffID, title: "Off")]
+                    + option.choices.map {
+                        ProviderSettingsPickerOption(
+                            id: ResetCreditOption.choiceID($0),
+                            title: ResetCreditOption.choiceTitle($0),
+                            localizesTitle: false)
+                    },
                 isVisible: nil,
-                onChange: nil,
-                onAppDidBecomeActive: nil,
-                onAppearWhenEnabled: nil)
+                onChange: nil)
         }
     }
 }
