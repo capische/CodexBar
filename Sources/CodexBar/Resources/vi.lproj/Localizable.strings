@@ -2702,5 +2702,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar muốn lên lịch đánh thức máy cho lượt đặt lại Claude của bạn.";
 "limits_auto_reset_title" = "Tự động đặt lại giới hạn trước khi hết hạn";
 "limits_reminder_title" = "Nhắc tôi trước khi lượt đặt lại hết hạn";
-"reset_credits_menu_auto" = "Đặt lại %d phút trước khi hết hạn";
-"reset_credits_menu_reminder" = "Nhắc nhở: %@";
+"reset_credits_menu_auto" = "Tự động đặt lại %d phút trước khi hết hạn";
+"reset_credits_menu_reminder" = "Nhắc sau %@";
+"reset_kind_fable" = "Đặt lại Fable";
+"reset_kind_limits" = "Đặt lại giới hạn";
+"reset_kind_other" = "Lượt đặt lại khác";

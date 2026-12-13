@@ -34,6 +34,8 @@ public actor ClaudeLimitResetClaim {
     private let now: @Sendable () -> Date
     private let requestID = UUID().uuidString.lowercased()
     private var resetsLeftBeforeClaim: Int?
+    /// The grant a claim was sent for, so a later pass never switches to another one.
+    private var claimedGrantID: String?
     private var outcome: ClaudeLimitResetClaimOutcome?
 
     public init(expiry: Date, source: Source, now: @escaping @Sendable () -> Date = { Date() }) {
@@ -58,11 +60,7 @@ public actor ClaudeLimitResetClaim {
     {
         let now = self.now()
         guard source == self.source, self.outcome == nil, now < self.expiry, let status, status.eligible else { return }
-        // Whole-second tolerance: fractional ISO-8601 bounds do not survive every parser unchanged.
-        let grant = status.grants.first {
-            guard let endsAt = $0.endsAt else { return false }
-            return abs(endsAt.timeIntervalSince(self.expiry)) < 1
-        }
+        let grant = self.grant(in: status, now: now)
         if let resetsLeftBeforeClaim, (grant?.resetsLeft ?? 0) < resetsLeftBeforeClaim {
             self.outcome = .reset
             return
@@ -84,8 +82,20 @@ public actor ClaudeLimitResetClaim {
         self.outcome = .unconfirmed
         let isRetry = self.resetsLeftBeforeClaim != nil
         self.resetsLeftBeforeClaim = grant.resetsLeft
+        self.claimedGrantID = id
         guard let reply = try? await send(body) else { return }
         self.outcome = Self.outcome(of: reply, isRetry: isRetry)
+    }
+
+    /// Several grants can share an expiry. Claude only accepts the one it names as next, so that one wins.
+    private func grant(in status: ClaudeLimitResetStatusResponse, now: Date) -> ClaudeLimitResetGrantResponse? {
+        if let claimedGrantID { return status.grants.first { $0.id == claimedGrantID } }
+        // Whole-second tolerance: fractional ISO-8601 bounds do not survive every parser unchanged.
+        let candidates = status.grants.filter { grant in
+            guard let endsAt = grant.endsAt, grant.isAvailable(at: now) else { return false }
+            return abs(endsAt.timeIntervalSince(self.expiry)) < 1
+        }
+        return candidates.first { $0.id != nil && $0.id == status.nextGrantID } ?? candidates.first
     }
 
     static func outcome(of reply: Reply, isRetry: Bool) -> ClaudeLimitResetClaimOutcome {

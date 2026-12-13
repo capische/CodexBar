@@ -2705,5 +2705,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar vuole programmare una riattivazione per il ripristino Claude.";
 "limits_auto_reset_title" = "Reimposta i limiti automaticamente prima della scadenza";
 "limits_reminder_title" = "Ricordamelo prima che scada un ripristino";
-"reset_credits_menu_auto" = "Reimposta %d min prima della scadenza";
-"reset_credits_menu_reminder" = "Promemoria: %@";
+"reset_credits_menu_auto" = "Reimposta automaticamente %d min prima della scadenza";
+"reset_credits_menu_reminder" = "Ricorda tra %@";
+"reset_kind_fable" = "Ripristino Fable";
+"reset_kind_limits" = "Ripristino limiti";
+"reset_kind_other" = "Altro ripristino";

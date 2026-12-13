@@ -2703,5 +2703,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar ต้องการตั้งเวลาปลุกเครื่องสำหรับการรีเซ็ต Claude ของคุณ";
 "limits_auto_reset_title" = "รีเซ็ตขีดจำกัดอัตโนมัติก่อนหมดอายุ";
 "limits_reminder_title" = "เตือนฉันก่อนการรีเซ็ตหมดอายุ";
-"reset_credits_menu_auto" = "รีเซ็ต %d นาทีก่อนหมดอายุ";
-"reset_credits_menu_reminder" = "เตือน: %@";
+"reset_credits_menu_auto" = "รีเซ็ตอัตโนมัติ %d นาทีก่อนหมดอายุ";
+"reset_credits_menu_reminder" = "เตือนใน %@";
+"reset_kind_fable" = "รีเซ็ต Fable";
+"reset_kind_limits" = "รีเซ็ตขีดจำกัด";
+"reset_kind_other" = "รีเซ็ตอื่น";

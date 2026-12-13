@@ -2700,5 +2700,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar quere programar unha activación para o seu restablecemento de Claude.";
 "limits_auto_reset_title" = "Restablecer os límites automaticamente antes de que caduquen";
 "limits_reminder_title" = "Lembrarmo antes de que caduque un restablecemento";
-"reset_credits_menu_auto" = "Restablecer %d min antes de caducar";
-"reset_credits_menu_reminder" = "Recordatorio: %@";
+"reset_credits_menu_auto" = "Restablecer automaticamente %d min antes de caducar";
+"reset_credits_menu_reminder" = "Lembrar en %@";
+"reset_kind_fable" = "Restablecemento de Fable";
+"reset_kind_limits" = "Restablecemento de límites";
+"reset_kind_other" = "Outro restablecemento";

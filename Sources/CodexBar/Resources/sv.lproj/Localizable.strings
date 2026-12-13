@@ -2700,5 +2700,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar vill schemalägga en väckning för din Claude-återställning.";
 "limits_auto_reset_title" = "Återställ gränser automatiskt före utgång";
 "limits_reminder_title" = "Påminn mig innan en återställning går ut";
-"reset_credits_menu_auto" = "Återställ %d min före utgång";
-"reset_credits_menu_reminder" = "Påminnelse: %@";
+"reset_credits_menu_auto" = "Återställ automatiskt %d min före utgång";
+"reset_credits_menu_reminder" = "Påminn om %@";
+"reset_kind_fable" = "Fable-återställning";
+"reset_kind_limits" = "Gränsåterställning";
+"reset_kind_other" = "Annan återställning";

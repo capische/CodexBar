@@ -90,6 +90,26 @@ struct ClaudeResetCreditAutoApplyTests {
     }
 
     @Test
+    func `notices name the kind only when every reset with that expiry shares it`() throws {
+        let store = try self.makeStore()
+        let cases: [([ClaudeLimitResetKind?], ClaudeLimitResetKind?)] = [
+            ([.fable, .fable], .fable), ([.fable, .limits], nil), ([nil], nil), ([], nil),
+        ]
+        for (kinds, expected) in cases {
+            store._setSnapshotForTesting(UsageSnapshot(
+                primary: nil,
+                secondary: nil,
+                claudeResetCredits: ClaudeRateLimitResetCreditsSnapshot(
+                    resets: kinds.map { .init(expiresAt: self.expiry, kind: $0) },
+                    updatedAt: Date()),
+                updatedAt: Date()), provider: .claude)
+            #expect(store.claudeResetKind(expiry: self.expiry) == expected)
+        }
+        #expect(UsageStore.claudeResetTitle("claude_reset_credit_applied_title", kind: .fable)
+            == "Claude reset credit applied · Fable reset")
+    }
+
+    @Test
     func `nothing is armed or claimed while auto apply is off`() async throws {
         let store = try self.makeStore(autoApply: false)
         let passes = Passes([.reset])

@@ -2701,5 +2701,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar хоче запланувати пробудження для скидання Claude.";
 "limits_auto_reset_title" = "Автоматично скидати ліміти до завершення терміну дії";
 "limits_reminder_title" = "Нагадувати до завершення терміну дії скидання";
-"reset_credits_menu_auto" = "Скинути за %d хв до завершення";
-"reset_credits_menu_reminder" = "Нагадування: %@";
+"reset_credits_menu_auto" = "Автоскидання за %d хв до завершення";
+"reset_credits_menu_reminder" = "Нагадати через %@";
+"reset_kind_fable" = "Скидання Fable";
+"reset_kind_limits" = "Скидання лімітів";
+"reset_kind_other" = "Інше скидання";

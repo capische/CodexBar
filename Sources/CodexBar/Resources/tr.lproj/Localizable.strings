@@ -2704,5 +2704,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar, Claude sıfırlamanız için bir uyandırma planlamak istiyor.";
 "limits_auto_reset_title" = "Süresi dolmadan sınırları otomatik sıfırla";
 "limits_reminder_title" = "Sıfırlamanın süresi dolmadan hatırlat";
-"reset_credits_menu_auto" = "Bitmeden %d dk önce sıfırla";
-"reset_credits_menu_reminder" = "Hatırlatma: %@";
+"reset_credits_menu_auto" = "Bitmeden %d dk önce otomatik sıfırla";
+"reset_credits_menu_reminder" = "%@ içinde hatırlat";
+"reset_kind_fable" = "Fable sıfırlaması";
+"reset_kind_limits" = "Sınır sıfırlaması";
+"reset_kind_other" = "Diğer sıfırlama";

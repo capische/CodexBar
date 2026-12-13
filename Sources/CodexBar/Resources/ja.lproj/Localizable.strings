@@ -2701,5 +2701,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBarがClaudeのリセットのためにスリープ解除を予約しようとしています。";
 "limits_auto_reset_title" = "期限切れ前に制限を自動でリセット";
 "limits_reminder_title" = "リセットの期限切れ前に通知";
-"reset_credits_menu_auto" = "期限の%d分前にリセット";
-"reset_credits_menu_reminder" = "リマインダー: %@";
+"reset_credits_menu_auto" = "期限の%d分前に自動リセット";
+"reset_credits_menu_reminder" = "%@後に通知";
+"reset_kind_fable" = "Fableのリセット";
+"reset_kind_limits" = "制限のリセット";
+"reset_kind_other" = "その他のリセット";

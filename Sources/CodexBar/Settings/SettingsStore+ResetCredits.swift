@@ -33,7 +33,7 @@ enum ResetCreditOption: String, CaseIterable {
     func menuTitle(minutes: [Int]) -> String {
         switch self {
         case .autoApply: L("reset_credits_menu_auto", minutes.first ?? 0)
-        case .reminder: L("reset_credits_menu_reminder", Self.choiceTitle(minutes))
+        case .reminder: L("reset_credits_menu_reminder", Self.shortChoiceTitle(minutes))
         }
     }
 
@@ -42,13 +42,22 @@ enum ResetCreditOption: String, CaseIterable {
     }
 
     static func choiceTitle(_ minutes: [Int]) -> String {
+        minutes.compactMap { self.duration($0, style: .full) }.joined(separator: ", ")
+    }
+
+    /// For the menu, such as "1 day 1h".
+    static func shortChoiceTitle(_ minutes: [Int]) -> String {
+        minutes.compactMap { self.duration($0, style: $0 < 1440 ? .abbreviated : .full) }.joined(separator: " ")
+    }
+
+    private static func duration(_ minutes: Int, style: DateComponentsFormatter.UnitsStyle) -> String? {
         let formatter = DateComponentsFormatter()
-        formatter.unitsStyle = .full
+        formatter.unitsStyle = style
         formatter.allowedUnits = [.day, .hour, .minute]
         var calendar = Calendar(identifier: .gregorian)
         calendar.locale = codexBarLocalizedLocale()
         formatter.calendar = calendar
-        return minutes.compactMap { formatter.string(from: TimeInterval($0 * 60)) }.joined(separator: ", ")
+        return formatter.string(from: TimeInterval(minutes * 60))
     }
 
     var subtitle: String {

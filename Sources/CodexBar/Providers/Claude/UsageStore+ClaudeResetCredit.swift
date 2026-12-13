@@ -7,12 +7,13 @@ extension UsageStore {
         retryDelays: [Duration] = ResetCreditAutoApplyPlanner.retryDelays) async
     {
         let minutes = Int(self.resetCreditAutoApplyLeadTime(for: .claude) / 60)
+        let kind = self.claudeResetKind(expiry: expiry)
         let outcome = await self.claimClaudeReset(expiry: expiry, retryDelays: retryDelays)
         guard outcome == .reset else {
             // Nothing was confirmed as used, so the user gets the remaining minutes to do it by hand.
             AppNotifications.shared.post(
                 idPrefix: "claude-reset-credit-last-call",
-                title: L("claude_reset_credit_last_call_title"),
+                title: Self.claudeResetTitle("claude_reset_credit_last_call_title", kind: kind),
                 body: String(
                     format: L(outcome == .needsLimit
                         ? "claude_reset_credit_needs_limit_body"
@@ -24,12 +25,24 @@ extension UsageStore {
         }
         AppNotifications.shared.post(
             idPrefix: "claude-reset-credit-auto-applied",
-            title: L("claude_reset_credit_applied_title"),
+            title: Self.claudeResetTitle("claude_reset_credit_applied_title", kind: kind),
             body: L("auto_apply_reset_credit_applied_body"),
             provider: .claude)
         await ProviderInteractionContext.$current.withValue(.background) {
             await self.refreshProvider(.claude, coalesceIfRefreshing: true)
         }
+    }
+
+    /// Nil when resets of different kinds share the expiry, because Claude decides which one is used.
+    func claudeResetKind(expiry: Date) -> ClaudeLimitResetKind? {
+        let resets = self.snapshot(for: UsageProvider.claude.instanceID)?.claudeResetCredits?.resets ?? []
+        let kinds = resets.filter { $0.expiresAt == expiry }.map(\.kind)
+        guard let first = kinds.first, kinds.allSatisfy({ $0 == first }) else { return nil }
+        return first
+    }
+
+    static func claudeResetTitle(_ key: String, kind: ClaudeLimitResetKind?) -> String {
+        kind.map { "\(L(key)) · \($0.title)" } ?? L(key)
     }
 
     /// Retries only while the answer is unknown. One claim object spans the retries, so a reset that a lost answer

@@ -184,6 +184,13 @@ struct ResetCreditOptionTests {
     }
 
     @Test
+    func `menu titles stay short`() {
+        #expect(ResetCreditOption.autoApply.menuTitle(minutes: [10]) == "Auto-reset 10 min before expiry")
+        #expect(ResetCreditOption.reminder.choices.map { ResetCreditOption.reminder.menuTitle(minutes: $0) }
+            == ["Remind in 1 day 1h", "Remind in 1 day", "Remind in 1h", "Remind in 30m"])
+    }
+
+    @Test
     func `a single reminder time skips the other stages`() {
         let now = Date(timeIntervalSince1970: 1_781_726_400)
         var posts = 0

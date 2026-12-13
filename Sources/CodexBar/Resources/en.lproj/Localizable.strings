@@ -2706,5 +2706,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar wants to schedule a wake-up for your Claude reset.";
 "limits_auto_reset_title" = "Reset limits automatically before expiry";
 "limits_reminder_title" = "Remind me before a reset expires";
-"reset_credits_menu_auto" = "Reset %d min before expiry";
-"reset_credits_menu_reminder" = "Reminder: %@";
+"reset_credits_menu_auto" = "Auto-reset %d min before expiry";
+"reset_credits_menu_reminder" = "Remind in %@";
+"reset_kind_fable" = "Fable reset";
+"reset_kind_limits" = "Limits reset";
+"reset_kind_other" = "Other reset";

@@ -2669,5 +2669,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar가 Claude 초기화를 위해 깨우기를 예약하려고 합니다.";
 "limits_auto_reset_title" = "만료 전에 한도 자동 재설정";
 "limits_reminder_title" = "재설정이 만료되기 전에 알림";
-"reset_credits_menu_auto" = "만료 %d분 전에 재설정";
-"reset_credits_menu_reminder" = "미리 알림: %@";
+"reset_credits_menu_auto" = "만료 %d분 전에 자동 재설정";
+"reset_credits_menu_reminder" = "%@ 후 알림";
+"reset_kind_fable" = "Fable 초기화";
+"reset_kind_limits" = "한도 초기화";
+"reset_kind_other" = "기타 초기화";

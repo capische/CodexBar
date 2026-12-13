@@ -2705,5 +2705,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar می‌خواهد بیدارشدن مک را برای بازنشانی Claude زمان‌بندی کند.";
 "limits_auto_reset_title" = "بازنشانی خودکار محدودیت‌ها پیش از انقضا";
 "limits_reminder_title" = "یادآوری پیش از انقضای بازنشانی";
-"reset_credits_menu_auto" = "بازنشانی %d دقیقه پیش از انقضا";
-"reset_credits_menu_reminder" = "یادآوری: %@";
+"reset_credits_menu_auto" = "بازنشانی خودکار %d دقیقه پیش از انقضا";
+"reset_credits_menu_reminder" = "یادآوری در %@";
+"reset_kind_fable" = "بازنشانی Fable";
+"reset_kind_limits" = "بازنشانی محدودیت‌ها";
+"reset_kind_other" = "بازنشانی دیگر";

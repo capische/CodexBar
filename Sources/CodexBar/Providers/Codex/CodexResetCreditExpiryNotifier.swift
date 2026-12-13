@@ -47,11 +47,11 @@ struct CodexResetCreditExpiryNotifier {
         now: Date = Date())
     {
         var ordinals: [Date: Int] = [:]
-        let credits: [ExpiringResetCredit] = snapshot.availableExpirations(at: now).compactMap { expiresAt in
-            guard let expiresAt else { return nil }
+        let credits: [ExpiringResetCredit] = snapshot.availableResets(at: now).compactMap { reset in
+            guard let expiresAt = reset.expiresAt else { return nil }
             let ordinal = ordinals[expiresAt, default: 0]
             ordinals[expiresAt] = ordinal + 1
-            return ExpiringResetCredit(id: "claude-reset-\(ordinal)", expiresAt: expiresAt)
+            return ExpiringResetCredit(id: "claude-reset-\(ordinal)", expiresAt: expiresAt, kind: reset.kind)
         }
         self.postIfNeeded(
             credits: credits,
@@ -103,7 +103,7 @@ struct CodexResetCreditExpiryNotifier {
         self.userDefaults.set(notifiedFingerprints, forKey: Self.summaryFingerprintsKey)
 
         guard let presentation = LimitResetCreditsPresentation.make(
-            expirations: creditsToPost.map(\.expiresAt),
+            resets: creditsToPost.map { .init(expiresAt: $0.expiresAt, kind: $0.kind) },
             resetStyle: resetStyle,
             now: now)
         else {
@@ -134,4 +134,6 @@ struct CodexResetCreditExpiryNotifier {
 struct ExpiringResetCredit: Equatable {
     let id: String
     let expiresAt: Date?
+    /// Only Claude says what a reset gives back. Not part of the receipt, so upgrades repeat no notice.
+    var kind: ClaudeLimitResetKind?
 }

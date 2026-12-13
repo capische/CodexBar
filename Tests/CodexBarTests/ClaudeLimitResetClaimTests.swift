@@ -77,6 +77,25 @@ struct ClaudeLimitResetClaimTests {
     }
 
     @Test
+    func `claims the grant Claude names next and stays with it`() async throws {
+        let endsAt = ISO8601DateFormatter().string(from: self.expiry)
+        func status(next: String, secondLeft: Int) throws -> ClaudeLimitResetStatusResponse {
+            let grants = [("grant-1", 1), ("grant-2", secondLeft)].map { id, left in
+                #"{"id":"\#(id)","resets_left":\#(left),"resets_total":1,"ends_at":"\#(endsAt)","paused":false}"#
+            }.joined(separator: ",")
+            return try JSONDecoder().decode(
+                ClaudeLimitResetStatusResponse.self,
+                from: Data(#"{"eligible":true,"next_grant_id":"\#(next)","grants":[\#(grants)]}"#.utf8))
+        }
+        let server = Server([nil])
+        let claim = self.makeClaim()
+        #expect(try await self.pass(claim, status(next: "grant-2", secondLeft: 1), server) == .unconfirmed)
+        // The lost answer had used grant-2; grant-1 must not be spent as well.
+        #expect(try await self.pass(claim, status(next: "grant-1", secondLeft: 0), server) == .reset)
+        #expect(await server.bodies.map { $0["grant_id"] } == ["grant-2"])
+    }
+
+    @Test
     func `never sends for another source, another reset, or a reset Claude will not accept`() async throws {
         let server = Server([])
         let other = try self.status(expiry: self.expiry.addingTimeInterval(3600))

@@ -428,6 +428,9 @@ is stored on the token account in the config file and does not change quota fetc
   - The count sums `resets_left` over grants that, at refresh time, are not paused, have started, and have not
     expired. An expiry that passes before the next refresh drops that reset from the display. `usable_now` is not
     consulted, so a saved reset still counts while Claude gates its use.
+  - Each reset is labelled by what it gives back. `clears` containing `seven_day` (or only `five_hour`) is a limits
+    reset; otherwise `gives_back_weekly: true` or `seven_day_overage_included` is a Fable reset. This was observed for
+    Fable resets only. Without those fields the reset keeps the general label.
   - Requires `eligible: true`. A grant with an unreadable `resets_left`, `resets_total`, `paused`, `starts_at`, or
     `ends_at` is dropped. More than 50 available resets or more than 200 grant records show nothing. The usage
     windows are unaffected either way.
@@ -449,7 +452,8 @@ is stored on the token account in the config file and does not change quota fetc
     from Claude Code 2.1.346 for its sibling `juniper_tide` program; the two ID field names are inferred and
     unconfirmed. Claude accepts some resets only while a usage limit is reached (`usable_now: false` or
     `result: not_limited`). Only `result: reset`, or a lower `resets_left` after an unanswered claim, counts as
-    applied; unanswered claims are retried twice, and every other outcome posts a last-call notification instead.
+    applied. When several resets share an expiry, the one in `next_grant_id` is claimed and the others are left
+    alone; unanswered claims are retried twice, and every other outcome posts a last-call notification instead.
   - The day-ahead **Keep Awake** / **Wake for Reset** offer works as described in [codex.md](codex.md). Selected token
     accounts and the CLI source cannot claim, so they get neither the offer nor the claim.
 

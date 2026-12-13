@@ -2702,5 +2702,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar хочет запланировать пробуждение для сброса Claude.";
 "limits_auto_reset_title" = "Автоматически сбрасывать лимиты до истечения срока";
 "limits_reminder_title" = "Напоминать до истечения срока сброса";
-"reset_credits_menu_auto" = "Сбросить за %d мин до истечения";
-"reset_credits_menu_reminder" = "Напоминание: %@";
+"reset_credits_menu_auto" = "Автосброс за %d мин до истечения";
+"reset_credits_menu_reminder" = "Напомнить через %@";
+"reset_kind_fable" = "Сброс Fable";
+"reset_kind_limits" = "Сброс лимитов";
+"reset_kind_other" = "Другой сброс";

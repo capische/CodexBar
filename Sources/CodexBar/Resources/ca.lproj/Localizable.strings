@@ -2703,5 +2703,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar vol programar una activació per al restabliment de Claude.";
 "limits_auto_reset_title" = "Restableix els límits automàticament abans que caduquin";
 "limits_reminder_title" = "Recorda-m'ho abans que caduqui un restabliment";
-"reset_credits_menu_auto" = "Restableix %d min abans de caducar";
-"reset_credits_menu_reminder" = "Recordatori: %@";
+"reset_credits_menu_auto" = "Restableix automàticament %d min abans de caducar";
+"reset_credits_menu_reminder" = "Recorda en %@";
+"reset_kind_fable" = "Restabliment de Fable";
+"reset_kind_limits" = "Restabliment de límits";
+"reset_kind_other" = "Un altre restabliment";

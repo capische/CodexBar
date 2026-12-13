@@ -2698,5 +2698,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar wil een wekmoment plannen voor je Claude-reset.";
 "limits_auto_reset_title" = "Limieten automatisch resetten vóór de vervaldatum";
 "limits_reminder_title" = "Herinner me voordat een reset verloopt";
-"reset_credits_menu_auto" = "Reset %d min vóór vervaldatum";
-"reset_credits_menu_reminder" = "Herinnering: %@";
+"reset_credits_menu_auto" = "Automatisch resetten %d min vóór vervaldatum";
+"reset_credits_menu_reminder" = "Herinner over %@";
+"reset_kind_fable" = "Fable-reset";
+"reset_kind_limits" = "Limietreset";
+"reset_kind_other" = "Andere reset";

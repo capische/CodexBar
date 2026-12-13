@@ -2705,5 +2705,8 @@
 "claude_reset_wake_admin_prompt" = "يريد CodexBar جدولة إيقاظ لإعادة تعيين Claude.";
 "limits_auto_reset_title" = "إعادة ضبط الحدود تلقائيًا قبل انتهاء الصلاحية";
 "limits_reminder_title" = "ذكّرني قبل انتهاء صلاحية إعادة الضبط";
-"reset_credits_menu_auto" = "إعادة الضبط قبل %d دقائق من الانتهاء";
-"reset_credits_menu_reminder" = "تذكير: %@";
+"reset_credits_menu_auto" = "إعادة الضبط تلقائيًا قبل %d دقائق من الانتهاء";
+"reset_credits_menu_reminder" = "تذكير خلال %@";
+"reset_kind_fable" = "إعادة ضبط Fable";
+"reset_kind_limits" = "إعادة ضبط الحدود";
+"reset_kind_other" = "إعادة ضبط أخرى";

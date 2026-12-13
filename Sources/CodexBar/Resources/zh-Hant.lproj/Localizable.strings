@@ -2677,5 +2677,8 @@
 "claude_reset_wake_admin_prompt" = "CodexBar 想要為你的 Claude 重置排定一次喚醒。";
 "limits_auto_reset_title" = "到期前自動重置限額";
 "limits_reminder_title" = "重置到期前提醒我";
-"reset_credits_menu_auto" = "到期前 %d 分鐘重置";
-"reset_credits_menu_reminder" = "提醒：%@";
+"reset_credits_menu_auto" = "到期前 %d 分鐘自動重置";
+"reset_credits_menu_reminder" = "%@後提醒";
+"reset_kind_fable" = "Fable 重置";
+"reset_kind_limits" = "限額重置";
+"reset_kind_other" = "其他重置";
