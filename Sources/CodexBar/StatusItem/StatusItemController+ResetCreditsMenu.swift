@@ -29,7 +29,7 @@ extension StatusItemController {
         submenu.autoenablesItems = false
         for credit in self.store.usableResetCredits(for: provider) {
             let child = NSMenuItem(
-                title: credit.title + "…",
+                title: credit.title,
                 action: #selector(self.useResetCredit(_:)),
                 keyEquivalent: "")
             child.target = self

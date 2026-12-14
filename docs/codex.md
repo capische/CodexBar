@@ -72,7 +72,7 @@ Usage source picker:
   Repeated refreshes, restarts, and account changes do not repeat a recorded reminder. Credit display visibility
   does not gate the opt-in countdowns. Used, redeeming, expired, unknown-status, and no-expiry credits stay silent.
   The usage path never redeems or modifies reset credits. The same countdown toggle also covers Claude saved resets.
-- The same submenu starts with **Use reset…** (Claude: **Use weekly reset…** and **Use Fable reset…**) and the time left
+- The same submenu starts with **Use reset** (Claude: **Use weekly reset** and **Use Fable reset**) and the time left
   on the first reset in line. It asks for confirmation, spends exactly one reset and always reports the result. An item
   is disabled without a matching reset, for a selected token account, and for a Claude source that cannot claim.
 - The countdown and auto-apply are stored per provider. Toggle them in the submenu of the menu's **Limit Reset Credits**
